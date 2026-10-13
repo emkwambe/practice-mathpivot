@@ -4152,7 +4152,56 @@
             "Write ratios in various forms",
             "Define unit rates"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.RP.A.1, CCSS.MATH.CONTENT.6.RP.A.2"
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.1, CCSS.MATH.CONTENT.6.RP.A.2",
+          "content": {
+            "explanation": "A ratio compares two quantities: 3 cats to 4 dogs can be written 3 to 4, 3:4, or 3/4. A rate is a ratio between quantities with different units, like 120 miles per 2 hours. A unit rate shrinks the comparison to a single unit — 60 miles per 1 hour — which makes rates easy to compare: the better deal, the faster speed, the higher wage.",
+            "keyFormula": {
+              "label": "Unit rate",
+              "formula": "\\text{unit rate} = \\frac{\\text{first quantity}}{\\text{second quantity}} \\quad \\text{per 1 unit}",
+              "explanation": "Divide so the denominator becomes 1: 120 miles / 2 hours = 60 miles per hour."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A recipe uses 2 cups of flour for every 3 cups of milk. Write the ratio of flour to milk in three forms.",
+                "problem": "\\text{flour : milk} = 2 : 3",
+                "steps": [
+                  {
+                    "description": "Word form states the comparison directly.",
+                    "math": "\\text{2 to 3}"
+                  },
+                  {
+                    "description": "Colon form is the compact notation.",
+                    "math": "2 : 3"
+                  },
+                  {
+                    "description": "Fraction form connects ratios to division.",
+                    "math": "\\frac{2}{3}"
+                  }
+                ],
+                "finalAnswer": "\\text{2 to 3, } 2:3, \\text{ or } \\frac{2}{3}"
+              },
+              {
+                "problemDescription": "A car travels 180 miles on 6 gallons of gas. Find the unit rate in miles per gallon.",
+                "problem": "\\frac{180 \\text{ miles}}{6 \\text{ gallons}}",
+                "steps": [
+                  {
+                    "description": "Divide miles by gallons to get per ONE gallon.",
+                    "math": "\\frac{180}{6} = 30"
+                  },
+                  {
+                    "description": "Attach the units: miles per gallon.",
+                    "math": "= 30 \\text{ miles per gallon}"
+                  }
+                ],
+                "finalAnswer": "30 \\text{ miles per gallon}"
+              }
+            ],
+            "tips": [
+              "Order matters in a ratio: cats to dogs (3:4) is different from dogs to cats (4:3).",
+              "A unit rate always has a denominator of 1 — divide to force it.",
+              "Use unit rates to compare deals: $4.50 for 3 lb is $1.50/lb; $6 for 5 lb is $1.20/lb — the second is cheaper."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.1.2",
@@ -4161,7 +4210,56 @@
             "Reduce ratios to their simplest form",
             "Identify equivalent ratios"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.RP.A.1"
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.1",
+          "content": {
+            "explanation": "Ratios simplify exactly like fractions: divide both terms by their greatest common factor. The ratio 12:18 simplifies to 2:3 because both terms share a factor of 6. Equivalent ratios name the same comparison — 2:3, 4:6, and 12:18 all describe the same relationship, just as 1/2, 2/4, and 50/100 are the same fraction.",
+            "keyFormula": {
+              "label": "Simplifying a ratio",
+              "formula": "a : b = \\frac{a}{\\gcd(a,b)} : \\frac{b}{\\gcd(a,b)}",
+              "explanation": "Divide both terms by their greatest common divisor; the comparison is unchanged."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify the ratio 12:18 to lowest terms.",
+                "problem": "12 : 18",
+                "steps": [
+                  {
+                    "description": "Find the greatest common divisor of 12 and 18: it is 6.",
+                    "math": "\\gcd(12, 18) = 6"
+                  },
+                  {
+                    "description": "Divide both terms by 6.",
+                    "math": "12 \\div 6 : 18 \\div 6 = 2 : 3"
+                  }
+                ],
+                "finalAnswer": "2 : 3"
+              },
+              {
+                "problemDescription": "Show that 4:6 and 14:21 are both equivalent to 2:3.",
+                "problem": "4 : 6 \\quad \\text{and} \\quad 14 : 21",
+                "steps": [
+                  {
+                    "description": "Simplify 4:6 by dividing both terms by 2.",
+                    "math": "4 : 6 = 2 : 3"
+                  },
+                  {
+                    "description": "Simplify 14:21 by dividing both terms by 7.",
+                    "math": "14 : 21 = 2 : 3"
+                  },
+                  {
+                    "description": "Both reduce to the same simplest form, so all three ratios are equivalent.",
+                    "math": "4 : 6 = 14 : 21 = 2 : 3"
+                  }
+                ],
+                "finalAnswer": "\\text{both equivalent to } 2:3"
+              }
+            ],
+            "tips": [
+              "A ratio is fully simplified when its terms share no common factor except 1.",
+              "Multiply both terms by the same number to BUILD equivalent ratios for scaling recipes or maps.",
+              "If the terms are decimals, multiply by 10 or 100 first: 1.5:2 becomes 15:20, then 3:4."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.2.1",
@@ -4170,7 +4268,52 @@
             "Define a proportion as two equal ratios",
             "Identify if two ratios form a proportion"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.RP.A.3"
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3",
+          "content": {
+            "explanation": "A proportion is a statement that two ratios are equal, like 2/3 = 6/9. There is a fast test for whether two ratios truly form a proportion: cross-multiply. If the cross products match, the ratios are equal. This works because multiplying both sides of a/b = c/d by bd gives ad = bc.",
+            "keyFormula": {
+              "label": "Proportion test",
+              "formula": "\\frac{a}{b} = \\frac{c}{d} \\;\\;\\Longleftrightarrow\\;\\; a \\cdot d = b \\cdot c",
+              "explanation": "Two ratios form a proportion exactly when their cross products are equal."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Decide whether 2/3 and 6/9 form a proportion.",
+                "problem": "\\frac{2}{3} \\overset{?}{=} \\frac{6}{9}",
+                "steps": [
+                  {
+                    "description": "Cross-multiply: 2 times 9 and 3 times 6.",
+                    "math": "2 \\cdot 9 = 18 \\qquad 3 \\cdot 6 = 18"
+                  },
+                  {
+                    "description": "The cross products are equal, so the ratios form a proportion.",
+                    "math": "\\frac{2}{3} = \\frac{6}{9} \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\text{yes, a proportion}"
+              },
+              {
+                "problemDescription": "Decide whether 3/5 and 7/12 form a proportion.",
+                "problem": "\\frac{3}{5} \\overset{?}{=} \\frac{7}{12}",
+                "steps": [
+                  {
+                    "description": "Cross-multiply: 3 times 12 and 5 times 7.",
+                    "math": "3 \\cdot 12 = 36 \\qquad 5 \\cdot 7 = 35"
+                  },
+                  {
+                    "description": "36 does not equal 35, so the ratios are not equal.",
+                    "math": "\\frac{3}{5} \\neq \\frac{7}{12}"
+                  }
+                ],
+                "finalAnswer": "\\text{not a proportion}"
+              }
+            ],
+            "tips": [
+              "Cross-multiplication is the universal proportion test — no simplifying needed first.",
+              "You can also compare by reducing: 6/9 reduces to 2/3, matching the first ratio.",
+              "Proportions describe sameness of relationship, not sameness of numbers: 2/3 and 200/300 are proportional."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.2.2",
@@ -4178,7 +4321,60 @@
           "skills": [
             "Use cross-multiplication to solve for an unknown variable in a proportion"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.RP.A.2b"
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.2b",
+          "content": {
+            "explanation": "When one value in a proportion is unknown, cross-multiplication turns the proportion into a simple one-step equation. Cross-multiply to get ad = bc, then divide to isolate the variable. This single technique solves scale drawings, recipe adjustments, unit conversions, and percent problems.",
+            "keyFormula": {
+              "label": "Solving a proportion",
+              "formula": "\\frac{x}{b} = \\frac{c}{d} \\;\\;\\Longrightarrow\\;\\; x \\cdot d = b \\cdot c \\;\\;\\Longrightarrow\\;\\; x = \\frac{b \\cdot c}{d}",
+              "explanation": "Cross-multiply, then divide by the number attached to x."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Solve the proportion x/6 = 5/3.",
+                "problem": "\\frac{x}{6} = \\frac{5}{3}",
+                "steps": [
+                  {
+                    "description": "Cross-multiply: x times 3 equals 6 times 5.",
+                    "math": "3x = 30"
+                  },
+                  {
+                    "description": "Divide both sides by 3.",
+                    "math": "x = 10"
+                  },
+                  {
+                    "description": "Check: 10/6 reduces to 5/3. Correct.",
+                    "math": "\\frac{10}{6} = \\frac{5}{3} \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 10"
+              },
+              {
+                "problemDescription": "Solve the proportion 4/7 = 12/x.",
+                "problem": "\\frac{4}{7} = \\frac{12}{x}",
+                "steps": [
+                  {
+                    "description": "Cross-multiply: 4 times x equals 7 times 12.",
+                    "math": "4x = 84"
+                  },
+                  {
+                    "description": "Divide both sides by 4.",
+                    "math": "x = 21"
+                  },
+                  {
+                    "description": "Check: 4/7 and 12/21 both reduce to 4/7... 12/21 divides by 3 to give 4/7. Correct.",
+                    "math": "\\frac{12}{21} = \\frac{4}{7} \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 21"
+              }
+            ],
+            "tips": [
+              "Always cross-multiply diagonally — the products that pair up are the ones on opposite corners.",
+              "Divide by whichever number multiplies x, even if x sits in a denominator.",
+              "Check by substituting back and confirming the two ratios reduce to the same value."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.2.3",
@@ -4187,7 +4383,60 @@
             "Set up proportions from real-world scenarios",
             "Solve to find unknown quantities"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.RP.A.3"
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.3",
+          "content": {
+            "explanation": "Proportion word problems have one job: set up two equal ratios with matching labels in matching positions. If 3 notebooks cost $6, then notebooks-to-cost on the left must be notebooks-to-cost on the right. Once the labels line up, cross-multiply and solve. The unknown can sit in any of the four positions — the setup logic never changes.",
+            "keyFormula": {
+              "label": "Proportion setup",
+              "formula": "\\frac{\\text{quantity A (situation 1)}}{\\text{quantity B (situation 1)}} = \\frac{\\text{quantity A (situation 2)}}{\\text{quantity B (situation 2)}}",
+              "explanation": "Keep units in the same position on both sides; cross-multiply to solve."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "If 3 notebooks cost $6, how much do 8 notebooks cost at the same rate?",
+                "problem": "\\frac{3 \\text{ notebooks}}{6 \\text{ dollars}} = \\frac{8 \\text{ notebooks}}{x \\text{ dollars}}",
+                "steps": [
+                  {
+                    "description": "Notebooks are on top on both sides, dollars on the bottom — the labels line up. Cross-multiply.",
+                    "math": "3x = 6 \\cdot 8 = 48"
+                  },
+                  {
+                    "description": "Divide by 3.",
+                    "math": "x = 16"
+                  },
+                  {
+                    "description": "Sanity check: each notebook costs $2, so 8 notebooks cost $16. Correct.",
+                    "math": "8 \\times 2 = 16 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\$16"
+              },
+              {
+                "problemDescription": "A map scale says 2 cm represents 50 km. Two cities are 7 cm apart on the map. How far apart are they really?",
+                "problem": "\\frac{2 \\text{ cm}}{50 \\text{ km}} = \\frac{7 \\text{ cm}}{x \\text{ km}}",
+                "steps": [
+                  {
+                    "description": "Centimeters on top, kilometers on the bottom, both sides. Cross-multiply.",
+                    "math": "2x = 50 \\cdot 7 = 350"
+                  },
+                  {
+                    "description": "Divide by 2.",
+                    "math": "x = 175"
+                  },
+                  {
+                    "description": "Check: 1 cm is 25 km, and 7 · 25 = 175. Correct.",
+                    "math": "7 \\times 25 = 175 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "175 \\text{ km}"
+              }
+            ],
+            "tips": [
+              "Write the labels next to every number before you compute — most errors come from swapped positions.",
+              "Estimate first: 8 notebooks should cost a bit more than double 3 notebooks, so an answer near $16 is believable.",
+              "Proportions also solve percents: part/whole = percent/100."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.3.1",
@@ -4196,7 +4445,52 @@
             "Define a variable",
             "Write simple algebraic expressions from verbal phrases"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.A.2a"
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2a",
+          "content": {
+            "explanation": "A variable is a letter that stands for an unknown or changing number — x, n, t. An algebraic expression combines variables, numbers, and operations: 3n + 5 means three times some number, plus five. Translating words into algebra is a core skill: 'five more than a number' becomes n + 5, 'triple a number' becomes 3n, and order reversals like '5 less than n' become n - 5, not 5 - n.",
+            "keyFormula": {
+              "label": "Common translations",
+              "formula": "\\text{sum} \\to + \\quad \\text{difference} \\to - \\quad \\text{product} \\to \\times \\quad \\text{quotient} \\to \\div",
+              "explanation": "Key words signal operations: more than (+), less than (reversed -), times (·), per or divided by (÷)."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Translate into algebra: five more than twice a number.",
+                "problem": "\\text{five more than twice a number}",
+                "steps": [
+                  {
+                    "description": "Let n be the number. Twice the number is 2n.",
+                    "math": "\\text{twice a number} = 2n"
+                  },
+                  {
+                    "description": "Five more than that adds 5.",
+                    "math": "2n + 5"
+                  }
+                ],
+                "finalAnswer": "2n + 5"
+              },
+              {
+                "problemDescription": "Translate into algebra: seven less than a number, and then the quotient of a number and 4.",
+                "problem": "\\text{seven less than a number; a number divided by 4}",
+                "steps": [
+                  {
+                    "description": "Less than reverses the order: start from the number, subtract 7.",
+                    "math": "n - 7"
+                  },
+                  {
+                    "description": "A quotient is a fraction.",
+                    "math": "\\frac{n}{4}"
+                  }
+                ],
+                "finalAnswer": "n - 7 \\quad \\text{and} \\quad \\frac{n}{4}"
+              }
+            ],
+            "tips": [
+              "Less than and fewer than FLIP the order: '3 less than x' is x - 3.",
+              "An expression has no equals sign; the moment you write =, you have an equation to solve.",
+              "Pick any letter for the variable, but t for time and n for number keep things readable."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.3.2",
@@ -4204,7 +4498,60 @@
           "skills": [
             "Use inverse operations to solve equations of the form x + a = b or x - a = b"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.B.7"
+          "standard": "CCSS.MATH.CONTENT.6.EE.B.7",
+          "content": {
+            "explanation": "Solving an equation means finding the value that makes it true. For one-step equations, undo whatever is attached to the variable with the inverse operation: addition undoes subtraction, and subtraction undoes addition. Whatever you do to one side, do to the other — the equation is a balance, and both sides must stay level.",
+            "keyFormula": {
+              "label": "Inverse operations",
+              "formula": "x + a = b \\;\\Longrightarrow\\; x = b - a \\qquad x - a = b \\;\\Longrightarrow\\; x = b + a",
+              "explanation": "Undo the addition or subtraction by applying the opposite operation to both sides."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Solve x + 7 = 12.",
+                "problem": "x + 7 = 12",
+                "steps": [
+                  {
+                    "description": "Undo the +7 by subtracting 7 from both sides.",
+                    "math": "x + 7 - 7 = 12 - 7"
+                  },
+                  {
+                    "description": "Simplify both sides.",
+                    "math": "x = 5"
+                  },
+                  {
+                    "description": "Check: 5 + 7 = 12. Correct.",
+                    "math": "5 + 7 = 12 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 5"
+              },
+              {
+                "problemDescription": "Solve x - 9 = 4.",
+                "problem": "x - 9 = 4",
+                "steps": [
+                  {
+                    "description": "Undo the -9 by adding 9 to both sides.",
+                    "math": "x - 9 + 9 = 4 + 9"
+                  },
+                  {
+                    "description": "Simplify.",
+                    "math": "x = 13"
+                  },
+                  {
+                    "description": "Check: 13 - 9 = 4. Correct.",
+                    "math": "13 - 9 = 4 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 13"
+              }
+            ],
+            "tips": [
+              "The golden rule: whatever you do to one side, do to the other — equations are balances.",
+              "Undo operations in reverse: to peel off +7, apply -7.",
+              "Always check by substituting your answer into the ORIGINAL equation."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.3.3",
@@ -4212,7 +4559,60 @@
           "skills": [
             "Use inverse operations to solve equations of the form ax = b or x/a = b"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.B.7"
+          "standard": "CCSS.MATH.CONTENT.6.EE.B.7",
+          "content": {
+            "explanation": "Multiplication and division undo each other, the same way addition and subtraction do. To solve 4x = 20, divide both sides by 4. To solve x/3 = 6, multiply both sides by 3. For a fractional coefficient like (2/3)x = 10, multiply by the reciprocal 3/2. Every solution should end with a substitution check.",
+            "keyFormula": {
+              "label": "Inverse operations for multiply/divide",
+              "formula": "ax = b \\;\\Longrightarrow\\; x = \\frac{b}{a} \\qquad \\frac{x}{a} = b \\;\\Longrightarrow\\; x = a \\cdot b",
+              "explanation": "Divide away a multiplier; multiply away a divisor; multiply by the reciprocal to clear a fraction."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Solve 4x = 20.",
+                "problem": "4x = 20",
+                "steps": [
+                  {
+                    "description": "Undo the multiplication by dividing both sides by 4.",
+                    "math": "\\frac{4x}{4} = \\frac{20}{4}"
+                  },
+                  {
+                    "description": "Simplify.",
+                    "math": "x = 5"
+                  },
+                  {
+                    "description": "Check: 4 times 5 is 20. Correct.",
+                    "math": "4 \\cdot 5 = 20 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 5"
+              },
+              {
+                "problemDescription": "Solve x/3 = 6 and (2/3)x = 10.",
+                "problem": "\\frac{x}{3} = 6 \\quad \\text{and} \\quad \\frac{2}{3}x = 10",
+                "steps": [
+                  {
+                    "description": "For the first, multiply both sides by 3.",
+                    "math": "x = 6 \\cdot 3 = 18"
+                  },
+                  {
+                    "description": "For the second, multiply both sides by the reciprocal 3/2.",
+                    "math": "x = 10 \\cdot \\frac{3}{2} = 15"
+                  },
+                  {
+                    "description": "Check the second: (2/3)(15) = 10. Correct.",
+                    "math": "\\frac{2}{3} \\cdot 15 = 10 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 18 \\quad \\text{and} \\quad x = 15"
+              }
+            ],
+            "tips": [
+              "A fraction next to x means multiply: (2/3)x is (2/3) times x, so undo it with the reciprocal 3/2.",
+              "Never divide just part of a side — the operation applies to the ENTIRE side.",
+              "If the coefficient is negative, divide by the negative: -3x = 12 gives x = -4."
+            ]
+          }
         },
         {
           "id": "MF.RPBA.3.4",
@@ -4220,7 +4620,60 @@
           "skills": [
             "Translate simple word problems into one-step linear equations"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.B.6, CCSS.MATH.CONTENT.A-CED.1"
+          "standard": "CCSS.MATH.CONTENT.6.EE.B.6, CCSS.MATH.CONTENT.A-CED.1",
+          "content": {
+            "explanation": "The bridge from words to algebra: read the problem, choose a variable for the unknown, translate the relationship into an equation, solve it, and answer in a sentence with units. The equal sign goes where the problem states two things are the same — 'is', 'equals', 'costs', 'totals' are the usual markers.",
+            "keyFormula": {
+              "label": "Translation routine",
+              "formula": "\\text{unknown} \\to x, \\quad \\text{relationship} \\to \\text{equation}, \\quad \\text{is/equals} \\to =",
+              "explanation": "Name the unknown, translate the sentence, solve, then check the answer against the story."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Maria saved some money. After earning $15 more, she has $42. How much did she start with?",
+                "problem": "x + 15 = 42",
+                "steps": [
+                  {
+                    "description": "Let x be the starting amount. Earning 15 more adds 15, and the total equals 42.",
+                    "math": "x + 15 = 42"
+                  },
+                  {
+                    "description": "Subtract 15 from both sides.",
+                    "math": "x = 27"
+                  },
+                  {
+                    "description": "Check: starting with $27 and earning $15 gives $42. Correct.",
+                    "math": "27 + 15 = 42 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\text{Maria started with } \\$27"
+              },
+              {
+                "problemDescription": "Five identical notebooks cost $12.50 total. What is the price of one notebook?",
+                "problem": "5x = 12.50",
+                "steps": [
+                  {
+                    "description": "Let x be the price of one notebook. Five of them cost 5x, which equals 12.50.",
+                    "math": "5x = 12.50"
+                  },
+                  {
+                    "description": "Divide both sides by 5.",
+                    "math": "x = 2.50"
+                  },
+                  {
+                    "description": "Check: 5 times $2.50 is $12.50. Correct.",
+                    "math": "5 \\times 2.50 = 12.50 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\text{one notebook costs } \\$2.50"
+              }
+            ],
+            "tips": [
+              "Define the variable in words first: 'Let x = the starting amount' keeps the setup honest.",
+              "The word 'is' (or 'was', 'totals', 'costs') usually marks where the equals sign goes.",
+              "End with a sentence, not just a number: x = 27 means nothing until you say 'Maria started with $27.'"
+            ]
+          }
         }
       ]
     },
