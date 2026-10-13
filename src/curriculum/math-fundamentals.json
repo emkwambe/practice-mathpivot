@@ -1553,7 +1553,49 @@
           "skills": [
             "Identify and use common metric units of length (mm, cm, m, km)"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1",
+          "content": {
+            "explanation": "The metric system measures length in meters, with every other unit built by multiplying or dividing by powers of ten: a kilometer is 1000 meters, a centimeter is 1/100 of a meter, a millimeter is 1/1000. Because everything scales by 10, converting is just moving the decimal point — the reason most of the world uses metric.",
+            "keyFormula": {
+              "label": "The metric ladder (length)",
+              "formula": "1 \\text{ km} = 1000 \\text{ m} \\quad 1 \\text{ m} = 100 \\text{ cm} = 1000 \\text{ mm}",
+              "explanation": "Each step down the ladder multiplies by 10; each step up divides by 10."
+            },
+            "diagrams": [
+              {
+                "caption": "Every step down the metric ladder multiplies by 10; every step up divides by 10.",
+                "tikz": "\\begin{tikzpicture}[scale=0.85]\n  \\foreach \\i/\\u in {0/km, 1/hm, 2/dam, 3/m, 4/dm, 5/cm, 6/mm} {\\node at (\\i*1.5, -\\i*0.6) {\\u};}\n  \\foreach \\i in {0,...,5} {\\draw[->] (\\i*1.5+0.5, -\\i*0.6-0.05) -- (\\i*1.5+1.0, -\\i*0.6-0.5);}\n  \\node at (5.3,0.3) {x 10 down};\n  \\node at (5.3,-3.9) {/ 10 up};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"319.293\" height=\"155.62\" viewBox=\"-72 -72 239.47 116.715\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-6.806 3.472)\">km</text><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(29.333 17.983)\">hm</text><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(63.11 32.495)\">dam</text><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(104.666 45.686)\">m</text><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(138.166 61.517)\">dm</text><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(174.999 74.709)\">cm</text><text x=\"-62.131\" y=\"-58.209\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(209.332 89.22)\">mm</text><path fill=\"none\" d=\"m-50.039-57 11.75 10.576\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199904\" d=\"M-38.11-48.416c-.327.512-.111 1.917.045 2.192-.29-.126-1.71-.193-2.186.186\"/><path fill=\"none\" d=\"m-13.761-42.489 11.75 10.576\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199904\" d=\"M-1.832-33.905c-.327.513-.112 1.917.044 2.192-.29-.126-1.71-.193-2.185.186\"/><path fill=\"none\" d=\"m22.516-27.978 11.75 10.576\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199904\" d=\"M34.445-19.394c-.327.513-.111 1.918.045 2.193-.29-.127-1.71-.194-2.186.185\"/><path fill=\"none\" d=\"m58.794-13.466 11.75 10.575\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199904\" d=\"M70.723-4.883c-.327.513-.112 1.918.044 2.193-.29-.127-1.71-.194-2.185.185\"/><path fill=\"none\" d=\"m95.071 1.045 11.75 10.575\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199904\" d=\"M107 9.628c-.327.513-.111 1.918.045 2.193-.29-.127-1.71-.193-2.186.186\"/><path fill=\"none\" d=\"m131.349 15.556 11.75 10.575\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199904\" d=\"M143.278 24.14c-.327.512-.112 1.917.044 2.192-.29-.126-1.71-.193-2.185.186\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-62.131\" y=\"-58.209\" transform=\"translate(105.68 -3.783)\">x</text><text x=\"-53.52\" y=\"-58.209\" transform=\"translate(105.68 -3.783)\">10</text><text x=\"-40.187\" y=\"-58.209\" transform=\"translate(105.68 -3.783)\">do</text><text x=\"-29.909\" y=\"-58.209\" transform=\"translate(105.68 -3.783)\">wn</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-62.131\" y=\"-58.209\" transform=\"translate(111.792 96.821)\">/</text><text x=\"-53.798\" y=\"-58.209\" transform=\"translate(111.792 96.821)\">10</text><text x=\"-40.465\" y=\"-58.209\" transform=\"translate(111.792 96.821)\">up</text></g></g></svg>",
+                "tikzHash": "3044e24d4b"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Choose the most sensible metric unit: the length of a pencil, the distance between two cities, the thickness of a coin.",
+                "problem": "\\text{pencil, city distance, coin thickness}",
+                "steps": [
+                  {
+                    "description": "A pencil is about 19 centimeters — centimeters fit everyday objects.",
+                    "math": "\\approx 19 \\text{ cm}"
+                  },
+                  {
+                    "description": "Cities are hundreds or thousands of meters apart — kilometers fit travel distances.",
+                    "math": "\\approx 45 \\text{ km}"
+                  },
+                  {
+                    "description": "A coin is a few millimeters thick — millimeters fit tiny lengths.",
+                    "math": "\\approx 2 \\text{ mm}"
+                  }
+                ],
+                "finalAnswer": "\\text{cm, km, mm respectively}"
+              }
+            ],
+            "tips": [
+              "Anchor points: a door is about 2 m tall, your fingernail is about 1 cm wide, a credit card is about 1 mm thick.",
+              "Kilo means 1000, centi means 1/100, milli means 1/1000 — the prefixes repeat across length, mass, and volume.",
+              "If a measurement sounds absurd (a 12 km pencil), the unit choice is wrong."
+            ]
+          }
         },
         {
           "id": "MF.UC.1.2",
@@ -1561,7 +1603,37 @@
           "skills": [
             "Convert between metric units of length (e.g., cm to m, km to m)"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1",
+          "content": {
+            "explanation": "Converting metric lengths is decimal-point movement. Going to a smaller unit means more of them, so multiply by 10 for each step down the ladder; going to a larger unit means fewer, so divide. Two steps down moves the point two places: 3.5 m = 350 cm.",
+            "keyFormula": {
+              "label": "Metric conversion rule",
+              "formula": "\\text{smaller unit} \\Rightarrow \\text{multiply} \\qquad \\text{larger unit} \\Rightarrow \\text{divide}",
+              "explanation": "Count the ladder steps between the units — that is how many places the decimal point moves."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Convert 2.4 kilometers to meters, and 530 centimeters to meters.",
+                "problem": "2.4 \\text{ km} = \\Box \\text{ m} \\qquad 530 \\text{ cm} = \\Box \\text{ m}",
+                "steps": [
+                  {
+                    "description": "Kilometers to meters is 3 steps down, so multiply by 1000.",
+                    "math": "2.4 \\times 1000 = 2400 \\text{ m}"
+                  },
+                  {
+                    "description": "Centimeters to meters is 2 steps up, so divide by 100.",
+                    "math": "530 \\div 100 = 5.3 \\text{ m}"
+                  }
+                ],
+                "finalAnswer": "2400 \\text{ m; } 5.3 \\text{ m}"
+              }
+            ],
+            "tips": [
+              "Sanity check direction: smaller units need bigger numbers (5.3 m had better become 530 cm, not 0.053 cm).",
+              "Write the ladder (km hm dam m dm cm mm) above the problem and count steps.",
+              "Moving the point left shrinks the number; moving it right grows it."
+            ]
+          }
         },
         {
           "id": "MF.UC.1.3",
@@ -1569,7 +1641,41 @@
           "skills": [
             "Identify and use common metric units of mass (g, kg)"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1",
+          "content": {
+            "explanation": "Metric mass follows the same power-of-ten ladder as length, built on the gram: a kilogram is 1000 grams, a milligram is 1/1000 of a gram. Everyday anchors help: a paperclip is about 1 gram, a liter of water is exactly 1 kilogram, and a grain of salt is about 1 milligram.",
+            "keyFormula": {
+              "label": "The metric ladder (mass)",
+              "formula": "1 \\text{ kg} = 1000 \\text{ g} \\qquad 1 \\text{ g} = 1000 \\text{ mg}",
+              "explanation": "Same prefixes as length: kilo multiplies by 1000, milli divides by 1000."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Choose the best unit: an apple, an elephant, an aspirin tablet.",
+                "problem": "\\text{apple, elephant, aspirin}",
+                "steps": [
+                  {
+                    "description": "An apple is about 150 grams — grams fit food-scale objects.",
+                    "math": "\\approx 150 \\text{ g}"
+                  },
+                  {
+                    "description": "An elephant is thousands of kilograms — kilograms (or metric tonnes) fit heavy things.",
+                    "math": "\\approx 4000 \\text{ kg}"
+                  },
+                  {
+                    "description": "A tablet holds a few hundred milligrams of medicine.",
+                    "math": "\\approx 300 \\text{ mg}"
+                  }
+                ],
+                "finalAnswer": "\\text{g, kg, mg respectively}"
+              }
+            ],
+            "tips": [
+              "Mass is how much matter; weight is gravity's pull on it — on Earth we use the words loosely.",
+              "A metric tonne is 1000 kg — for cars, whales, and shipments.",
+              "Kilogram, not gram, is the SI base unit — but conversions work identically."
+            ]
+          }
         },
         {
           "id": "MF.UC.1.4",
@@ -1577,7 +1683,37 @@
           "skills": [
             "Convert between metric units of mass (e.g., g to kg)"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1",
+          "content": {
+            "explanation": "Converting metric mass uses the same rule as length: smaller unit means multiply, larger unit means divide, and the ladder steps are all powers of ten. The only common trap is jumping between kilograms and milligrams — that is 6 steps, a factor of one million.",
+            "keyFormula": {
+              "label": "Mass conversions",
+              "formula": "\\text{kg} \\xrightarrow{\\times 1000} \\text{g} \\xrightarrow{\\times 1000} \\text{mg}",
+              "explanation": "Each arrow is 3 decimal places; reverse arrows divide."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A recipe needs 0.75 kg of flour. Convert to grams. A vitamin contains 0.25 g of iron. Convert to milligrams.",
+                "problem": "0.75 \\text{ kg} = \\Box \\text{ g} \\qquad 0.25 \\text{ g} = \\Box \\text{ mg}",
+                "steps": [
+                  {
+                    "description": "Kilograms to grams: multiply by 1000.",
+                    "math": "0.75 \\times 1000 = 750 \\text{ g}"
+                  },
+                  {
+                    "description": "Grams to milligrams: multiply by 1000.",
+                    "math": "0.25 \\times 1000 = 250 \\text{ mg}"
+                  }
+                ],
+                "finalAnswer": "750 \\text{ g; } 250 \\text{ mg}"
+              }
+            ],
+            "tips": [
+              "Check direction: converting to a smaller unit must produce a larger number.",
+              "For a 2-step jump (kg to mg), multiply by 1000 twice — a million altogether.",
+              "Estimating first (is 0.25 g closer to 2.5 mg or 250 mg?) catches decimal slips."
+            ]
+          }
         },
         {
           "id": "MF.UC.1.5",
@@ -1585,7 +1721,41 @@
           "skills": [
             "Identify and use common metric units of volume/capacity (mL, L)"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1",
+          "content": {
+            "explanation": "Metric capacity is built on the liter: a milliliter is 1/1000 of a liter, and it exactly matches one cubic centimeter. Everyday anchors: a teaspoon holds about 5 mL, a water bottle about 500 mL, a large soda bottle 2 liters. Kiloliters appear for pools and tanks — 1000 liters.",
+            "keyFormula": {
+              "label": "The metric ladder (capacity)",
+              "formula": "1 \\text{ L} = 1000 \\text{ mL} \\qquad 1 \\text{ mL} = 1 \\text{ cm}^3",
+              "explanation": "Same thousand-fold ladder; the mL–cm³ link ties capacity to volume."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Choose the best unit: a dose of cough syrup, a bathtub, a raindrop.",
+                "problem": "\\text{cough syrup, bathtub, raindrop}",
+                "steps": [
+                  {
+                    "description": "Medicine doses are small — milliliters.",
+                    "math": "\\approx 10 \\text{ mL}"
+                  },
+                  {
+                    "description": "A tub holds hundreds of liters.",
+                    "math": "\\approx 300 \\text{ L}"
+                  },
+                  {
+                    "description": "A drop is a fraction of a milliliter — still milliliters, just tiny.",
+                    "math": "\\approx 0.05 \\text{ mL}"
+                  }
+                ],
+                "finalAnswer": "\\text{mL, L, mL respectively}"
+              }
+            ],
+            "tips": [
+              "1 mL = 1 cm³ is worth memorizing — it connects liquid capacity to solid volume.",
+              "A cubic meter of water is exactly 1000 L and masses 1000 kg — the metric system is one design.",
+              "Kiloliters are rare in daily life; pools and water towers are the main sightings."
+            ]
+          }
         },
         {
           "id": "MF.UC.1.6",
@@ -1593,7 +1763,41 @@
           "skills": [
             "Convert between metric units of volume/capacity (e.g., mL to L)"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1",
+          "content": {
+            "explanation": "Converting metric capacity is the same thousand-fold ladder: liters to milliliters multiplies by 1000, milliliters to liters divides by 1000. Multi-step problems chain conversions with arithmetic — convert first, then add or compare, because mixing units in one calculation is the classic mistake.",
+            "keyFormula": {
+              "label": "Capacity conversions",
+              "formula": "\\text{L} \\xrightarrow{\\times 1000} \\text{mL} \\qquad \\text{mL} \\xrightarrow{\\div 1000} \\text{L}",
+              "explanation": "Convert everything to one unit before combining amounts."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A pitcher holds 1.8 L of juice. Three 450 mL glasses are poured. How many milliliters remain?",
+                "problem": "1.8 \\text{ L} - 3 \\times 450 \\text{ mL}",
+                "steps": [
+                  {
+                    "description": "Convert the pitcher to milliliters first.",
+                    "math": "1.8 \\times 1000 = 1800 \\text{ mL}"
+                  },
+                  {
+                    "description": "Compute the poured amount.",
+                    "math": "3 \\times 450 = 1350 \\text{ mL}"
+                  },
+                  {
+                    "description": "Subtract in the same unit.",
+                    "math": "1800 - 1350 = 450 \\text{ mL}"
+                  }
+                ],
+                "finalAnswer": "450 \\text{ mL}"
+              }
+            ],
+            "tips": [
+              "Never mix units mid-calculation — 1.8 − 1350 is a trap, not a shortcut.",
+              "Pick the working unit that keeps numbers friendly (usually the smaller one).",
+              "Convert back at the end if the question asks for liters."
+            ]
+          }
         },
         {
           "id": "MF.UC.2.1",
@@ -1601,7 +1805,41 @@
           "skills": [
             "Identify and use common imperial units of length (in, ft, yd, mi)"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1",
+          "content": {
+            "explanation": "The imperial (US customary) system measures length in inches, feet, yards, and miles — with no single multiplier between them: 12 inches in a foot, 3 feet in a yard, 5280 feet in a mile. Memorizing the four links is unavoidable, and anchors help: a foot is a ruler, a yard is a baseball bat, a mile is about 20 minutes of walking.",
+            "keyFormula": {
+              "label": "Imperial length chain",
+              "formula": "1 \\text{ ft} = 12 \\text{ in} \\qquad 1 \\text{ yd} = 3 \\text{ ft} \\qquad 1 \\text{ mi} = 5280 \\text{ ft}",
+              "explanation": "Unlike metric, each link has its own factor: 12, 3, 1760 yards, or 5280 feet."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Choose the best unit: your height, the length of a football field, a road trip.",
+                "problem": "\\text{height, field, road trip}",
+                "steps": [
+                  {
+                    "description": "Heights mix feet and inches — like 5 ft 7 in.",
+                    "math": "5\\text{'}7\\text{''}"
+                  },
+                  {
+                    "description": "A football field is 100 yards.",
+                    "math": "100 \\text{ yd}"
+                  },
+                  {
+                    "description": "Road trips are measured in miles.",
+                    "math": "\\approx 300 \\text{ mi}"
+                  }
+                ],
+                "finalAnswer": "\\text{ft/in, yd, mi respectively}"
+              }
+            ],
+            "tips": [
+              "A yard is exactly 3 feet — picture three rulers end to end.",
+              "5280 is the awkward one: remember five tomatoes (five-two-eight-oh).",
+              "For rough metric conversion, 1 inch ≈ 2.5 cm and 1 mile ≈ 1.6 km."
+            ]
+          }
         },
         {
           "id": "MF.UC.2.2",
@@ -1609,7 +1847,41 @@
           "skills": [
             "Convert between imperial units of length (e.g., inches to feet, yards to miles)"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1",
+          "content": {
+            "explanation": "Converting imperial lengths means multiplying or dividing by the link factor: feet to inches multiplies by 12, inches to feet divides by 12, feet to yards divides by 3. Division often leaves a remainder, which is normal — 50 inches is 4 ft 2 in, not a decimal. Multi-link conversions chain the factors.",
+            "keyFormula": {
+              "label": "Imperial length conversions",
+              "formula": "\\text{ft} \\xrightarrow{\\times 12} \\text{in} \\qquad \\text{yd} \\xrightarrow{\\times 3} \\text{ft} \\xrightarrow{\\times 12} \\text{in}",
+              "explanation": "Bigger to smaller multiplies; smaller to bigger divides — remainder becomes the smaller unit."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Convert 4 yards to inches, and 50 inches to feet and inches.",
+                "problem": "4 \\text{ yd} = \\Box \\text{ in} \\qquad 50 \\text{ in} = \\Box \\text{ ft} \\; \\Box \\text{ in}",
+                "steps": [
+                  {
+                    "description": "Yards to feet: multiply by 3.",
+                    "math": "4 \\times 3 = 12 \\text{ ft}"
+                  },
+                  {
+                    "description": "Feet to inches: multiply by 12.",
+                    "math": "12 \\times 12 = 144 \\text{ in}"
+                  },
+                  {
+                    "description": "For 50 inches, divide by 12 and keep the remainder.",
+                    "math": "50 \\div 12 = 4 \\text{ r } 2 \\Rightarrow 4 \\text{ ft } 2 \\text{ in}"
+                  }
+                ],
+                "finalAnswer": "144 \\text{ in; } 4 \\text{ ft } 2 \\text{ in}"
+              }
+            ],
+            "tips": [
+              "Chain multi-link conversions one step at a time: yd → ft → in.",
+              "Remainders in imperial conversions are honest answers — feet and inches travel together.",
+              "Check: 4 ft 2 in must rebuild to 4 × 12 + 2 = 50 inches."
+            ]
+          }
         },
         {
           "id": "MF.UC.2.3",
@@ -1617,7 +1889,41 @@
           "skills": [
             "Identify and use common imperial units of weight (oz, lb, ton)"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1",
+          "content": {
+            "explanation": "Imperial weight uses ounces, pounds, and tons: 16 ounces in a pound, 2000 pounds in a ton. A slice of bread is about an ounce, a bag of flour about 5 pounds, a small car about a ton and a half. Note the ton is 2000 lb in the US — not 1000 kg, which is a metric tonne.",
+            "keyFormula": {
+              "label": "Imperial weight chain",
+              "formula": "1 \\text{ lb} = 16 \\text{ oz} \\qquad 1 \\text{ ton} = 2000 \\text{ lb}",
+              "explanation": "Two links to memorize: 16 and 2000."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Choose the best unit: a letter, a newborn baby, a delivery truck.",
+                "problem": "\\text{letter, baby, truck}",
+                "steps": [
+                  {
+                    "description": "A letter is about an ounce.",
+                    "math": "\\approx 1 \\text{ oz}"
+                  },
+                  {
+                    "description": "Babies are weighed in pounds and ounces — like 7 lb 4 oz.",
+                    "math": "\\approx 7 \\text{ lb}"
+                  },
+                  {
+                    "description": "Trucks are measured in tons.",
+                    "math": "\\approx 3 \\text{ tons}"
+                  }
+                ],
+                "finalAnswer": "\\text{oz, lb, tons respectively}"
+              }
+            ],
+            "tips": [
+              "16 ounces — picture a pound as 16 slices of bread.",
+              "US ton (2000 lb) ≠ metric tonne (1000 kg ≈ 2205 lb) — close, not equal.",
+              "For rough metric conversion, 1 kg ≈ 2.2 lb, so halve a kilogram weight and add a tenth."
+            ]
+          }
         },
         {
           "id": "MF.UC.2.4",
@@ -1625,7 +1931,37 @@
           "skills": [
             "Convert between imperial units of weight (e.g., ounces to pounds)"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1",
+          "content": {
+            "explanation": "Converting imperial weights multiplies or divides by 16 (ounces and pounds) or 2000 (pounds and tons). Remainders appear again: 40 ounces is 2 lb 8 oz. The same discipline applies — one link at a time, and check direction (ounces should outnumber pounds).",
+            "keyFormula": {
+              "label": "Imperial weight conversions",
+              "formula": "\\text{lb} \\xrightarrow{\\times 16} \\text{oz} \\qquad \\text{lb} \\xrightarrow{\\div 2000} \\text{ton}",
+              "explanation": "Bigger to smaller multiplies; smaller to bigger divides, remainder rides along as the smaller unit."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A package weighs 3 lb 4 oz. Convert it to ounces for the shipping label. A whale weighs 9000 lb — how many tons?",
+                "problem": "3 \\text{ lb } 4 \\text{ oz} = \\Box \\text{ oz} \\qquad 9000 \\text{ lb} = \\Box \\text{ tons}",
+                "steps": [
+                  {
+                    "description": "Convert the pounds, then add the extra ounces.",
+                    "math": "3 \\times 16 + 4 = 52 \\text{ oz}"
+                  },
+                  {
+                    "description": "Pounds to tons: divide by 2000.",
+                    "math": "9000 \\div 2000 = 4.5 \\text{ tons}"
+                  }
+                ],
+                "finalAnswer": "52 \\text{ oz; } 4.5 \\text{ tons}"
+              }
+            ],
+            "tips": [
+              "Mixed units convert by parts: pounds first, then add the leftover ounces.",
+              "Decimal tons are fine; decimal pounds are unusual — prefer lb + oz.",
+              "Reverse-check: 52 oz ÷ 16 = 3 r 4, rebuilding 3 lb 4 oz."
+            ]
+          }
         },
         {
           "id": "MF.UC.2.5",
@@ -1633,7 +1969,41 @@
           "skills": [
             "Identify and use common imperial units of volume/capacity (fl oz, cup, pint, quart, gal)"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1",
+          "content": {
+            "explanation": "Imperial capacity runs from teaspoons to gallons: 3 teaspoons in a tablespoon, 8 fluid ounces in a cup, 2 cups in a pint, 2 pints in a quart, 4 quarts in a gallon. The doubling structure from cups upward (2, 2, 4) makes the big four — cup, pint, quart, gallon — the ones worth memorizing cold.",
+            "keyFormula": {
+              "label": "Imperial capacity chain",
+              "formula": "1 \\text{ gal} = 4 \\text{ qt} \\qquad 1 \\text{ qt} = 2 \\text{ pt} \\qquad 1 \\text{ pt} = 2 \\text{ c} \\qquad 1 \\text{ c} = 8 \\text{ fl oz}",
+              "explanation": "A gallon is 4 quarts; each quart is 2 pints; each pint is 2 cups; each cup is 8 fluid ounces."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "How many cups are in a gallon of milk?",
+                "problem": "1 \\text{ gal} = \\Box \\text{ c}",
+                "steps": [
+                  {
+                    "description": "Gallons to quarts.",
+                    "math": "1 \\times 4 = 4 \\text{ qt}"
+                  },
+                  {
+                    "description": "Quarts to pints.",
+                    "math": "4 \\times 2 = 8 \\text{ pt}"
+                  },
+                  {
+                    "description": "Pints to cups.",
+                    "math": "8 \\times 2 = 16 \\text{ c}"
+                  }
+                ],
+                "finalAnswer": "16 \\text{ cups}"
+              }
+            ],
+            "tips": [
+              "The Gallon Man drawing (big G with 4 Qs, 2 Ps each, 2 Cs each) is a proven memory aid.",
+              "16 cups in a gallon — the same 16 as ounces in a pound, an easy coincidence to exploit.",
+              "Fluid ounces measure volume; ounces measure weight — same word, different quantity."
+            ]
+          }
         },
         {
           "id": "MF.UC.2.6",
@@ -1641,7 +2011,37 @@
           "skills": [
             "Convert between imperial units of volume/capacity (e.g., cups to quarts)"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1",
+          "content": {
+            "explanation": "Converting imperial capacity chains the cup-pint-quart-gallon factors: multiply going down the chain, divide going up, one link at a time. Kitchen math is the daily workout for this — doubling a recipe, scaling a punch bowl, splitting a gallon into cups.",
+            "keyFormula": {
+              "label": "Capacity conversions",
+              "formula": "\\text{gal} \\xrightarrow{\\times 4} \\text{qt} \\xrightarrow{\\times 2} \\text{pt} \\xrightarrow{\\times 2} \\text{c}",
+              "explanation": "Down the chain multiplies; up the chain divides. Reverse arrows undo each other."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A punch recipe calls for 3 quarts of juice. You only have a 1-cup measure. How many cups do you need?",
+                "problem": "3 \\text{ qt} = \\Box \\text{ c}",
+                "steps": [
+                  {
+                    "description": "Quarts to pints: multiply by 2.",
+                    "math": "3 \\times 2 = 6 \\text{ pt}"
+                  },
+                  {
+                    "description": "Pints to cups: multiply by 2.",
+                    "math": "6 \\times 2 = 12 \\text{ c}"
+                  }
+                ],
+                "finalAnswer": "12 \\text{ cups}"
+              }
+            ],
+            "tips": [
+              "One link at a time — skipping from quarts straight to cups invites factor mix-ups.",
+              "Quarts to cups is ×4 total (2 × 2), a shortcut worth knowing once the chain is solid.",
+              "Sanity check: 12 cups should be a little less than a full gallon's 16."
+            ]
+          }
         },
         {
           "id": "MF.UC.3.1",
@@ -1650,7 +2050,41 @@
             "Define conversion factor",
             "Recognize equivalence ratios (e.g., 1 in = 2.54 cm)"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.RP.A.3d"
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3d",
+          "content": {
+            "explanation": "A conversion factor is a fraction equal to 1, built from a unit equivalence: since 12 inches = 1 foot, both 12 in/1 ft and 1 ft/12 in equal 1. Multiplying by 1 never changes a quantity — it only changes the units. Choosing which way to flip the fraction is the whole skill: the unit you want to lose must sit opposite its twin so they cancel.",
+            "keyFormula": {
+              "label": "Conversion factor",
+              "formula": "\\frac{12 \\text{ in}}{1 \\text{ ft}} = 1 \\qquad \\frac{1 \\text{ ft}}{12 \\text{ in}} = 1",
+              "explanation": "Both fractions equal 1 because top and bottom are the same length. Multiply by whichever one cancels the unwanted unit."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Build the correct conversion factor to change 5 feet into inches.",
+                "problem": "5 \\text{ ft} = \\Box \\text{ in}",
+                "steps": [
+                  {
+                    "description": "Write the measurement as a fraction over 1.",
+                    "math": "\\frac{5 \\text{ ft}}{1}"
+                  },
+                  {
+                    "description": "Choose the factor with feet on the bottom so feet cancel.",
+                    "math": "\\frac{5 \\text{ ft}}{1} \\times \\frac{12 \\text{ in}}{1 \\text{ ft}}"
+                  },
+                  {
+                    "description": "Cancel and compute.",
+                    "math": "5 \\times 12 = 60 \\text{ in}"
+                  }
+                ],
+                "finalAnswer": "60 \\text{ in}"
+              }
+            ],
+            "tips": [
+              "Unit you want goes on top; unit you are leaving goes on the bottom.",
+              "If the units do not cancel, the factor is upside down — flip it.",
+              "Every equivalence makes two factors; only one cancels correctly."
+            ]
+          }
         },
         {
           "id": "MF.UC.3.2",
@@ -1658,7 +2092,41 @@
           "skills": [
             "Use conversion factors to convert a quantity from one unit to another (e.g., inches to cm)"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-Q.A.1"
+          "standard": "CCSS.MATH.CONTENT.N-Q.A.1",
+          "content": {
+            "explanation": "Dimensional analysis performs a conversion by multiplying by a conversion factor and letting the units cancel like common factors in fractions. Write the starting measurement, multiply, strike through the matching units, and compute what remains. The units tell you whether the setup is right before any arithmetic happens.",
+            "keyFormula": {
+              "label": "Single-step dimensional analysis",
+              "formula": "48 \\text{ in} \\times \\frac{1 \\text{ ft}}{12 \\text{ in}} = \\frac{48}{12} \\text{ ft} = 4 \\text{ ft}",
+              "explanation": "The inches cancel top and bottom, leaving feet — the unit you wanted."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Convert 2.5 kilometers to meters using dimensional analysis.",
+                "problem": "2.5 \\text{ km} = \\Box \\text{ m}",
+                "steps": [
+                  {
+                    "description": "Multiply by the factor with km on the bottom.",
+                    "math": "2.5 \\text{ km} \\times \\frac{1000 \\text{ m}}{1 \\text{ km}}"
+                  },
+                  {
+                    "description": "Cancel the kilometers.",
+                    "math": "2.5 \\times 1000 \\text{ m}"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "2500 \\text{ m}"
+                  }
+                ],
+                "finalAnswer": "2500 \\text{ m}"
+              }
+            ],
+            "tips": [
+              "Cross out canceled units on paper — it makes the logic visible.",
+              "If the leftover unit is not the one you want, something is flipped.",
+              "The number and the unit travel together; never drop the unit mid-problem."
+            ]
+          }
         },
         {
           "id": "MF.UC.3.3",
@@ -1666,7 +2134,41 @@
           "skills": [
             "Apply a sequence of conversion factors to convert units (e.g., miles to cm)"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-Q.A.1"
+          "standard": "CCSS.MATH.CONTENT.N-Q.A.1",
+          "content": {
+            "explanation": "Multi-step conversions chain several conversion factors in one line: each factor cancels one unit and introduces the next, until only the target unit survives. 2 miles to inches multiplies by 5280 ft/1 mi, then 12 in/1 ft — miles and feet both cancel, inches remain. One long fraction beats many small ones because every cancellation is visible.",
+            "keyFormula": {
+              "label": "Chaining factors",
+              "formula": "2 \\text{ mi} \\times \\frac{5280 \\text{ ft}}{1 \\text{ mi}} \\times \\frac{12 \\text{ in}}{1 \\text{ ft}} = 126{,}720 \\text{ in}",
+              "explanation": "Miles cancel, feet cancel, inches survive. Multiply straight across."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Convert 3 gallons to cups in one dimensional-analysis chain.",
+                "problem": "3 \\text{ gal} = \\Box \\text{ c}",
+                "steps": [
+                  {
+                    "description": "Set up the chain: gallons to quarts to pints to cups.",
+                    "math": "3 \\text{ gal} \\times \\frac{4 \\text{ qt}}{1 \\text{ gal}} \\times \\frac{2 \\text{ pt}}{1 \\text{ qt}} \\times \\frac{2 \\text{ c}}{1 \\text{ pt}}"
+                  },
+                  {
+                    "description": "Cancel gal, qt, and pt — only cups remain.",
+                    "math": "3 \\times 4 \\times 2 \\times 2 \\text{ c}"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "48 \\text{ c}"
+                  }
+                ],
+                "finalAnswer": "48 \\text{ cups}"
+              }
+            ],
+            "tips": [
+              "Build the chain backward if stuck: start from the target unit and ask what reaches it.",
+              "Every factor still equals 1 — the value never changes, only the label.",
+              "Check the direction of the answer: 3 gallons should become a lot of cups, not a fraction of one."
+            ]
+          }
         },
         {
           "id": "MF.UC.3.4",
@@ -1674,7 +2176,41 @@
           "skills": [
             "Apply dimensional analysis to convert compound units"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-Q.A.1"
+          "standard": "CCSS.MATH.CONTENT.N-Q.A.1",
+          "content": {
+            "explanation": "Rates carry two units — miles per hour has distance over time — so converting a rate means converting both parts, usually with two factors in one chain. 60 mi/h to feet per second converts miles to feet AND hours to seconds; the hour factor must sit so hours cancel. Rates are where dimensional analysis really earns its keep.",
+            "keyFormula": {
+              "label": "Converting a rate",
+              "formula": "60 \\frac{\\text{mi}}{\\text{h}} \\times \\frac{5280 \\text{ ft}}{1 \\text{ mi}} \\times \\frac{1 \\text{ h}}{3600 \\text{ s}} = 88 \\frac{\\text{ft}}{\\text{s}}",
+              "explanation": "Miles cancel against miles, hours against hours; what survives is feet per second."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A car travels at 60 miles per hour. Convert this speed to feet per second.",
+                "problem": "60 \\frac{\\text{mi}}{\\text{h}} = \\Box \\frac{\\text{ft}}{\\text{s}}",
+                "steps": [
+                  {
+                    "description": "Set up factors to cancel miles and hours.",
+                    "math": "60 \\frac{\\text{mi}}{\\text{h}} \\times \\frac{5280 \\text{ ft}}{1 \\text{ mi}} \\times \\frac{1 \\text{ h}}{3600 \\text{ s}}"
+                  },
+                  {
+                    "description": "Cancel mi with mi and h with h.",
+                    "math": "\\frac{60 \\times 5280}{3600} \\frac{\\text{ft}}{\\text{s}}"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "\\frac{316{,}800}{3600} = 88 \\frac{\\text{ft}}{\\text{s}}"
+                  }
+                ],
+                "finalAnswer": "88 \\text{ ft/s}"
+              }
+            ],
+            "tips": [
+              "The 60 mi/h = 88 ft/s pair is worth memorizing — physics uses it constantly.",
+              "Units in the denominator cancel with factors whose matching unit sits on top, and vice versa.",
+              "Per means divided by: miles per hour is literally miles/hour, a fraction."
+            ]
+          }
         }
       ]
     },
