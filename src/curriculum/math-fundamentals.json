@@ -14,7 +14,49 @@
             "Recall products of single-digit numbers (1x1 to 6x9)",
             "Solve basic multiplication problems"
           ],
-          "standard": "CCSS.MATH.CONTENT.3.OA.A.1"
+          "standard": "CCSS.MATH.CONTENT.3.OA.A.1",
+          "content": {
+            "explanation": "Multiplication facts through 6×9 are the foundation of all later arithmetic. Instead of memorizing 45 isolated facts, learn the structures behind them: multiplication is repeated addition, an array of rows and columns, and — most importantly — commutative, so 4×6 and 6×4 are the same fact. That one property cuts the table nearly in half.",
+            "keyFormula": {
+              "label": "Commutative property",
+              "formula": "a \\times b = b \\times a",
+              "explanation": "The order of the factors never changes the product — learn 3×6 and you already know 6×3."
+            },
+            "diagrams": [
+              {
+                "caption": "4 × 6 = 24: four rows of six dots. Turn the page sideways and the same array is 6 × 4.",
+                "tikz": "\\begin{tikzpicture}[scale=0.55]\n  \\foreach \\x in {0,...,5} {\\foreach \\y in {0,...,3} {\\fill[blue!70] (\\x,\\y) circle (0.14);}}\n  \\node[below] at (2.5,-0.5) {6 columns};\n  \\node[rotate=90, above] at (-0.8,1.5) {4 rows};\n  \\node at (2.5,4.2) {4 rows of 6 $= 24$ dots};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"153.362\" height=\"125.555\" viewBox=\"-72 -72 115.022 94.166\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#4c4cff\" stroke=\"none\" d=\"M-44.25.261a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-44.25-15.388a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-44.25-31.037a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-44.25-46.686a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-28.601.261a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-28.601-15.388a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-28.601-31.037a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-28.601-46.686a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-12.952.261a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-12.952-15.388a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-12.952-31.037a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M-12.952-46.686a2.19 2.19 0 1 0-4.381 0 2.19 2.19 0 0 0 4.382 0M2.697.261a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M2.697-15.388a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M2.697-31.037a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M2.697-46.686a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M18.346.261a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M18.346-15.388a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M18.346-31.037a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M18.346-46.686a2.19 2.19 0 1 0-4.38 0 2.19 2.19 0 0 0 4.38 0M33.996.261a2.19 2.19 0 1 0-4.382 0 2.19 2.19 0 0 0 4.382 0M33.996-15.388a2.19 2.19 0 1 0-4.382 0 2.19 2.19 0 0 0 4.382 0M33.996-31.037a2.19 2.19 0 1 0-4.382 0 2.19 2.19 0 0 0 4.382 0M33.996-46.686a2.19 2.19 0 1 0-4.382 0 2.19 2.19 0 0 0 4.382 0m-2.19 0\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-46.44\" y=\".261\" transform=\"translate(17.15 18.302)\">6</text><text x=\"-38.107\" y=\".261\" transform=\"translate(17.15 18.302)\">columns</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-46.44\" y=\".261\" transform=\"rotate(-90 -59.169 3.585)\">4</text><text x=\"-38.107\" y=\".261\" transform=\"rotate(-90 -59.169 3.585)\">ro</text><text x=\"-29.468\" y=\".261\" transform=\"rotate(-90 -59.169 3.585)\">ws</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-46.44\" y=\".261\" transform=\"translate(-7.613 -62.254)\">4</text><text x=\"-38.107\" y=\".261\" transform=\"translate(-7.613 -62.254)\">ro</text><text x=\"-29.468\" y=\".261\" transform=\"translate(-7.613 -62.254)\">ws</text><text x=\"-14.968\" y=\".261\" transform=\"translate(-7.613 -62.254)\">of</text><text x=\"-3.579\" y=\".261\" transform=\"translate(-7.613 -62.254)\">6</text><text x=\"4.754\" y=\".261\" transform=\"translate(-7.613 -62.254)\">=</text><text x=\"15.31\" y=\".261\" transform=\"translate(-7.613 -62.254)\">24</text><text x=\"28.643\" y=\".261\" transform=\"translate(-7.613 -62.254)\">dots</text></g></g></svg>",
+                "tikzHash": "e1c740b3dc"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Use the doubling strategy to find 6 × 8 without counting.",
+                "problem": "6 \\times 8",
+                "steps": [
+                  {
+                    "description": "Break 8 into two 4s — doubling is easy.",
+                    "math": "6 \\times 8 = 6 \\times 4 + 6 \\times 4"
+                  },
+                  {
+                    "description": "You know 6 × 4 = 24.",
+                    "math": "24 + 24"
+                  },
+                  {
+                    "description": "Add the two halves.",
+                    "math": "24 + 24 = 48"
+                  }
+                ],
+                "finalAnswer": "48"
+              }
+            ],
+            "tips": [
+              "Master the easy anchors first: ×1 is the number itself, ×2 is doubling, ×5 always ends in 0 or 5, ×10 adds a zero.",
+              "Square numbers (3×3, 4×4, 5×5, 6×6) are the backbone — neighboring facts are one step away.",
+              "If 6×7 escapes you, rebuild it: 6×6 = 36, plus one more 6 makes 42."
+            ]
+          }
         },
         {
           "id": "MF.FB.1.2",
@@ -23,7 +65,41 @@
             "Recall products of single-digit numbers (7x1 to 12x12)",
             "Solve basic multiplication problems"
           ],
-          "standard": "CCSS.MATH.CONTENT.3.OA.A.1"
+          "standard": "CCSS.MATH.CONTENT.3.OA.A.1",
+          "content": {
+            "explanation": "The upper facts (7 through 12) intimidate students, but each factor has a trick. Sevens and eights yield to the distributive property (7×8 = 7×5 + 7×3), nines have the digit-sum pattern (the digits of every 9-fact add to 9), elevens repeat the digit up to 9, and twelves are just ten-times plus two-times.",
+            "keyFormula": {
+              "label": "Distributive property",
+              "formula": "a \\times (b + c) = a \\times b + a \\times c",
+              "explanation": "Split any hard factor into friendly pieces — multiply each piece, then add."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find 7 × 8 by splitting one factor.",
+                "problem": "7 \\times 8",
+                "steps": [
+                  {
+                    "description": "Split 8 into 5 + 3, two friendly facts.",
+                    "math": "7 \\times 8 = 7 \\times (5 + 3)"
+                  },
+                  {
+                    "description": "Multiply each piece.",
+                    "math": "7 \\times 5 = 35, \\quad 7 \\times 3 = 21"
+                  },
+                  {
+                    "description": "Add the pieces.",
+                    "math": "35 + 21 = 56"
+                  }
+                ],
+                "finalAnswer": "56"
+              }
+            ],
+            "tips": [
+              "Remember 5, 6, 7, 8 in order: 56 = 7 × 8.",
+              "Nines check: the digits of 9×7 = 63 add to 9 (6 + 3). If yours do not, recheck.",
+              "For ×11 through 9, repeat the digit: 7×11 = 77. For ×12, do ×10 + ×2."
+            ]
+          }
         },
         {
           "id": "MF.FB.1.3",
@@ -32,7 +108,49 @@
             "Relate division to multiplication",
             "Solve basic division problems (e.g., 12 ÷ 3)"
           ],
-          "standard": "CCSS.MATH.CONTENT.3.OA.B.6"
+          "standard": "CCSS.MATH.CONTENT.3.OA.B.6",
+          "content": {
+            "explanation": "Division is multiplication looking backward: 12 ÷ 3 asks which number times 3 makes 12. Every multiplication fact therefore hides two division facts, and the three numbers together are called a fact family. If you know your multiplication table, you already know most of the division table.",
+            "keyFormula": {
+              "label": "Division as the inverse",
+              "formula": "a \\div b = c \\quad \\Longleftrightarrow \\quad c \\times b = a",
+              "explanation": "To check any division, multiply the answer by the divisor — you must get back the dividend."
+            },
+            "diagrams": [
+              {
+                "caption": "One fact family, four facts: 3×4=12, 4×3=12, 12÷3=4, 12÷4=3.",
+                "tikz": "\\begin{tikzpicture}[scale=1.1]\n  \\draw[thick] (0,1.8) -- (-1.5,0) -- (1.5,0) -- cycle;\n  \\node at (0,1.45) {12};\n  \\node at (-1.15,0.15) {3};\n  \\node at (1.15,0.15) {4};\n  \\node at (0,0.45) {fact family};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"126.259\" height=\"78.13\" viewBox=\"-72 -72 94.695 58.597\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" stroke-width=\".8\" d=\"M-24.923-71.87-71.87-15.533h93.895Z\"/><text x=\"-24.923\" y=\"-15.533\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-5 -42.16)\">12</text><text x=\"-24.923\" y=\"-15.533\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-38.493 -1.472)\">3</text><text x=\"-24.923\" y=\"-15.533\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(33.493 -1.472)\">4</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-24.923\" y=\"-15.533\" transform=\"translate(-23.472 -11.584)\">fact</text><text x=\"-5.2\" y=\"-15.533\" transform=\"translate(-23.472 -11.584)\">family</text></g></g></svg>",
+                "tikzHash": "78cd61e52b"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find 42 ÷ 6 using the matching multiplication fact.",
+                "problem": "42 \\div 6",
+                "steps": [
+                  {
+                    "description": "Ask the multiplication question: 6 times what makes 42?",
+                    "math": "6 \\times \\Box = 42"
+                  },
+                  {
+                    "description": "Recall the fact 6 × 7 = 42.",
+                    "math": "\\Box = 7"
+                  },
+                  {
+                    "description": "Check by multiplying back.",
+                    "math": "7 \\times 6 = 42 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "7"
+              }
+            ],
+            "tips": [
+              "Dividing by 1 gives the number itself; dividing a number by itself gives 1.",
+              "You can never divide by 0 — no number times 0 makes anything but 0.",
+              "Write the fact family when stuck: seeing 6, 7, 42 together usually reveals the answer."
+            ]
+          }
         },
         {
           "id": "MF.FB.1.4",
@@ -40,7 +158,41 @@
           "skills": [
             "Fluently solve mixed multiplication and division problems"
           ],
-          "standard": "CCSS.MATH.CONTENT.3.OA.A.1"
+          "standard": "CCSS.MATH.CONTENT.3.OA.A.1",
+          "content": {
+            "explanation": "Fluency means more than speed: it is choosing the right operation in context. Multiplication fits equal groups being combined (rows of chairs, packs of pencils); division fits sharing equally or finding how many groups. Read for the structure — total unknown points to multiplication; group size or number of groups unknown points to division.",
+            "keyFormula": {
+              "label": "The two structures",
+              "formula": "\\text{groups} \\times \\text{size of each} = \\text{total}",
+              "explanation": "Given any two of the three, the third comes from multiplying or dividing."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A theater has 8 rows with 6 seats in each row. Then 48 programs are shared equally among the 8 rows. How many seats total, and how many programs per row?",
+                "problem": "8 \\times 6 \\quad \\text{and} \\quad 48 \\div 8",
+                "steps": [
+                  {
+                    "description": "Seats: equal groups combined — multiply.",
+                    "math": "8 \\times 6 = 48 \\text{ seats}"
+                  },
+                  {
+                    "description": "Programs: shared equally — divide.",
+                    "math": "48 \\div 8 = 6 \\text{ programs per row}"
+                  },
+                  {
+                    "description": "Check the division with multiplication.",
+                    "math": "6 \\times 8 = 48 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "48 \\text{ seats; } 6 \\text{ programs per row}"
+              }
+            ],
+            "tips": [
+              "Underline what the question asks for before computing — total, size of each group, or number of groups.",
+              "Estimate: if groups × size overshoots the total wildly, the operation choice is wrong.",
+              "Mixed practice is about switching gears — say out loud why you chose × or ÷."
+            ]
+          }
         },
         {
           "id": "MF.FB.2.1",
@@ -48,7 +200,53 @@
           "skills": [
             "Divide multi-digit numbers by single-digit divisors using the long division algorithm"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.NBT.B.6"
+          "standard": "CCSS.MATH.CONTENT.4.NBT.B.6",
+          "content": {
+            "explanation": "Long division breaks a big division into a repeating cycle of small steps: divide the current digits, multiply back, subtract, and bring down the next digit — repeat until nothing is left to bring down. When the final subtraction leaves 0, the division comes out even.",
+            "keyFormula": {
+              "label": "The cycle",
+              "formula": "\\text{Divide} \\rightarrow \\text{Multiply} \\rightarrow \\text{Subtract} \\rightarrow \\text{Bring down}",
+              "explanation": "Repeat D-M-S-B for each digit of the dividend, left to right."
+            },
+            "diagrams": [
+              {
+                "caption": "96 ÷ 4 = 24: 9 ÷ 4 = 2 (subtract 8), bring down 6, then 16 ÷ 4 = 4 with nothing left over.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\node at (0,0) {4};\n  \\node at (0.45,0) {)};\n  \\node at (1.3,0) {96};\n  \\draw (0.72,0.35) -- (1.88,0.35);\n  \\node at (1.3,0.75) {24};\n  \\node at (1.05,-0.6) {-8};\n  \\draw (0.75,-0.95) -- (1.35,-0.95);\n  \\node at (1.35,-1.3) {16};\n  \\node at (1.3,-1.9) {-16};\n  \\draw (0.75,-2.25) -- (1.85,-2.25);\n  \\node at (1.7,-2.6) {0};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"73.598\" height=\"131.86\" viewBox=\"-72 -72 55.198 98.895\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-2.5 3.222)\">4</text><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(9.579 2.5)\">)</text><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(28.29 3.222)\">96</text><path fill=\"none\" d=\"M-48-55.472h29.705\"/><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(28.29 -15.983)\">24</text><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(22.721 18.587)\">-8</text><path fill=\"none\" d=\"M-47.232-22.183h15.365\"/><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(29.57 36.512)\">16</text><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(26.623 51.876)\">-16</text><path fill=\"none\" d=\"M-47.232 11.107h28.169\"/><text x=\"-66.437\" y=\"-46.509\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(41.032 69.801)\">0</text></g></svg>",
+                "tikzHash": "9d8b6dc5ea"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Divide using long division.",
+                "problem": "96 \\div 4",
+                "steps": [
+                  {
+                    "description": "Divide: 4 goes into 9 two times. Write 2 above.",
+                    "math": "2 \\times 4 = 8"
+                  },
+                  {
+                    "description": "Subtract: 9 − 8 = 1. Bring down the 6 to make 16.",
+                    "math": "9 - 8 = 1 \\rightarrow 16"
+                  },
+                  {
+                    "description": "Divide again: 4 goes into 16 four times. Write 4 above.",
+                    "math": "4 \\times 4 = 16"
+                  },
+                  {
+                    "description": "Subtract: 16 − 16 = 0 — it comes out even.",
+                    "math": "16 - 16 = 0"
+                  }
+                ],
+                "finalAnswer": "24"
+              }
+            ],
+            "tips": [
+              "Keep columns aligned — most long-division errors are place-value slips, not arithmetic.",
+              "Each digit of the quotient must be the largest one that still fits; if the subtraction goes negative, your digit was too big.",
+              "Always verify with multiplication: quotient × divisor must rebuild the dividend."
+            ]
+          }
         },
         {
           "id": "MF.FB.2.2",
@@ -56,7 +254,45 @@
           "skills": [
             "Divide multi-digit numbers by single-digit or two-digit divisors, expressing remainders"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.NBT.B.6"
+          "standard": "CCSS.MATH.CONTENT.5.NBT.B.6",
+          "content": {
+            "explanation": "When the dividend is not an exact multiple of the divisor, the last subtraction leaves a remainder. You can report it three ways: as a remainder (16 r 2), as a fraction of the divisor (16 2/3), or by continuing into decimals. The meaning never changes: dividend = divisor × quotient + remainder.",
+            "keyFormula": {
+              "label": "The remainder identity",
+              "formula": "\\text{dividend} = \\text{divisor} \\times \\text{quotient} + \\text{remainder}",
+              "explanation": "The remainder is always smaller than the divisor — if it is not, the quotient digit was too small."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Divide 50 by 3 and express the answer with a remainder, then as a mixed number.",
+                "problem": "50 \\div 3",
+                "steps": [
+                  {
+                    "description": "3 goes into 5 once: 1 × 3 = 3, subtract to get 2, bring down 0 to make 20.",
+                    "math": "5 - 3 = 2 \\rightarrow 20"
+                  },
+                  {
+                    "description": "3 goes into 20 six times: 6 × 3 = 18.",
+                    "math": "20 - 18 = 2"
+                  },
+                  {
+                    "description": "The 2 left over is the remainder; as a fraction it sits over the divisor.",
+                    "math": "50 \\div 3 = 16 \\text{ r } 2 = 16\\frac{2}{3}"
+                  },
+                  {
+                    "description": "Check with the identity.",
+                    "math": "3 \\times 16 + 2 = 50 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "16 \\text{ r } 2 = 16\\frac{2}{3}"
+              }
+            ],
+            "tips": [
+              "The remainder must be smaller than the divisor — remainder 3 when dividing by 3 means you stopped one step too early.",
+              "Remainder over divisor gives the fractional part: r 2 with divisor 3 is 2/3.",
+              "In word problems, context decides: leftover buses need rounding up; leftover pizza slices become fractions."
+            ]
+          }
         },
         {
           "id": "MF.FB.3.1",
@@ -65,7 +301,45 @@
             "Define and identify natural numbers",
             "Define and identify whole numbers"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.C.5"
+          "standard": "CCSS.MATH.CONTENT.6.NS.C.5",
+          "content": {
+            "explanation": "Natural numbers are the counting numbers: 1, 2, 3, and so on forever. Whole numbers add exactly one more member — zero. That single difference matters: every natural number is whole, but 0 is whole without being natural. Both sets continue without end and contain no negatives and no fractions.",
+            "keyFormula": {
+              "label": "Natural vs whole",
+              "formula": "\\mathbb{N} = \\{1, 2, 3, \\ldots\\} \\qquad \\mathbb{W} = \\{0, 1, 2, 3, \\ldots\\}",
+              "explanation": "Whole = natural + zero. The only whole number that is not natural is 0."
+            },
+            "diagrams": [
+              {
+                "caption": "Whole numbers start at 0; natural numbers start one tick later, at 1.",
+                "tikz": "\\begin{tikzpicture}[scale=1]\n  \\draw[->] (-0.6,0) -- (5.8,0);\n  \\foreach \\x in {0,1,2,3,4,5} {\\draw (\\x,0.12) -- (\\x,-0.12) node[below] {\\x};}\n  \\fill[blue!70] (0,0.35) circle (0.14);\n  \\node[above] at (0,0.5) {whole only};\n  \\foreach \\x in {1,2,3,4,5} {\\fill[red!70] (\\x,0.35) circle (0.14);}\n  \\node[above] at (3,0.5) {natural and whole};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256.042\" height=\"62.274\" viewBox=\"-72 -72 192.031 46.706\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-62.537-42.289h181.638\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".32\" d=\"M117.901-43.889c.1.6 1.2 1.5 1.5 1.6-.3.1-1.4 1-1.5 1.6\"/><path fill=\"none\" d=\"M-45.465-45.703v6.828\"/><text x=\"-45.465\" y=\"-42.289\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-2.5 13.392)\">0</text><path fill=\"none\" d=\"M-17.012-45.703v6.828\"/><text x=\"-45.465\" y=\"-42.289\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(25.953 13.392)\">1</text><path fill=\"none\" d=\"M11.44-45.703v6.828\"/><text x=\"-45.465\" y=\"-42.289\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(54.405 13.392)\">2</text><path fill=\"none\" d=\"M39.893-45.703v6.828\"/><text x=\"-45.465\" y=\"-42.289\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(82.858 13.392)\">3</text><path fill=\"none\" d=\"M68.346-45.703v6.828\"/><text x=\"-45.465\" y=\"-42.289\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(111.311 13.392)\">4</text><path fill=\"none\" d=\"M96.799-45.703v6.828\"/><text x=\"-45.465\" y=\"-42.289\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(139.764 13.392)\">5</text><path fill=\"#4c4cff\" stroke=\"none\" d=\"M-41.481-52.247a3.983 3.983 0 1 0-7.967 0 3.983 3.983 0 0 0 7.967 0m-3.984 0\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-45.465\" y=\"-42.289\" transform=\"translate(-23.472 -19.704)\">whole</text><text x=\"-17.131\" y=\"-42.289\" transform=\"translate(-23.472 -19.704)\">only</text></g><path fill=\"#ff4c4c\" stroke=\"none\" d=\"M-13.029-52.247a3.983 3.983 0 1 0-7.966 0 3.983 3.983 0 0 0 7.966 0M15.424-52.247a3.983 3.983 0 1 0-7.967 0 3.983 3.983 0 0 0 7.967 0M43.877-52.247a3.983 3.983 0 1 0-7.967 0 3.983 3.983 0 0 0 7.967 0M72.33-52.247a3.983 3.983 0 1 0-7.967 0 3.983 3.983 0 0 0 7.967 0M100.78200000000001-52.247a3.983 3.983 0 1 0-7.966 0 3.983 3.983 0 0 0 7.966 0m-3.983 0\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-45.465\" y=\"-42.289\" transform=\"translate(45.622 -17.76)\">natural</text><text x=\"-10.437\" y=\"-42.289\" transform=\"translate(45.622 -17.76)\">and</text><text x=\"9.008\" y=\"-42.289\" transform=\"translate(45.622 -17.76)\">whole</text></g></g></svg>",
+                "tikzHash": "2672aca305"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Classify 0 and 7 as natural, whole, both, or neither.",
+                "problem": "0 \\quad \\text{and} \\quad 7",
+                "steps": [
+                  {
+                    "description": "Natural numbers start at 1, so 0 is not natural — but it is in W.",
+                    "math": "0 \\in \\mathbb{W}, \\quad 0 \\notin \\mathbb{N}"
+                  },
+                  {
+                    "description": "7 is a counting number, so it belongs to both sets.",
+                    "math": "7 \\in \\mathbb{N} \\quad \\text{and} \\quad 7 \\in \\mathbb{W}"
+                  }
+                ],
+                "finalAnswer": "0 \\text{ is whole only; } 7 \\text{ is both}"
+              }
+            ],
+            "tips": [
+              "Memory hook: whole has an extra hole — the 0.",
+              "Counting never starts at 0; nothing being counted is why 0 joined the club later.",
+              "Negatives and fractions belong to neither set — wait for integers and rationals."
+            ]
+          }
         },
         {
           "id": "MF.FB.3.2",
@@ -74,7 +348,45 @@
             "Define and identify integers",
             "Understand positive, negative, and zero on a number line"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.C.5"
+          "standard": "CCSS.MATH.CONTENT.6.NS.C.5",
+          "content": {
+            "explanation": "Integers extend the whole numbers to the left of zero: ..., −3, −2, −1, 0, 1, 2, 3, ... Every whole number is an integer, and every integer has an opposite the same distance from zero on the other side. Integers still contain no fractions — they are the whole amounts, positive, negative, and zero.",
+            "keyFormula": {
+              "label": "Integers",
+              "formula": "\\mathbb{Z} = \\{\\ldots, -3, -2, -1, 0, 1, 2, 3, \\ldots\\}",
+              "explanation": "Whole numbers plus their opposites. Z comes from the German word Zahlen, numbers."
+            },
+            "diagrams": [
+              {
+                "caption": "The number line extends both ways from 0 — every integer has a mirror opposite.",
+                "tikz": "\\begin{tikzpicture}[scale=0.85]\n  \\draw[<->] (-4.8,0) -- (4.8,0);\n  \\foreach \\x in {-4,-3,-2,-1,0,1,2,3,4} {\\draw (\\x,0.12) -- (\\x,-0.12) node[below] {\\x};}\n  \\fill[red!70] (-3,0.4) circle (0.14);\n  \\fill[blue!70] (3,0.4) circle (0.14);\n  \\draw[<->, thick] (-3,0.85) -- (3,0.85);\n  \\node[above] at (0,0.95) {opposites: same distance from 0};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310.102\" height=\"73.257\" viewBox=\"-72 -72 232.576 54.943\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-71.61-33.54h231.256\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".32\" d=\"M-70.41-31.94c-.1-.6-1.2-1.5-1.5-1.6.3-.1 1.4-1 1.5-1.6M158.446-35.14c.1.6 1.2 1.5 1.5 1.6-.3.1-1.4 1-1.5 1.6\"/><path fill=\"none\" d=\"M-52.722-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-100.907 12.88)\">-4</text><path fill=\"none\" d=\"M-28.537-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-76.722 12.88)\">-3</text><path fill=\"none\" d=\"M-4.352-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-52.537 12.88)\">-2</text><path fill=\"none\" d=\"M19.833-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-28.352 12.88)\">-1</text><path fill=\"none\" d=\"M44.018-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-2.5 12.88)\">0</text><path fill=\"none\" d=\"M68.203-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(21.685 12.88)\">1</text><path fill=\"none\" d=\"M92.388-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(45.87 12.88)\">2</text><path fill=\"none\" d=\"M116.573-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(70.055 12.88)\">3</text><path fill=\"none\" d=\"M140.758-36.442v5.805\"/><text x=\"44.018\" y=\"-33.54\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(94.24 12.88)\">4</text><path fill=\"#ff4c4c\" stroke=\"none\" d=\"M-25.151-43.213a3.386 3.386 0 1 0-6.772 0 3.386 3.386 0 0 0 6.772 0m-3.386 0\"/><path fill=\"#4c4cff\" stroke=\"none\" d=\"M119.959-43.213a3.386 3.386 0 1 0-6.772 0 3.386 3.386 0 0 0 6.772 0m-3.386 0\"/><g stroke-width=\".8\"><path fill=\"none\" d=\"M-27.827-54.097h143.69\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".64\" d=\"M-26.267-52.017c-.13-.78-1.56-1.95-1.95-2.08.39-.13 1.82-1.3 1.95-2.08M114.303-56.177c.13.78 1.56 1.95 1.95 2.08-.39.13-1.82 1.3-1.95 2.08\"/></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"44.018\" y=\"-33.54\" transform=\"translate(-70.125 -28.453)\">opp</text><text x=\"60.407\" y=\"-33.54\" transform=\"translate(-70.125 -28.453)\">osites:</text><text x=\"91.629\" y=\"-33.54\" transform=\"translate(-70.125 -28.453)\">same</text><text x=\"116.685\" y=\"-33.54\" transform=\"translate(-70.125 -28.453)\">distance</text><text x=\"155.629\" y=\"-33.54\" transform=\"translate(-70.125 -28.453)\">from</text><text x=\"179.268\" y=\"-33.54\" transform=\"translate(-70.125 -28.453)\">0</text></g></g></svg>",
+                "tikzHash": "5107486f19"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "A submarine sits 40 meters below sea level and a drone flies 40 meters above it. Express both positions as integers and state their relationship.",
+                "problem": "-40 \\quad \\text{and} \\quad +40",
+                "steps": [
+                  {
+                    "description": "Below sea level is negative; above is positive.",
+                    "math": "-40 \\text{ m} \\quad \\text{and} \\quad +40 \\text{ m}"
+                  },
+                  {
+                    "description": "Both are integers, and they are opposites — equal distance from 0 in opposite directions.",
+                    "math": "|-40| = |40| = 40"
+                  }
+                ],
+                "finalAnswer": "\\text{opposite integers, 40 m from zero each}"
+              }
+            ],
+            "tips": [
+              "Negative does not mean small in every sense: −40 is far from zero even though it is less than 1.",
+              "Zero is an integer too — it is neither positive nor negative.",
+              "Every integer question is easier on a number line; sketch one."
+            ]
+          }
         },
         {
           "id": "MF.FB.3.3",
@@ -83,7 +395,41 @@
             "Define rational numbers (fractions and terminating/repeating decimals)",
             "Identify examples"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.NS.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.1",
+          "content": {
+            "explanation": "A rational number is any number that can be written as a fraction of two integers, with the denominator not zero. That includes all integers (5 = 5/1), all everyday fractions, and all decimals that terminate or repeat (0.75 = 3/4, 0.333... = 1/3). The word rational comes from ratio.",
+            "keyFormula": {
+              "label": "Rational numbers",
+              "formula": "\\mathbb{Q} = \\left\\{ \\frac{p}{q} : p, q \\in \\mathbb{Z},\\ q \\neq 0 \\right\\}",
+              "explanation": "If you can write it as an integer over a nonzero integer, it is rational."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Show that 0.36 and −7 are both rational by writing each as a fraction of integers.",
+                "problem": "0.36 \\quad \\text{and} \\quad -7",
+                "steps": [
+                  {
+                    "description": "A terminating decimal becomes a fraction over a power of 10, then simplifies.",
+                    "math": "0.36 = \\frac{36}{100} = \\frac{9}{25}"
+                  },
+                  {
+                    "description": "Any integer goes over 1.",
+                    "math": "-7 = \\frac{-7}{1}"
+                  },
+                  {
+                    "description": "Both match the p/q pattern, so both are rational.",
+                    "math": "\\frac{9}{25} \\in \\mathbb{Q}, \\quad \\frac{-7}{1} \\in \\mathbb{Q}"
+                  }
+                ],
+                "finalAnswer": "\\text{both rational}"
+              }
+            ],
+            "tips": [
+              "Repeating decimals are rational: 0.333... = 1/3 and 0.272727... = 3/11.",
+              "The denominator can never be 0 — division by zero is undefined, not a new kind of number.",
+              "A negative sign can live on top, on the bottom, or out front; the number is the same rational."
+            ]
+          }
         },
         {
           "id": "MF.FB.3.4",
@@ -92,7 +438,41 @@
             "Define irrational numbers (non-repeating, non-terminating decimals)",
             "Identify examples (e.g., √2, π)"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.NS.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.1",
+          "content": {
+            "explanation": "Irrational numbers cannot be written as a fraction of two integers, no matter how large the integers. Their decimal forms go on forever without repeating. Famous examples are √2 (no fraction squares to exactly 2) and π. Irrationals fill the gaps between rationals on the number line — both kinds are dense, yet they never overlap.",
+            "keyFormula": {
+              "label": "Irrational means no fraction",
+              "formula": "x \\text{ irrational} \\quad \\Longleftrightarrow \\quad x \\neq \\frac{p}{q} \\text{ for any } p, q \\in \\mathbb{Z}",
+              "explanation": "The decimal of an irrational number never ends and never falls into a repeating pattern."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Decide whether √9 and √10 are rational or irrational.",
+                "problem": "\\sqrt{9} \\quad \\text{and} \\quad \\sqrt{10}",
+                "steps": [
+                  {
+                    "description": "√9 comes out exactly: 3 × 3 = 9, so √9 = 3 = 3/1 — a fraction of integers.",
+                    "math": "\\sqrt{9} = 3 \\in \\mathbb{Q}"
+                  },
+                  {
+                    "description": "No integer squares to 10 (3² = 9, 4² = 16), and no fraction does either; the decimal never repeats.",
+                    "math": "\\sqrt{10} = 3.16227766\\ldots \\notin \\mathbb{Q}"
+                  },
+                  {
+                    "description": "So one is rational and the other irrational — square roots of perfect squares are the only rational roots.",
+                    "math": "\\sqrt{9} \\text{ rational}, \\quad \\sqrt{10} \\text{ irrational}"
+                  }
+                ],
+                "finalAnswer": "\\sqrt{9} \\text{ rational; } \\sqrt{10} \\text{ irrational}"
+              }
+            ],
+            "tips": [
+              "Perfect squares (1, 4, 9, 16, 25, ...) have rational roots; every other whole-number root is irrational.",
+              "A calculator display is only an approximation — 3.16227766 is not √10 itself.",
+              "Irrational plus or times rational (nonzero) stays irrational: π + 1 and 2π are both irrational."
+            ]
+          }
         },
         {
           "id": "MF.FB.3.5",
