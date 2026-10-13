@@ -2878,7 +2878,68 @@
             "Define base and exponent",
             "Evaluate expressions with whole number exponents"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.1",
+          "content": {
+            "explanation": "An exponent is shorthand for repeated multiplication. In a power like 2^5, the base 2 is the number being multiplied and the exponent 5 tells how many copies of the base are multiplied together. Powers let us write huge products compactly, and they obey a small set of laws that make algebra with them fast.",
+            "keyFormula": {
+              "label": "Definition of a power",
+              "formula": "a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ factors}}",
+              "explanation": "The base a is multiplied by itself n times. The whole expression a^n is called the n-th power of a."
+            },
+            "diagrams": [
+              {
+                "caption": "Anatomy of a power: the base is the big number, the exponent is the small raised number.",
+                "tikz": "\\begin{tikzpicture}[scale=1.0]\n  \\node[scale=2.2] at (0,0) {$3^4$};\n  \\draw[->] (-0.28,-0.35) -- (-0.28,-0.9);\n  \\node at (-0.28,-1.15) {base};\n  \\draw[->] (0.35,0.35) -- (0.9,0.9);\n  \\node at (1.35,1.05) {exponent};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109.837\" height=\"102.376\" viewBox=\"-72 -72 82.377 76.782\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><g stroke=\"none\"><text x=\"-51.498\" y=\"-35.014\" font-family=\"cmr10\" font-size=\"10\" transform=\"matrix(2.2 0 0 2.2 51.363 50.97)\">3</text><text x=\"-46.498\" y=\"-38.643\" font-family=\"cmr7\" font-size=\"7\" transform=\"matrix(2.2 0 0 2.2 51.363 50.97)\">4</text></g><path fill=\"none\" d=\"M-59.465-25.055v15.188\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".32\" d=\"M-57.865-11.067c-.6.1-1.5 1.2-1.6 1.5-.1-.3-1-1.4-1.6-1.5\"/><text x=\"-51.498\" y=\"-35.014\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-17.439 36.193)\">base</text><path fill=\"none\" d=\"m-41.54-44.973 15.324-15.323\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".3199968\" d=\"M-28.196-60.579c.495.354 1.91.212 2.192.07-.141.284-.283 1.698.07 2.193\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-51.498\" y=\"-35.014\" transform=\"translate(18.55 -27.772)\">exp</text><text x=\"-35.942\" y=\"-35.014\" transform=\"translate(18.55 -27.772)\">onen</text><text x=\"-15.665\" y=\"-35.014\" transform=\"translate(18.55 -27.772)\">t</text></g></g></svg>",
+                "tikzHash": "89e47e40ef"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate the power 3^4 by writing it as repeated multiplication.",
+                "problem": "3^4",
+                "steps": [
+                  {
+                    "description": "The base is 3 and the exponent is 4, so multiply four copies of 3.",
+                    "math": "3^4 = 3 \\cdot 3 \\cdot 3 \\cdot 3"
+                  },
+                  {
+                    "description": "Multiply step by step: 3 times 3 is 9, then 9 times 3 is 27, then 27 times 3 is 81.",
+                    "math": "= 9 \\cdot 3 \\cdot 3 = 27 \\cdot 3"
+                  },
+                  {
+                    "description": "Finish the multiplication.",
+                    "math": "= 81"
+                  }
+                ],
+                "finalAnswer": "81"
+              },
+              {
+                "problemDescription": "Compare (-2)^2 with -2^2. Parentheses change which number is the base.",
+                "problem": "(-2)^2 \\quad \\text{vs} \\quad -2^2",
+                "steps": [
+                  {
+                    "description": "In (-2)^2 the base is -2, so the negative number is multiplied by itself.",
+                    "math": "(-2)^2 = (-2)(-2) = 4"
+                  },
+                  {
+                    "description": "In -2^2 the base is just 2; the leading minus is applied after the power, like -(2^2).",
+                    "math": "-2^2 = -(2 \\cdot 2) = -4"
+                  },
+                  {
+                    "description": "The two expressions are not equal: 4 versus -4.",
+                    "math": "(-2)^2 \\neq -2^2"
+                  }
+                ],
+                "finalAnswer": "(-2)^2 = 4 \\text{ but } -2^2 = -4"
+              }
+            ],
+            "tips": [
+              "The exponent attaches only to what is directly under it: 2x^3 means 2(x^3), not (2x)^3.",
+              "Any number to the first power is itself: 7^1 = 7. Exponents count copies of the base, not additions.",
+              "Use parentheses to make a negative base unambiguous: write (-3)^2 when you mean the square of negative three."
+            ]
+          }
         },
         {
           "id": "MF.ER.1.2",
@@ -2886,7 +2947,56 @@
           "skills": [
             "Apply x^a • x^b = x^(a+b) and x^a / x^b = x^(a-b) rules to simplify expressions"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1",
+          "content": {
+            "explanation": "When you multiply two powers with the same base, the exponents add, because you are simply gathering more copies of the same factor: x^3 has three copies of x and x^4 has four, so their product has seven. Division works the opposite way: powers in the numerator and denominator cancel, so exponents subtract. These two rules only apply when the bases match.",
+            "keyFormula": {
+              "label": "Product and quotient rules",
+              "formula": "x^a \\cdot x^b = x^{a+b} \\qquad \\frac{x^a}{x^b} = x^{a-b} \\; (x \\neq 0)",
+              "explanation": "Same base, multiply: add exponents. Same base, divide: subtract the bottom exponent from the top."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify the product 2^3 times 2^4, first by the rule and then by expanding to see why it works.",
+                "problem": "2^3 \\cdot 2^4",
+                "steps": [
+                  {
+                    "description": "Same base 2, so add the exponents.",
+                    "math": "2^3 \\cdot 2^4 = 2^{3+4} = 2^7"
+                  },
+                  {
+                    "description": "Check by expanding: three 2s times four 2s really is seven 2s.",
+                    "math": "(2 \\cdot 2 \\cdot 2)(2 \\cdot 2 \\cdot 2 \\cdot 2) = 2^7"
+                  },
+                  {
+                    "description": "Evaluate the result.",
+                    "math": "2^7 = 128"
+                  }
+                ],
+                "finalAnswer": "128"
+              },
+              {
+                "problemDescription": "Simplify the quotient x^7 divided by x^2.",
+                "problem": "\\frac{x^7}{x^2}",
+                "steps": [
+                  {
+                    "description": "Same base x, so subtract the exponents: top minus bottom.",
+                    "math": "\\frac{x^7}{x^2} = x^{7-2}"
+                  },
+                  {
+                    "description": "Compute the exponent.",
+                    "math": "= x^5"
+                  }
+                ],
+                "finalAnswer": "x^5"
+              }
+            ],
+            "tips": [
+              "The bases must match before you can combine exponents: x^2 · y^3 cannot be simplified with these rules.",
+              "Never multiply the bases: 2^3 · 2^4 is 2^7 = 128, not 4^7.",
+              "For quotients, subtract in the right order: numerator exponent minus denominator exponent."
+            ]
+          }
         },
         {
           "id": "MF.ER.1.3",
@@ -2894,7 +3004,56 @@
           "skills": [
             "Apply (x^a)^b = x^(ab) rule to simplify expressions"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1",
+          "content": {
+            "explanation": "Raising a power to another power stacks two rounds of repeated multiplication: (x^2)^3 means three copies of x^2, which is x^2 · x^2 · x^2, six copies of x in total. So the exponents multiply. Keep this distinct from the product rule, where exponents add: multiply powers, add exponents; raise a power to a power, multiply exponents.",
+            "keyFormula": {
+              "label": "Power of a power",
+              "formula": "\\left(x^a\\right)^b = x^{a \\cdot b}",
+              "explanation": "An outer exponent b means b copies of the inner power, giving a times b factors of x."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify (3^2)^3 using the power-of-a-power rule, then verify by expanding.",
+                "problem": "\\left(3^2\\right)^3",
+                "steps": [
+                  {
+                    "description": "Multiply the exponents: 2 times 3.",
+                    "math": "\\left(3^2\\right)^3 = 3^{2 \\cdot 3} = 3^6"
+                  },
+                  {
+                    "description": "Verify: (3^2)^3 is 9 times 9 times 9.",
+                    "math": "9 \\cdot 9 \\cdot 9 = 729"
+                  },
+                  {
+                    "description": "And 3^6 gives the same value.",
+                    "math": "3^6 = 729"
+                  }
+                ],
+                "finalAnswer": "3^6 = 729"
+              },
+              {
+                "problemDescription": "Simplify (x^5)^4.",
+                "problem": "\\left(x^5\\right)^4",
+                "steps": [
+                  {
+                    "description": "Multiply the exponents.",
+                    "math": "\\left(x^5\\right)^4 = x^{5 \\cdot 4}"
+                  },
+                  {
+                    "description": "Compute the exponent.",
+                    "math": "= x^{20}"
+                  }
+                ],
+                "finalAnswer": "x^{20}"
+              }
+            ],
+            "tips": [
+              "Contrast the two rules: x^2 · x^3 = x^5 (add), but (x^2)^3 = x^6 (multiply).",
+              "Expand mentally when unsure: (x^2)^3 = x^2 · x^2 · x^2 = x^6.",
+              "Nested powers chain the same way: ((x^2)^3)^2 = x^(2·3·2) = x^12."
+            ]
+          }
         },
         {
           "id": "MF.ER.1.4",
@@ -2902,7 +3061,56 @@
           "skills": [
             "Apply (xy)^a = x^a y^a and (x/y)^a = x^a / y^a rules to simplify expressions"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1",
+          "content": {
+            "explanation": "An exponent distributes over a product or a quotient, because every factor inside the parentheses gets multiplied the same number of times: (xy)^3 = (xy)(xy)(xy) = x^3 y^3. The same holds for fractions: (x/y)^3 = x^3/y^3. This rule does NOT distribute over addition or subtraction: (x + y)^2 is not x^2 + y^2.",
+            "keyFormula": {
+              "label": "Power of a product and of a quotient",
+              "formula": "(xy)^a = x^a y^a \\qquad \\left(\\frac{x}{y}\\right)^a = \\frac{x^a}{y^a} \\; (y \\neq 0)",
+              "explanation": "Apply the exponent to every factor of the product, or to both the numerator and the denominator."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate (2 · 5)^3 two ways to see the rule in action.",
+                "problem": "(2 \\cdot 5)^3",
+                "steps": [
+                  {
+                    "description": "Direct route: 2 times 5 is 10, then cube it.",
+                    "math": "(2 \\cdot 5)^3 = 10^3 = 1000"
+                  },
+                  {
+                    "description": "Rule route: apply the exponent 3 to each factor.",
+                    "math": "2^3 \\cdot 5^3 = 8 \\cdot 125 = 1000"
+                  },
+                  {
+                    "description": "Both routes agree, confirming (xy)^a = x^a y^a.",
+                    "math": "10^3 = 2^3 \\cdot 5^3"
+                  }
+                ],
+                "finalAnswer": "1000"
+              },
+              {
+                "problemDescription": "Simplify (3/4)^2.",
+                "problem": "\\left(\\frac{3}{4}\\right)^2",
+                "steps": [
+                  {
+                    "description": "Apply the exponent to numerator and denominator.",
+                    "math": "\\left(\\frac{3}{4}\\right)^2 = \\frac{3^2}{4^2}"
+                  },
+                  {
+                    "description": "Evaluate each power.",
+                    "math": "= \\frac{9}{16}"
+                  }
+                ],
+                "finalAnswer": "\\frac{9}{16}"
+              }
+            ],
+            "tips": [
+              "Exponents distribute over multiplication and division only — never over addition: (x + y)^2 = x^2 + 2xy + y^2.",
+              "Use the rule backwards to compute fast: 4^3 · 25^3 = (4·25)^3 = 100^3 = 1,000,000.",
+              "Every factor inside the parentheses gets the exponent: (2x)^3 = 8x^3, not 2x^3."
+            ]
+          }
         },
         {
           "id": "MF.ER.1.5",
@@ -2911,7 +3119,60 @@
             "Define x^0 = 1 for any non-zero x",
             "Evaluate expressions with a zero exponent"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1",
+          "content": {
+            "explanation": "Any nonzero number raised to the zero power equals 1. This is not an arbitrary convention: the quotient rule forces it. Dividing x^3 by x^3 must give 1, but the rule says it equals x^(3-3) = x^0. The only way both are true is x^0 = 1. The base cannot be zero, because 0^0 is undefined (it would require both 0 and 1 at once).",
+            "keyFormula": {
+              "label": "Zero exponent",
+              "formula": "x^0 = 1 \\quad (x \\neq 0)",
+              "explanation": "Follows from the quotient rule: x^a / x^a = 1 and also x^(a-a) = x^0."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Show why 5^0 must equal 1 using the quotient rule.",
+                "problem": "\\frac{5^3}{5^3}",
+                "steps": [
+                  {
+                    "description": "Any number divided by itself is 1.",
+                    "math": "\\frac{5^3}{5^3} = \\frac{125}{125} = 1"
+                  },
+                  {
+                    "description": "The quotient rule says to subtract exponents.",
+                    "math": "\\frac{5^3}{5^3} = 5^{3-3} = 5^0"
+                  },
+                  {
+                    "description": "Both computations describe the same fraction, so 5^0 = 1.",
+                    "math": "5^0 = 1"
+                  }
+                ],
+                "finalAnswer": "1"
+              },
+              {
+                "problemDescription": "Evaluate two look-alike expressions where parentheses change the base of the zero power.",
+                "problem": "(7x)^0 \\quad \\text{vs} \\quad 7x^0",
+                "steps": [
+                  {
+                    "description": "In (7x)^0 the whole product 7x is the base, and any nonzero base to the zero power is 1.",
+                    "math": "(7x)^0 = 1"
+                  },
+                  {
+                    "description": "In 7x^0 the exponent attaches only to x, so the 7 is multiplied afterward.",
+                    "math": "7x^0 = 7 \\cdot 1 = 7"
+                  },
+                  {
+                    "description": "The two expressions differ by the placement of parentheses.",
+                    "math": "(7x)^0 = 1 \\neq 7 = 7x^0"
+                  }
+                ],
+                "finalAnswer": "(7x)^0 = 1, \\; 7x^0 = 7"
+              }
+            ],
+            "tips": [
+              "The rule needs a nonzero base: 0^0 is undefined, not 1.",
+              "Watch the scope of the exponent: in 7x^0 only x is raised to the zero power.",
+              "A negative base is fine: (-9)^0 = 1, since the base is nonzero."
+            ]
+          }
         },
         {
           "id": "MF.ER.1.6",
@@ -2920,7 +3181,56 @@
             "Define x^-a = 1/x^a",
             "Evaluate expressions with negative exponents"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1",
+          "content": {
+            "explanation": "A negative exponent means repeated division instead of repeated multiplication, which is the same as taking the reciprocal: x^-a = 1/x^a. This keeps all the exponent laws working smoothly — for example x^3 · x^-3 = x^0 = 1, exactly what reciprocals should do. A negative exponent never makes the answer negative; it moves the power across the fraction bar.",
+            "keyFormula": {
+              "label": "Negative exponent",
+              "formula": "x^{-a} = \\frac{1}{x^a} \\qquad \\left(\\frac{x}{y}\\right)^{-1} = \\frac{y}{x} \\quad (x, y \\neq 0)",
+              "explanation": "Flip the base to its reciprocal and make the exponent positive. A fraction to the -1 power is just the flipped fraction."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate 2^-3 using the reciprocal definition.",
+                "problem": "2^{-3}",
+                "steps": [
+                  {
+                    "description": "Rewrite as a reciprocal with a positive exponent.",
+                    "math": "2^{-3} = \\frac{1}{2^3}"
+                  },
+                  {
+                    "description": "Evaluate the denominator.",
+                    "math": "= \\frac{1}{8}"
+                  }
+                ],
+                "finalAnswer": "\\frac{1}{8}"
+              },
+              {
+                "problemDescription": "Evaluate (3/4)^-1 and 10^-2 to see the flip pattern at work.",
+                "problem": "\\left(\\frac{3}{4}\\right)^{-1} \\quad \\text{and} \\quad 10^{-2}",
+                "steps": [
+                  {
+                    "description": "A fraction to the -1 power flips upside down.",
+                    "math": "\\left(\\frac{3}{4}\\right)^{-1} = \\frac{4}{3}"
+                  },
+                  {
+                    "description": "For 10^-2, take the reciprocal of 10^2 = 100.",
+                    "math": "10^{-2} = \\frac{1}{10^2} = \\frac{1}{100} = 0.01"
+                  },
+                  {
+                    "description": "Powers of ten show the pattern: each step down in the exponent divides by 10.",
+                    "math": "10^2 = 100, \\; 10^1 = 10, \\; 10^0 = 1, \\; 10^{-1} = 0.1, \\; 10^{-2} = 0.01"
+                  }
+                ],
+                "finalAnswer": "\\frac{4}{3} \\text{ and } 0.01"
+              }
+            ],
+            "tips": [
+              "Negative exponent does not mean negative answer: 2^-3 = 1/8, a positive number.",
+              "Move-and-flip shortcut: a factor crosses the fraction bar and its exponent changes sign, so x^-2/y^-3 = y^3/x^2.",
+              "Final answers in algebra class are usually written with positive exponents only."
+            ]
+          }
         },
         {
           "id": "MF.ER.1.7",
@@ -2928,7 +3238,64 @@
           "skills": [
             "Apply all exponent rules to simplify complex expressions involving integer exponents"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1",
+          "content": {
+            "explanation": "Real expressions mix several exponent laws at once, so work in a steady order: first clear powers of products and powers of powers, then combine like bases with the product and quotient rules, and finish by rewriting negative exponents as reciprocals. The goal is one base per factor with a single positive exponent. There is often more than one legal path — the laws guarantee all paths reach the same answer.",
+            "keyFormula": {
+              "label": "All laws together",
+              "formula": "x^a x^b = x^{a+b}, \\; \\frac{x^a}{x^b} = x^{a-b}, \\; (x^a)^b = x^{ab}, \\; (xy)^a = x^ay^a, \\; x^0 = 1, \\; x^{-a} = \\frac{1}{x^a}",
+              "explanation": "Apply the laws in any valid order; simplify to positive exponents with each base appearing once."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify the expression (2x^3)^2 · x^-1 / (4x^2) completely, with positive exponents only.",
+                "problem": "\\frac{(2x^3)^2 \\cdot x^{-1}}{4x^2}",
+                "steps": [
+                  {
+                    "description": "Apply the power-of-a-product and power-of-a-power rules to (2x^3)^2.",
+                    "math": "(2x^3)^2 = 2^2 \\cdot (x^3)^2 = 4x^6"
+                  },
+                  {
+                    "description": "Substitute back and combine the x factors in the numerator with the product rule.",
+                    "math": "\\frac{4x^6 \\cdot x^{-1}}{4x^2} = \\frac{4x^{6+(-1)}}{4x^2} = \\frac{4x^5}{4x^2}"
+                  },
+                  {
+                    "description": "Divide the coefficients and subtract the exponents of x.",
+                    "math": "= \\frac{4}{4} \\cdot x^{5-2} = x^3"
+                  }
+                ],
+                "finalAnswer": "x^3"
+              },
+              {
+                "problemDescription": "Simplify (3a^2 b^-1)^2 / (9a^-2 b) so every exponent is positive and each base appears once.",
+                "problem": "\\frac{(3a^2 b^{-1})^2}{9a^{-2} b}",
+                "steps": [
+                  {
+                    "description": "Distribute the outer exponent to every factor inside the parentheses.",
+                    "math": "(3a^2 b^{-1})^2 = 3^2 \\cdot (a^2)^2 \\cdot (b^{-1})^2 = 9a^4 b^{-2}"
+                  },
+                  {
+                    "description": "Rewrite the whole fraction with the new numerator.",
+                    "math": "\\frac{9a^4 b^{-2}}{9a^{-2} b}"
+                  },
+                  {
+                    "description": "Cancel the 9s and subtract exponents base by base: a has 4 - (-2) = 6, b has -2 - 1 = -3.",
+                    "math": "= a^6 b^{-3}"
+                  },
+                  {
+                    "description": "Rewrite the negative exponent as a reciprocal for the final form.",
+                    "math": "= \\frac{a^6}{b^3}"
+                  }
+                ],
+                "finalAnswer": "\\frac{a^6}{b^3}"
+              }
+            ],
+            "tips": [
+              "Handle coefficients and variables separately: numbers are divided as usual, exponents of matching bases are added or subtracted.",
+              "Subtracting a negative exponent adds: x^4 / x^-2 = x^(4-(-2)) = x^6.",
+              "Check your final form: each base once, positive exponents only, coefficients reduced."
+            ]
+          }
         },
         {
           "id": "MF.ER.2.1",
@@ -2938,7 +3305,60 @@
             "Identify perfect squares",
             "Find square roots of perfect squares"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.NS.A.2"
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2",
+          "content": {
+            "explanation": "A square root undoes squaring: the square root of a is the nonnegative number whose square is a. Numbers like 1, 4, 9, 16, 25 are perfect squares because they are squares of whole numbers, and their square roots are exact whole numbers. Knowing the perfect squares up to 15^2 = 225 by heart makes roots, factoring, and the Pythagorean theorem much faster.",
+            "keyFormula": {
+              "label": "Square root definition",
+              "formula": "\\sqrt{a} = b \\; \\Longleftrightarrow \\; b^2 = a \\text{ and } b \\geq 0",
+              "explanation": "The radical symbol means the principal (nonnegative) root, so sqrt(9) = 3, never -3."
+            },
+            "diagrams": [
+              {
+                "caption": "A square with side 5 has area 25, so sqrt(25) = 5: the root is the side length of the square.",
+                "tikz": "\\begin{tikzpicture}[scale=0.55]\n  \\draw[step=1] (0,0) grid (5,5);\n  \\node at (2.5,-0.5) {5};\n  \\node at (-0.5,2.5) {5};\n  \\node at (2.5,2.5) {area = 25};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"122.804\" height=\"123.767\" viewBox=\"-72 -72 92.103 92.825\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-58.612 6.175h78.245M-58.612-9.474h78.245m-78.245-15.649h78.245m-78.245-15.649h78.245M-58.612-56.42h78.245m-78.245-15.644h78.245m-78.245 78.24V-72.07m15.649 78.245V-72.07m15.649 78.245V-72.07m15.649 78.245V-72.07M3.984 6.175V-72.07M19.627 6.175V-72.07m.006 0\"/><text x=\"-58.612\" y=\"6.175\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(36.623 11.047)\">5</text><text x=\"-58.612\" y=\"6.175\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-10.325 -35.9)\">5</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-58.612\" y=\"6.175\" transform=\"translate(17.72 -35.9)\">area</text><text x=\"-36.918\" y=\"6.175\" transform=\"translate(17.72 -35.9)\">=</text><text x=\"-25.807\" y=\"6.175\" transform=\"translate(17.72 -35.9)\">25</text></g></g></svg>",
+                "tikzHash": "5030e545e5"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate sqrt(81) and sqrt(144) by recognizing perfect squares.",
+                "problem": "\\sqrt{81} \\quad \\text{and} \\quad \\sqrt{144}",
+                "steps": [
+                  {
+                    "description": "Ask: what number squared gives 81? Since 9 times 9 is 81, the root is 9.",
+                    "math": "9^2 = 81 \\implies \\sqrt{81} = 9"
+                  },
+                  {
+                    "description": "For 144, recall 12 squared is 144.",
+                    "math": "12^2 = 144 \\implies \\sqrt{144} = 12"
+                  }
+                ],
+                "finalAnswer": "9 \\text{ and } 12"
+              },
+              {
+                "problemDescription": "List the perfect squares from 1^2 to 15^2 for quick reference.",
+                "problem": "1^2, 2^2, \\ldots, 15^2",
+                "steps": [
+                  {
+                    "description": "Square the numbers 1 through 8.",
+                    "math": "1, 4, 9, 16, 25, 36, 49, 64"
+                  },
+                  {
+                    "description": "Square the numbers 9 through 15.",
+                    "math": "81, 100, 121, 144, 169, 196, 225"
+                  }
+                ],
+                "finalAnswer": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225"
+              }
+            ],
+            "tips": [
+              "Memorize the 15 perfect squares — they appear constantly in algebra and geometry.",
+              "The radical symbol gives only the nonnegative root: although (-7)^2 = 49, sqrt(49) = 7.",
+              "sqrt(0) = 0, and square roots of negative numbers are not real numbers."
+            ]
+          }
         },
         {
           "id": "MF.ER.2.2",
@@ -2948,7 +3368,52 @@
             "Identify perfect cubes",
             "Find cube roots of perfect cubes"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.NS.A.2"
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2",
+          "content": {
+            "explanation": "A cube root undoes cubing: the cube root of a is the number whose cube is a. Perfect cubes like 8, 27, 64, 125 come from cubing whole numbers. Unlike square roots, cube roots of negative numbers exist and are negative, because a negative number cubed stays negative: (-3)^3 = -27, so the cube root of -27 is -3.",
+            "keyFormula": {
+              "label": "Cube root definition",
+              "formula": "\\sqrt[3]{a} = b \\; \\Longleftrightarrow \\; b^3 = a",
+              "explanation": "Works for positive, negative, and zero inputs — every real number has exactly one real cube root."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate the cube roots of 125 and 1000.",
+                "problem": "\\sqrt[3]{125} \\quad \\text{and} \\quad \\sqrt[3]{1000}",
+                "steps": [
+                  {
+                    "description": "What number cubed gives 125? Try 5: 5 · 5 · 5 = 125.",
+                    "math": "5^3 = 125 \\implies \\sqrt[3]{125} = 5"
+                  },
+                  {
+                    "description": "For 1000, note 10 cubed is 1000.",
+                    "math": "10^3 = 1000 \\implies \\sqrt[3]{1000} = 10"
+                  }
+                ],
+                "finalAnswer": "5 \\text{ and } 10"
+              },
+              {
+                "problemDescription": "Evaluate the cube root of -27, and explain why a negative answer is allowed here.",
+                "problem": "\\sqrt[3]{-27}",
+                "steps": [
+                  {
+                    "description": "Cubing a negative number keeps the sign negative: (-3)(-3)(-3) = 9 · (-3) = -27.",
+                    "math": "(-3)^3 = -27"
+                  },
+                  {
+                    "description": "So the cube root of -27 is -3. Odd roots of negatives are negative.",
+                    "math": "\\sqrt[3]{-27} = -3"
+                  }
+                ],
+                "finalAnswer": "-3"
+              }
+            ],
+            "tips": [
+              "Memorize the first ten perfect cubes: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.",
+              "Cube roots of negatives are negative — this differs from square roots, where negatives have no real root.",
+              "The cube root of a volume gives the edge of the cube: a 64 cm^3 cube has 4 cm edges."
+            ]
+          }
         },
         {
           "id": "MF.ER.2.3",
@@ -2957,7 +3422,56 @@
             "Define nth root",
             "Understand how to evaluate basic nth roots"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Roots generalize beyond squares and cubes: the n-th root of a is the number whose n-th power is a. The small number n sitting in the radical is the index. Even-index roots (square, fourth, sixth) behave like square roots: the input must be nonnegative and the answer is nonnegative. Odd-index roots (cube, fifth) accept any input and keep its sign.",
+            "keyFormula": {
+              "label": "n-th root definition",
+              "formula": "\\sqrt[n]{a} = b \\; \\Longleftrightarrow \\; b^n = a \\quad (b \\geq 0 \\text{ when } n \\text{ is even})",
+              "explanation": "The index n tells which power to undo; no index written means a square root (n = 2)."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate the fourth root of 16 and the fifth root of 32.",
+                "problem": "\\sqrt[4]{16} \\quad \\text{and} \\quad \\sqrt[5]{32}",
+                "steps": [
+                  {
+                    "description": "What number to the fourth power is 16? Since 2^4 = 16, the answer is 2.",
+                    "math": "2^4 = 16 \\implies \\sqrt[4]{16} = 2"
+                  },
+                  {
+                    "description": "What number to the fifth power is 32? Since 2^5 = 32, the answer is 2.",
+                    "math": "2^5 = 32 \\implies \\sqrt[5]{32} = 2"
+                  }
+                ],
+                "finalAnswer": "2 \\text{ and } 2"
+              },
+              {
+                "problemDescription": "Evaluate the fourth root of 81 and the cube root of -8, noticing how even and odd indices differ.",
+                "problem": "\\sqrt[4]{81} \\quad \\text{and} \\quad \\sqrt[3]{-8}",
+                "steps": [
+                  {
+                    "description": "For the even index, find the nonnegative number with 4th power 81: 3^4 = 81.",
+                    "math": "\\sqrt[4]{81} = 3"
+                  },
+                  {
+                    "description": "For the odd index, negatives are allowed: (-2)^3 = -8.",
+                    "math": "\\sqrt[3]{-8} = -2"
+                  },
+                  {
+                    "description": "Even root: nonnegative in, nonnegative out. Odd root: sign passes through.",
+                    "math": "\\sqrt[4]{-81} \\text{ not real, but } \\sqrt[3]{-8} = -2"
+                  }
+                ],
+                "finalAnswer": "3 \\text{ and } -2"
+              }
+            ],
+            "tips": [
+              "No visible index means index 2: sqrt(x) and the 2nd root of x are the same thing.",
+              "Even index, negative input: no real answer. Odd index, negative input: negative answer.",
+              "To evaluate an n-th root, search powers: for the 4th root of 625, test 5^4 = 625, so the root is 5."
+            ]
+          }
         },
         {
           "id": "MF.ER.2.4",
@@ -2965,7 +3479,68 @@
           "skills": [
             "Estimate square roots of non-perfect squares to the nearest whole number or tenth"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.NS.A.2"
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2",
+          "content": {
+            "explanation": "Most whole numbers are not perfect squares, so their square roots are irrational — decimals that never end or repeat. You can still pin them down by sandwiching: find the two consecutive perfect squares around the number, and the root lies between the corresponding whole numbers. Squaring decimal guesses then refines the estimate to a tenth or better.",
+            "keyFormula": {
+              "label": "Sandwich method",
+              "formula": "a < n < b \\;\\;\\Longrightarrow\\;\\; \\sqrt{a} < \\sqrt{n} < \\sqrt{b}",
+              "explanation": "If n sits between perfect squares a and b, its square root sits between sqrt(a) and sqrt(b)."
+            },
+            "diagrams": [
+              {
+                "caption": "sqrt(10) lies between sqrt(9) = 3 and sqrt(16) = 4, much closer to 3: about 3.16.",
+                "tikz": "\\begin{tikzpicture}[scale=1.6]\n  \\draw[->] (-0.3,0) -- (4.3,0);\n  \\foreach \\x/\\l in {0/3, 4/4} {\\draw (\\x,0.1) -- (\\x,-0.1); \\node[below] at (\\x,-0.1) {\\l};}\n  \\draw (0.64,0.12) -- (0.64,-0.12);\n  \\node[above] at (0.64,0.15) {sqrt(10) ~ 3.16};\n  \\node[below] at (0,-0.55) {sqrt(9)};\n  \\node[below] at (4,-0.55) {sqrt(16)};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"294.76\" height=\"87.465\" viewBox=\"-72 -72 221.07 65.599\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-67.692-48.576h208.954\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".32\" d=\"M140.062-50.176c.1.6 1.2 1.5 1.5 1.6-.3.1-1.4 1-1.5 1.6\"/><path fill=\"none\" d=\"M-54.034-53.128v9.105\"/><text x=\"-54.034\" y=\"-48.576\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-2.5 14.53)\">3</text><path fill=\"none\" d=\"M128.064-53.128v9.105\"/><text x=\"-54.034\" y=\"-48.576\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(179.598 14.53)\">4</text><path fill=\"none\" d=\"M-24.899-54.038v10.925\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-54.034\" y=\"-48.576\" transform=\"translate(-2.156 -12.861)\">sqrt(10)</text><text x=\"-9.229\" y=\"-48.576\" transform=\"translate(-2.156 -12.861)\">3.16</text></g><text x=\"-54.034\" y=\"-48.576\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-14.903 36.072)\">sqrt(9)</text><text x=\"-54.034\" y=\"-48.576\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(164.695 36.072)\">sqrt(16)</text></g></svg>",
+                "tikzHash": "dae6a15403"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Estimate sqrt(10) to the nearest tenth using the sandwich method.",
+                "problem": "\\sqrt{10} \\approx \\, ?",
+                "steps": [
+                  {
+                    "description": "Sandwich 10 between consecutive perfect squares: 9 < 10 < 16.",
+                    "math": "\\sqrt{9} < \\sqrt{10} < \\sqrt{16} \\implies 3 < \\sqrt{10} < 4"
+                  },
+                  {
+                    "description": "10 is only 1 above 9 and 6 below 16, so the root should be close to 3. Try 3.2: its square is 10.24, slightly too big.",
+                    "math": "3.2^2 = 10.24 > 10"
+                  },
+                  {
+                    "description": "Try 3.16: its square is about 9.99, very close to 10.",
+                    "math": "3.16^2 = 9.9856 \\approx 10"
+                  }
+                ],
+                "finalAnswer": "\\sqrt{10} \\approx 3.16"
+              },
+              {
+                "problemDescription": "Estimate sqrt(50) to the nearest tenth.",
+                "problem": "\\sqrt{50} \\approx \\, ?",
+                "steps": [
+                  {
+                    "description": "Sandwich 50 between perfect squares: 49 < 50 < 64, so the root is between 7 and 8.",
+                    "math": "7 < \\sqrt{50} < 8"
+                  },
+                  {
+                    "description": "50 is just above 49, so try 7.1: its square is 50.41, a bit too big.",
+                    "math": "7.1^2 = 50.41 > 50"
+                  },
+                  {
+                    "description": "Try 7.07: its square is about 49.98, nearly exact.",
+                    "math": "7.07^2 = 49.9849 \\approx 50"
+                  }
+                ],
+                "finalAnswer": "\\sqrt{50} \\approx 7.07 \\; (\\text{nearest tenth: } 7.1)"
+              }
+            ],
+            "tips": [
+              "First find the two whole numbers the root lies between — that alone answers most multiple-choice questions.",
+              "Weight your guess by distance: if n is 1/7 of the way from 49 to 64, start near 7 + 1/7, about 7.1.",
+              "Check by squaring your estimate: the square should land just below or just above the target."
+            ]
+          }
         }
       ]
     },
