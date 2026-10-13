@@ -43,6 +43,8 @@ import {
   Superscript,
 } from 'lucide-react'
 import MathDisplay from '@/components/MathDisplay'
+import CurriculumBrowser from '@/components/CurriculumBrowser'
+import { CURRICULUMS, getCurriculum } from '@/curriculum'
 import type { Subject } from '@/lib/problemGenerator'
 /* ─────────────────────── types ─────────────────────── */
 interface SolutionStep {
@@ -2502,6 +2504,13 @@ const seriesTechniques: TechniqueData[] = [
 /* ─────────────────────── main Learn page ─────────────────────── */
 export default function Learn() {
   const [subject, setSubject] = useState<Subject>('integration')
+  const [curriculumId, setCurriculumId] = useState<string | null>(null)
+  const curriculum = curriculumId ? getCurriculum(curriculumId) : undefined
+  // Deep link: /learn?course=<courseId> opens that curriculum directly
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get('course')
+    if (c && getCurriculum(c)) setCurriculumId(c)
+  }, [])
   const activeTechniques = subject === 'integration' ? techniques : subject === 'differentiation' ? diffTechniques : subject === 'limits' ? limitTechniques : subject === 'applications-derivatives' ? appDiffTechniques : subject === 'applications-integration' ? appIntTechniques : subject === 'differential-equations' ? diffEqTechniques : seriesTechniques
   const [activeSection, setActiveSection] = useState(activeTechniques[0].id)
   const mainRef = useRef<HTMLDivElement>(null)
@@ -2539,7 +2548,7 @@ export default function Learn() {
             transition={{ duration: 0.5, ease: easeOutExpo }}
             className="font-display text-[clamp(1.8rem,3vw,2.8rem)] text-white leading-tight tracking-[-0.01em] mb-4"
           >
-            {subject === 'integration' ? 'Integration Guide' : subject === 'differentiation' ? 'Differentiation Guide' : subject === 'limits' ? 'Limits Guide' : subject === 'applications-derivatives' ? 'Applications of Derivatives Guide' : subject === 'applications-integration' ? 'Applications of Integration Guide' : subject === 'differential-equations' ? 'Differential Equations Guide' : 'Sequences & Series Guide'}
+            {curriculum ? `${curriculum.name} Curriculum` : subject === 'integration' ? 'Integration Guide' : subject === 'differentiation' ? 'Differentiation Guide' : subject === 'limits' ? 'Limits Guide' : subject === 'applications-derivatives' ? 'Applications of Derivatives Guide' : subject === 'applications-integration' ? 'Applications of Integration Guide' : subject === 'differential-equations' ? 'Differential Equations Guide' : 'Sequences & Series Guide'}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -2547,7 +2556,7 @@ export default function Learn() {
             transition={{ duration: 0.5, ease: easeOutExpo, delay: 0.15 }}
             className="text-[1.125rem] text-[#8A8A8A] leading-[1.7] max-w-[680px]"
           >
-            {subject === 'integration' ? 'A comprehensive reference for integration techniques. Review formulas, study worked examples, and understand the methods behind every problem.' : subject === 'differentiation' ? 'A comprehensive reference for differentiation techniques. Review formulas, study worked examples, and understand the methods behind every problem.' : subject === 'limits' ? 'A comprehensive reference for limits. Review formulas, study worked examples, and understand the methods behind every problem.' : subject === 'applications-derivatives' ? 'A comprehensive reference for applications of derivatives — optimization, related rates, curve sketching, and more. Study worked examples and the strategy behind every technique.' : subject === 'applications-integration' ? 'A comprehensive reference for applications of integration — area, volume, arc length, work, and more. Study worked examples and the strategy behind every technique.' : subject === 'differential-equations' ? 'A comprehensive reference for differential equations — separable, linear, exact, second-order, and Laplace methods. Study worked examples and the strategy behind every technique.' : 'A comprehensive reference for sequences and series — geometric, p-series, ratio, root, comparison, alternating, and power series. Study worked examples and the strategy behind every technique.'}
+            {curriculum ? `The complete ${curriculum.name} scope and sequence — ${curriculum.units.length} units, standards-aligned (${curriculum.standardsFramework}). Browse unit by unit, review key skills, and study full lessons with worked examples.` : subject === 'integration' ? 'A comprehensive reference for integration techniques. Review formulas, study worked examples, and understand the methods behind every problem.' : subject === 'differentiation' ? 'A comprehensive reference for differentiation techniques. Review formulas, study worked examples, and understand the methods behind every problem.' : subject === 'limits' ? 'A comprehensive reference for limits. Review formulas, study worked examples, and understand the methods behind every problem.' : subject === 'applications-derivatives' ? 'A comprehensive reference for applications of derivatives — optimization, related rates, curve sketching, and more. Study worked examples and the strategy behind every technique.' : subject === 'applications-integration' ? 'A comprehensive reference for applications of integration — area, volume, arc length, work, and more. Study worked examples and the strategy behind every technique.' : subject === 'differential-equations' ? 'A comprehensive reference for differential equations — separable, linear, exact, second-order, and Laplace methods. Study worked examples and the strategy behind every technique.' : 'A comprehensive reference for sequences and series — geometric, p-series, ratio, root, comparison, alternating, and power series. Study worked examples and the strategy behind every technique.'}
           </motion.p>
           {/* Subject Selector */}
           <motion.div
@@ -2559,10 +2568,10 @@ export default function Learn() {
             {(['integration', 'differentiation', 'limits', 'applications-derivatives', 'applications-integration', 'differential-equations', 'sequences-series'] as Subject[]).map((s) => (
               <button
                 key={s}
-                onClick={() => { setSubject(s); setActiveSection((s === 'integration' ? techniques : s === 'differentiation' ? diffTechniques : s === 'limits' ? limitTechniques : s === 'applications-derivatives' ? appDiffTechniques : s === 'applications-integration' ? appIntTechniques : s === 'differential-equations' ? diffEqTechniques : seriesTechniques)[0].id); }}
+                onClick={() => { setSubject(s); setCurriculumId(null); setActiveSection((s === 'integration' ? techniques : s === 'differentiation' ? diffTechniques : s === 'limits' ? limitTechniques : s === 'applications-derivatives' ? appDiffTechniques : s === 'applications-integration' ? appIntTechniques : s === 'differential-equations' ? diffEqTechniques : seriesTechniques)[0].id); }}
                 className={`
                   flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all duration-200
-                  ${subject === s
+                  ${subject === s && !curriculumId
                     ? 'border-[#C9A86C] bg-[rgba(201,168,108,0.1)] text-[#C9A86C]'
                     : 'border-[#1F1F1F] bg-[#111111] text-[#8A8A8A] hover:border-[#333333] hover:text-white'
                   }
@@ -2578,11 +2587,31 @@ export default function Learn() {
                 {s === 'applications-derivatives' ? 'f′ Applications' : s === 'applications-integration' ? '∫ Applications' : s === 'differential-equations' ? 'y′ DiffEq' : s === 'sequences-series' ? 'Σ Series' : s}
               </button>
             ))}
+            {/* Curriculum courses */}
+            {Object.values(CURRICULUMS).map((c) => (
+              <button
+                key={c.courseId}
+                onClick={() => setCurriculumId(c.courseId)}
+                className={`
+                  flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all duration-200
+                  ${curriculumId === c.courseId
+                    ? 'border-[#C9A86C] bg-[rgba(201,168,108,0.1)] text-[#C9A86C]'
+                    : 'border-[#1F1F1F] bg-[#111111] text-[#8A8A8A] hover:border-[#333333] hover:text-white'
+                  }
+                `}
+              >
+                <BookOpen size={14} />
+                {c.name}
+              </button>
+            ))}
           </motion.div>
         </div>
       </div>
       {/* Main Content */}
       <div className="container-mathgen py-10">
+        {curriculum ? (
+          <CurriculumBrowser course={curriculum} />
+        ) : (
         <div className="flex gap-10">
           {/* Sidebar */}
           <LearnSidebar activeSection={activeSection} techniques={activeTechniques} />
@@ -2601,9 +2630,10 @@ export default function Learn() {
             <div className="h-20" />
           </div>
         </div>
+        )}
       </div>
       {/* Floating Quick Reference */}
-      <QuickReferenceCard />
+      {!curriculum && <QuickReferenceCard />}
     </div>
   )
 }
