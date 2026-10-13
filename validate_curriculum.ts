@@ -5,9 +5,20 @@
 
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
+import katex from 'katex'
 import { courseCurriculumSchema, shortStandardCode, type CourseCurriculum } from './src/curriculum/types'
 
 let failed = 0
+
+/** Every user-facing LaTeX string must render in KaTeX (same options as MathDisplay). */
+function checkLatex(latex: string, where: string) {
+  try {
+    katex.renderToString(latex, { throwOnError: true, strict: false, trust: true })
+  } catch (e) {
+    console.error(`  ✗ ${where}: KaTeX error — ${String(e).slice(0, 100)}`)
+    failed++
+  }
+}
 
 const dir = path.join('src', 'curriculum')
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'))
@@ -66,6 +77,13 @@ for (const file of files) {
           failed++
         }
       }
+      // All LaTeX must render
+      if (lesson.content?.keyFormula) checkLatex(lesson.content.keyFormula.formula, `${lesson.id}.keyFormula`)
+      lesson.content?.workedExamples?.forEach((ex, i) => {
+        checkLatex(ex.problem, `${lesson.id}.ex${i}.problem`)
+        ex.steps.forEach((st, j) => { if (st.math) checkLatex(st.math, `${lesson.id}.ex${i}.step${j}`) })
+        checkLatex(ex.finalAnswer, `${lesson.id}.ex${i}.finalAnswer`)
+      })
     }
   }
 

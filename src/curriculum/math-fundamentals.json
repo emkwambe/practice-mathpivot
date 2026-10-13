@@ -550,7 +550,37 @@
             "Find the greatest common factor (GCF) of numerator and denominator",
             "Reduce fractions to simplest form"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.NF.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.NF.A.1",
+          "content": {
+            "explanation": "A fraction is in simplest form when the numerator and denominator share no common factor other than 1. To simplify, divide both by their greatest common divisor (GCD). Dividing top and bottom by the same number keeps the value unchanged, so a simplified fraction is equivalent to the original.",
+            "keyFormula": {
+              "label": "Simplifying a fraction",
+              "formula": "\\frac{a}{b} = \\frac{a \\div g}{b \\div g}, \\quad g = \\gcd(a, b)",
+              "explanation": "Divide numerator and denominator by their greatest common divisor. When the GCD is 1, the fraction is already in simplest form."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify 18/24 to lowest terms.",
+                "problem": "\\frac{18}{24}",
+                "steps": [
+                  {
+                    "description": "Find the GCD of 18 and 24: factors of 18 are 1, 2, 3, 6, 9, 18; factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24.",
+                    "math": "\\gcd(18, 24) = 6"
+                  },
+                  {
+                    "description": "Divide numerator and denominator by 6.",
+                    "math": "\\frac{18 \\div 6}{24 \\div 6} = \\frac{3}{4}"
+                  }
+                ],
+                "finalAnswer": "\\frac{3}{4}"
+              }
+            ],
+            "tips": [
+              "Not sure of the GCD? Simplify in stages: divide by 2, then by 2 again, then by 3 — any order reaches the same simplest form.",
+              "If both numbers are even, 2 is always a common factor — start there.",
+              "Check your answer: the simplified fraction cross-multiplies equal with the original."
+            ]
+          }
         },
         {
           "id": "MF.FDP.1.3",
@@ -559,7 +589,41 @@
             "Convert mixed numbers to improper fractions",
             "Convert improper fractions to mixed numbers"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.NF.B.3c"
+          "standard": "CCSS.MATH.CONTENT.4.NF.B.3c",
+          "content": {
+            "explanation": "A mixed number combines a whole part and a fractional part (2 3/4 means 2 + 3/4). An improper fraction has a numerator at least as large as its denominator. They are two ways to write the same amount: multiply the whole by the denominator and add the numerator to go from mixed to improper; divide to go back.",
+            "keyFormula": {
+              "label": "Mixed to improper",
+              "formula": "w\\frac{n}{d} = \\frac{w \\times d + n}{d}",
+              "explanation": "The whole number w hides w × d extra pieces of size 1/d; add the n you already have."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Convert the mixed number to an improper fraction, then back again.",
+                "problem": "3\\frac{2}{5}",
+                "steps": [
+                  {
+                    "description": "Multiply the whole part by the denominator and add the numerator.",
+                    "math": "3 \\times 5 + 2 = 17"
+                  },
+                  {
+                    "description": "Keep the same denominator.",
+                    "math": "3\\frac{2}{5} = \\frac{17}{5}"
+                  },
+                  {
+                    "description": "Check by dividing back: 17 ÷ 5 = 3 remainder 2.",
+                    "math": "\\frac{17}{5} = 3\\frac{2}{5} \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\frac{17}{5}"
+              }
+            ],
+            "tips": [
+              "The denominator never changes during the conversion — only the top is rebuilt.",
+              "Improper fractions are not wrong answers; they are often easier to calculate with.",
+              "Always simplify the fractional part after converting back to a mixed number."
+            ]
+          }
         },
         {
           "id": "MF.FDP.2.1",
@@ -569,7 +633,45 @@
             "Keep the common denominator",
             "Simplify result"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.NF.B.3a"
+          "standard": "CCSS.MATH.CONTENT.4.NF.B.3a",
+          "content": {
+            "explanation": "When fractions have the same denominator, the pieces are the same size, so you can add or subtract the numerators directly. The denominator stays the same — you are counting equal-sized pieces, not changing their size.",
+            "keyFormula": {
+              "label": "Like denominators",
+              "formula": "\\frac{a}{d} \\pm \\frac{b}{d} = \\frac{a \\pm b}{d}",
+              "explanation": "Combine the tops, keep the common bottom, then simplify if possible."
+            },
+            "diagrams": [
+              {
+                "caption": "3/8 + 2/8 = 5/8: the pieces are the same size, so just count them.",
+                "tikz": "\\begin{tikzpicture}[scale=1.05]\n  \\draw[fill=blue!25] (0,0) rectangle (3,0.8);\n  \\draw (0,0) rectangle (8,0.8);\n  \\foreach \\x in {1,...,7} \\draw (\\x,0) -- (\\x,0.8);\n  \\node[below] at (4,-0.08) {3 of 8 pieces shaded};\n  \\node at (10.2,0.4) {$+$};\n  \\draw[fill=blue!25] (12,0) rectangle (14,0.8);\n  \\draw (12,0) rectangle (20,0.8);\n  \\foreach \\x in {13,...,19} \\draw (\\x,0) -- (\\x,0.8);\n  \\node[below] at (16,-0.08) {2 of 8 pieces shaded};\n  \\node at (22.2,0.4) {$=$};\n  \\draw[fill=blue!25] (24,0) rectangle (29,0.8);\n  \\draw (24,0) rectangle (32,0.8);\n  \\foreach \\x in {25,...,31} \\draw (\\x,0) -- (\\x,0.8);\n  \\node[below] at (28,-0.08) {5 of 8 pieces shaded};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1275.22\" height=\"56.327\" viewBox=\"-72 -72 956.415 42.245\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#c0c0ff\" d=\"M-72.07-48.17v-23.9h89.626v23.9Zm89.626-23.9\"/><path fill=\"none\" d=\"M-72.07-48.17v-23.9h239.004v23.9ZM-42.195-48.17v-23.9M-12.32-48.17v-23.9M17.556-48.17v-23.9M47.432-48.17v-23.9M77.307-48.17v-23.9M107.183-48.17v-23.9M137.058-48.17v-23.9\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-72.07\" y=\"-48.17\" transform=\"translate(75.974 12.867)\">3</text><text x=\"-63.737\" y=\"-48.17\" transform=\"translate(75.974 12.867)\">of</text><text x=\"-52.348\" y=\"-48.17\" transform=\"translate(75.974 12.867)\">8</text><text x=\"-44.014\" y=\"-48.17\" transform=\"translate(75.974 12.867)\">pieces</text><text x=\"-15.07\" y=\"-48.17\" transform=\"translate(75.974 12.867)\">shaded</text></g><text x=\"-72.07\" y=\"-48.17\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(300.84 -9.45)\">+</text><path fill=\"#c0c0ff\" d=\"M286.436-48.17v-23.9h59.75v23.9Zm59.75-23.9\"/><path fill=\"none\" d=\"M286.436-48.17v-23.9h239.003v23.9ZM316.311-48.17v-23.9M346.187-48.17v-23.9M376.062-48.17v-23.9M405.937-48.17v-23.9M435.813-48.17v-23.9M465.688-48.17v-23.9M495.564-48.17v-23.9\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-72.07\" y=\"-48.17\" transform=\"translate(434.48 12.867)\">2</text><text x=\"-63.737\" y=\"-48.17\" transform=\"translate(434.48 12.867)\">of</text><text x=\"-52.348\" y=\"-48.17\" transform=\"translate(434.48 12.867)\">8</text><text x=\"-44.014\" y=\"-48.17\" transform=\"translate(434.48 12.867)\">pieces</text><text x=\"-15.07\" y=\"-48.17\" transform=\"translate(434.48 12.867)\">shaded</text></g><text x=\"-72.07\" y=\"-48.17\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(659.346 -10.116)\">=</text><path fill=\"#c0c0ff\" d=\"M644.941-48.17v-23.9H794.32v23.9Zm149.378-23.9\"/><path fill=\"none\" d=\"M644.941-48.17v-23.9h239.004v23.9ZM674.817-48.17v-23.9M704.692-48.17v-23.9M734.568-48.17v-23.9M764.443-48.17v-23.9M794.319-48.17v-23.9M824.194-48.17v-23.9M854.07-48.17v-23.9\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-72.07\" y=\"-48.17\" transform=\"translate(792.985 12.867)\">5</text><text x=\"-63.737\" y=\"-48.17\" transform=\"translate(792.985 12.867)\">of</text><text x=\"-52.348\" y=\"-48.17\" transform=\"translate(792.985 12.867)\">8</text><text x=\"-44.014\" y=\"-48.17\" transform=\"translate(792.985 12.867)\">pieces</text><text x=\"-15.07\" y=\"-48.17\" transform=\"translate(792.985 12.867)\">shaded</text></g></g></svg>",
+                "tikzHash": "d80eb00efb"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Add the fractions.",
+                "problem": "\\frac{3}{8} + \\frac{2}{8}",
+                "steps": [
+                  {
+                    "description": "The denominators match, so add the numerators.",
+                    "math": "3 + 2 = 5"
+                  },
+                  {
+                    "description": "Keep the denominator 8.",
+                    "math": "\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}"
+                  }
+                ],
+                "finalAnswer": "\\frac{5}{8}"
+              }
+            ],
+            "tips": [
+              "Never add the denominators — 1/4 + 1/4 is 2/4, not 2/8.",
+              "Simplify at the end if the answer shares a common factor (2/4 → 1/2).",
+              "For subtraction the same rule applies: subtract tops, keep the bottom."
+            ]
+          }
         },
         {
           "id": "MF.FDP.2.2",
@@ -580,7 +682,41 @@
             "Add or subtract numerators",
             "Simplify result"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.NF.A.1"
+          "standard": "CCSS.MATH.CONTENT.5.NF.A.1",
+          "content": {
+            "explanation": "Fractions with different denominators name different-sized pieces, so they cannot be combined directly. Rewrite both with a common denominator — the least common multiple of the two denominators (the LCD) keeps numbers small — then add or subtract as with like denominators.",
+            "keyFormula": {
+              "label": "Unlike denominators",
+              "formula": "\\frac{a}{b} + \\frac{c}{d} = \\frac{a \\cdot \\frac{L}{b} + c \\cdot \\frac{L}{d}}{L}, \\quad L = \\mathrm{lcm}(b, d)",
+              "explanation": "Scale each fraction to the LCD, combine numerators, then simplify."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Add the fractions.",
+                "problem": "\\frac{1}{4} + \\frac{2}{3}",
+                "steps": [
+                  {
+                    "description": "The LCD of 4 and 3 is 12.",
+                    "math": "\\mathrm{lcm}(4, 3) = 12"
+                  },
+                  {
+                    "description": "Rewrite each fraction with denominator 12.",
+                    "math": "\\frac{1}{4} = \\frac{3}{12}, \\qquad \\frac{2}{3} = \\frac{8}{12}"
+                  },
+                  {
+                    "description": "Add the numerators.",
+                    "math": "\\frac{3}{12} + \\frac{8}{12} = \\frac{11}{12}"
+                  }
+                ],
+                "finalAnswer": "\\frac{11}{12}"
+              }
+            ],
+            "tips": [
+              "The product of the denominators always works as a common denominator — the LCD just keeps arithmetic smaller.",
+              "After scaling, double-check each new numerator: multiply by the same factor you used on the bottom.",
+              "If one denominator divides the other, the larger one is already the LCD."
+            ]
+          }
         },
         {
           "id": "MF.FDP.3.1",
@@ -589,7 +725,49 @@
             "Multiply numerators and denominators",
             "Simplify before or after multiplying"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.NF.B.4"
+          "standard": "CCSS.MATH.CONTENT.5.NF.B.4",
+          "content": {
+            "explanation": "Multiplying fractions is the most direct operation: multiply the numerators and multiply the denominators. A fraction of a fraction means exactly this — 2/3 of 4/5 is 2/3 × 4/5. You can cancel common factors between any top and any bottom before multiplying to keep numbers small.",
+            "keyFormula": {
+              "label": "Multiplying fractions",
+              "formula": "\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\cdot c}{b \\cdot d}",
+              "explanation": "Top times top, bottom times bottom. Cross-cancel shared factors first for easier arithmetic."
+            },
+            "diagrams": [
+              {
+                "caption": "2/3 of 4/5: the overlap of 4/5 of the width and 2/3 of the height covers 8 of 15 small rectangles.",
+                "tikz": "\\begin{tikzpicture}[scale=0.62]\n  \\fill[blue!30] (0,0) rectangle (4,2);\n  \\draw (0,0) rectangle (5,3);\n  \\foreach \\x in {1,...,4} \\draw (\\x,0) -- (\\x,3);\n  \\foreach \\y in {1,2} \\draw (0,\\y) -- (5,\\y);\n  \\draw[very thick] (0,0) rectangle (4,2);\n  \\node[below] at (2,-0.1) {4 of 5 columns};\n  \\node[rotate=90, above] at (-0.3,1) {2 of 3 rows};\n  \\node at (2.5,4) {2/3 of 4/5 = 8/15};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"143.341\" height=\"125.96\" viewBox=\"-72 -72 107.505 94.47\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#b3b3ff\" stroke=\"none\" d=\"M-53.167 6.625v-35.28h70.562v35.28Zm70.562-35.28\"/><path fill=\"none\" d=\"M-53.167 6.625v-52.921h88.202V6.625ZM-35.527 6.625v-52.921M-17.886 6.625v-52.921M-.246 6.625v-52.921M17.395 6.625v-52.921M-53.167-11.015h88.202M-53.167-28.656h88.202\"/><path fill=\"none\" stroke-width=\"1.2\" d=\"M-53.167 6.625v-35.28h70.562v35.28Zm70.562-35.28\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-53.167\" y=\"6.625\" transform=\"translate(3.448 12.242)\">4</text><text x=\"-44.834\" y=\"6.625\" transform=\"translate(3.448 12.242)\">of</text><text x=\"-33.445\" y=\"6.625\" transform=\"translate(3.448 12.242)\">5</text><text x=\"-25.112\" y=\"6.625\" transform=\"translate(3.448 12.242)\">columns</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-53.167\" y=\"6.625\" transform=\"rotate(-90 -54.435 14.183)\">2</text><text x=\"-44.834\" y=\"6.625\" transform=\"rotate(-90 -54.435 14.183)\">of</text><text x=\"-33.445\" y=\"6.625\" transform=\"rotate(-90 -54.435 14.183)\">3</text><text x=\"-25.112\" y=\"6.625\" transform=\"rotate(-90 -54.435 14.183)\">ro</text><text x=\"-16.473\" y=\"6.625\" transform=\"rotate(-90 -54.435 14.183)\">ws</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-53.167\" y=\"6.625\" transform=\"translate(4.518 -68.062)\">2/3</text><text x=\"-34.834\" y=\"6.625\" transform=\"translate(4.518 -68.062)\">of</text><text x=\"-23.445\" y=\"6.625\" transform=\"translate(4.518 -68.062)\">4/5</text><text x=\"-5.112\" y=\"6.625\" transform=\"translate(4.518 -68.062)\">=</text><text x=\"5.999\" y=\"6.625\" transform=\"translate(4.518 -68.062)\">8/15</text></g></g></svg>",
+                "tikzHash": "f9623d3962"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Multiply the fractions.",
+                "problem": "\\frac{2}{3} \\times \\frac{4}{5}",
+                "steps": [
+                  {
+                    "description": "Multiply the numerators.",
+                    "math": "2 \\times 4 = 8"
+                  },
+                  {
+                    "description": "Multiply the denominators.",
+                    "math": "3 \\times 5 = 15"
+                  },
+                  {
+                    "description": "The result shares no common factor, so it is already simplest.",
+                    "math": "\\frac{2}{3} \\times \\frac{4}{5} = \\frac{8}{15}"
+                  }
+                ],
+                "finalAnswer": "\\frac{8}{15}"
+              }
+            ],
+            "tips": [
+              "Cancel before you multiply: in 3/8 × 4/9, cancel 4 with 8 and 3 with 9 to get 1/2 × 1/3 = 1/6.",
+              "Convert mixed numbers to improper fractions first — never multiply the whole and fractional parts separately.",
+              "Multiplying by a proper fraction makes a number smaller; by an improper fraction, larger."
+            ]
+          }
         },
         {
           "id": "MF.FDP.3.2",
@@ -599,7 +777,41 @@
             "Multiply by the reciprocal (Keep, Change, Flip)",
             "Simplify result"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.NF.B.7"
+          "standard": "CCSS.MATH.CONTENT.5.NF.B.7",
+          "content": {
+            "explanation": "Dividing by a fraction asks how many pieces of that size fit into the amount. The fast method is to multiply by the reciprocal: flip the second fraction and multiply. This works because dividing by c/d is the same as asking how many c/d-sized groups fit, which is exactly multiplication by d/c.",
+            "keyFormula": {
+              "label": "Keep – Change – Flip",
+              "formula": "\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c} = \\frac{a \\cdot d}{b \\cdot c}",
+              "explanation": "Keep the first fraction, change division to multiplication, flip the second fraction (its reciprocal)."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Divide the fractions.",
+                "problem": "\\frac{3}{4} \\div \\frac{2}{5}",
+                "steps": [
+                  {
+                    "description": "Keep the first fraction, change to multiplication, flip the second.",
+                    "math": "\\frac{3}{4} \\times \\frac{5}{2}"
+                  },
+                  {
+                    "description": "Multiply tops and bottoms.",
+                    "math": "\\frac{3 \\times 5}{4 \\times 2} = \\frac{15}{8}"
+                  },
+                  {
+                    "description": "Convert to a mixed number if the answer should be one.",
+                    "math": "\\frac{15}{8} = 1\\frac{7}{8}"
+                  }
+                ],
+                "finalAnswer": "\\frac{15}{8} = 1\\frac{7}{8}"
+              }
+            ],
+            "tips": [
+              "Flip only the second fraction — the one you are dividing by.",
+              "Dividing by a proper fraction gives a larger result (more pieces fit); sanity-check the direction.",
+              "Whole numbers are fractions too: 6 ÷ 2/3 = 6/1 × 3/2 = 9."
+            ]
+          }
         },
         {
           "id": "MF.FDP.4.1",
@@ -608,7 +820,37 @@
             "Identify place value of digits in decimals",
             "Read and write decimals"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.NF.C.6"
+          "standard": "CCSS.MATH.CONTENT.4.NF.C.6",
+          "content": {
+            "explanation": "Decimals extend place value to the right of the decimal point: tenths, hundredths, thousandths, and so on. Each place is worth one tenth of the place to its left. Reading a decimal aloud tells you its fraction form: 0.37 is thirty-seven hundredths, or 37/100.",
+            "keyFormula": {
+              "label": "Place value of decimals",
+              "formula": "0.abc\\ldots = \\frac{a}{10} + \\frac{b}{100} + \\frac{c}{1000} + \\cdots",
+              "explanation": "The first digit after the point counts tenths, the second hundredths, the third thousandths."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Write 0.406 as a fraction in simplest form.",
+                "problem": "0.406",
+                "steps": [
+                  {
+                    "description": "The last digit sits in the thousandths place, so the denominator is 1000.",
+                    "math": "0.406 = \\frac{406}{1000}"
+                  },
+                  {
+                    "description": "Divide top and bottom by their GCD, 2.",
+                    "math": "\\frac{406 \\div 2}{1000 \\div 2} = \\frac{203}{500}"
+                  }
+                ],
+                "finalAnswer": "\\frac{203}{500}"
+              }
+            ],
+            "tips": [
+              "Count the digits after the decimal point — that many zeros go in the denominator.",
+              "Trailing zeros do not change value: 0.40 = 0.4, but they do signal precision in measurement.",
+              "Compare decimals place by place from the left; pad with zeros if needed (0.7 = 0.70 > 0.68)."
+            ]
+          }
         },
         {
           "id": "MF.FDP.4.2",
@@ -617,7 +859,37 @@
             "Align decimal points",
             "Add or subtract vertically"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.NBT.B.7"
+          "standard": "CCSS.MATH.CONTENT.5.NBT.B.7",
+          "content": {
+            "explanation": "Adding and subtracting decimals is whole-number arithmetic with one rule on top: line up the decimal points. Aligning the points guarantees that tenths add to tenths, hundredths to hundredths. Pad with zeros so both numbers have the same length, then add or subtract as usual and bring the point straight down.",
+            "keyFormula": {
+              "label": "The one rule",
+              "formula": "12.5 + 3.75 \\;\\Longrightarrow\\; \\begin{array}{r} 12.50 \\\\ +\\;3.75 \\\\ \\hline 16.25 \\end{array}",
+              "explanation": "Align the decimal points, pad with zeros, compute, keep the point in line."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Subtract the decimals.",
+                "problem": "10.3 - 4.68",
+                "steps": [
+                  {
+                    "description": "Write 10.3 as 10.30 so both numbers reach the hundredths place.",
+                    "math": "10.30 - 4.68"
+                  },
+                  {
+                    "description": "Subtract column by column, borrowing as needed.",
+                    "math": "10.30 - 4.68 = 5.62"
+                  }
+                ],
+                "finalAnswer": "5.62"
+              }
+            ],
+            "tips": [
+              "The decimal point in the answer sits directly below the points above it — never shifted.",
+              "Padding zeros are free: 10.3 and 10.30 are the same number.",
+              "Estimate first: 10.3 − 4.68 should be a bit more than 5, so 5.62 passes the smell test."
+            ]
+          }
         },
         {
           "id": "MF.FDP.4.3",
@@ -626,7 +898,41 @@
             "Multiply as whole numbers",
             "Place decimal point based on total decimal places"
           ],
-          "standard": "CCSS.MATH.CONTENT.5.NBT.B.7"
+          "standard": "CCSS.MATH.CONTENT.5.NBT.B.7",
+          "content": {
+            "explanation": "To multiply decimals, first ignore the decimal points and multiply as whole numbers. Then count the total number of decimal places in both factors and place the point that many digits from the right in the product. This works because each decimal place means a hidden division by 10.",
+            "keyFormula": {
+              "label": "Counting decimal places",
+              "formula": "0.4 \\times 0.25: \\quad 4 \\times 25 = 100 \\;\\xrightarrow{\\text{3 places}}\\; 0.100",
+              "explanation": "The factors have 1 + 2 = 3 decimal places, so the product has 3 decimal places."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Multiply the decimals.",
+                "problem": "1.2 \\times 0.35",
+                "steps": [
+                  {
+                    "description": "Ignore the points and multiply as whole numbers.",
+                    "math": "12 \\times 35 = 420"
+                  },
+                  {
+                    "description": "Count decimal places: 1 in 1.2 plus 2 in 0.35 makes 3.",
+                    "math": "1 + 2 = 3 \\text{ places}"
+                  },
+                  {
+                    "description": "Place the point 3 digits from the right.",
+                    "math": "420 \\rightarrow 0.420 = 0.42"
+                  }
+                ],
+                "finalAnswer": "0.42"
+              }
+            ],
+            "tips": [
+              "Trailing zeros after the final placement can be dropped: 0.420 = 0.42.",
+              "Estimate to catch point-placement slips: 1.2 × 0.35 should be a little under half of 1.2.",
+              "Multiplying by 0.1 moves the point one place left; by 0.01, two places."
+            ]
+          }
         },
         {
           "id": "MF.FDP.4.4",
@@ -636,7 +942,37 @@
             "Divide as whole numbers",
             "Place decimal point in quotient"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.B.3"
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.3",
+          "content": {
+            "explanation": "To divide by a decimal, make the divisor a whole number by moving its decimal point to the right — then move the dividend's point the same number of places. You are multiplying both numbers by the same power of 10, which never changes the quotient. Then divide as with whole numbers, placing the point directly above.",
+            "keyFormula": {
+              "label": "Shifting both points",
+              "formula": "4.5 \\div 0.15 = 450 \\div 15 = 30",
+              "explanation": "Move both points two places right (×100 on each); the answer is unchanged."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Divide the decimals.",
+                "problem": "7.2 \\div 0.08",
+                "steps": [
+                  {
+                    "description": "The divisor 0.08 needs the point moved 2 places to become 8, so do the same to 7.2.",
+                    "math": "7.2 \\div 0.08 = 720 \\div 8"
+                  },
+                  {
+                    "description": "Divide as whole numbers.",
+                    "math": "720 \\div 8 = 90"
+                  }
+                ],
+                "finalAnswer": "90"
+              }
+            ],
+            "tips": [
+              "Move the point in the divisor first, then match that move in the dividend.",
+              "Dividing by a number less than 1 makes the result larger — 7.2 ÷ 0.08 = 90 passes that check.",
+              "If the division does not terminate, round to the required place and note the rounding."
+            ]
+          }
         },
         {
           "id": "MF.FDP.5.1",
@@ -645,7 +981,49 @@
             "Define percent as \"out of 100\"",
             "Express percentages as fractions and decimals"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.RP.A.3c"
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3c",
+          "content": {
+            "explanation": "A percentage is a ratio out of 100 — the word percent literally means per hundred. So 37% means 37 out of every 100, the fraction 37/100, or the decimal 0.37. Percentages make ratios easy to compare because they all share the same invisible denominator: 100.",
+            "keyFormula": {
+              "label": "Percent means per hundred",
+              "formula": "p\\% = \\frac{p}{100}",
+              "explanation": "Drop the % sign by dividing by 100; attach it by multiplying by 100."
+            },
+            "diagrams": [
+              {
+                "caption": "37% of the 10x10 grid is shaded: 37 squares out of 100.",
+                "tikz": "\\begin{tikzpicture}[scale=0.32]\n  \\foreach \\y in {0,1,2} \\fill[blue!35] (0,\\y) rectangle (10,\\y+1);\n  \\fill[blue!35] (0,3) rectangle (7,4);\n  \\draw (0,0) rectangle (10,10);\n  \\foreach \\x in {1,...,9} \\draw (\\x,0) -- (\\x,10);\n  \\foreach \\y in {1,...,9} \\draw (0,\\y) -- (10,\\y);\n  \\node at (5,-1.6) {37 of 100 squares $= 37\\%$};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"152.036\" height=\"151.832\" viewBox=\"-72 -72 114.027 113.874\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#a6a6ff\" stroke=\"none\" d=\"M-60.782 18.98V9.877H30.27v9.105ZM-60.782 9.876V.77H30.27v9.105ZM-60.782.77v-9.104H30.27V.77ZM-60.782-8.334v-9.105H2.954v9.105ZM2.954-17.44\"/><path fill=\"none\" d=\"M-60.782 18.98v-91.05H30.27v91.05ZM-51.677 18.98v-91.05M-42.572 18.98v-91.05M-33.467 18.98v-91.05M-24.361 18.98v-91.05M-15.256 18.98v-91.05M-6.151 18.98v-91.05M2.954 18.98v-91.05M12.059 18.98v-91.05M21.164 18.98v-91.05M-60.782 9.876H30.27M-60.782.77H30.27M-60.782-8.334H30.27M-60.782-17.44H30.27M-60.782-26.545H30.27M-60.782-35.65H30.27M-60.782-44.755H30.27M-60.782-53.86H30.27M-60.782-62.965H30.27\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-60.782\" y=\"18.981\" transform=\"translate(-8.155 17.346)\">37</text><text x=\"-47.448\" y=\"18.981\" transform=\"translate(-8.155 17.346)\">of</text><text x=\"-36.06\" y=\"18.981\" transform=\"translate(-8.155 17.346)\">100</text><text x=\"-17.726\" y=\"18.981\" transform=\"translate(-8.155 17.346)\">squares</text><text x=\"17.691\" y=\"18.981\" transform=\"translate(-8.155 17.346)\">=</text><text x=\"28.246\" y=\"18.981\" transform=\"translate(-8.155 17.346)\">37%</text></g></g></svg>",
+                "tikzHash": "f746547db4"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Write 8% as a fraction in simplest form and as a decimal.",
+                "problem": "8\\%",
+                "steps": [
+                  {
+                    "description": "Percent means per hundred.",
+                    "math": "8\\% = \\frac{8}{100}"
+                  },
+                  {
+                    "description": "Simplify by the GCD, 4.",
+                    "math": "\\frac{8}{100} = \\frac{2}{25}"
+                  },
+                  {
+                    "description": "For the decimal, divide by 100 (move the point two places left).",
+                    "math": "8\\% = 0.08"
+                  }
+                ],
+                "finalAnswer": "\\frac{2}{25} \\text{ and } 0.08"
+              }
+            ],
+            "tips": [
+              "100% is the whole thing; percentages above 100% mean more than one whole.",
+              "To go from percent to decimal, move the point two places left: 4% = 0.04, not 0.4.",
+              "A 10x10 grid is a perfect mental picture: each square is 1%."
+            ]
+          }
         },
         {
           "id": "MF.FDP.5.2",
@@ -653,7 +1031,37 @@
           "skills": [
             "Convert any given form to the other two forms (e.g., fraction to decimal, decimal to percent)"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.RP.A.3c"
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3c",
+          "content": {
+            "explanation": "Fractions, decimals, and percentages are three notations for the same value, and converting is a matter of moving between them one step at a time. Fraction to decimal: divide top by bottom. Decimal to percent: multiply by 100. Percent to fraction: write over 100 and simplify. The landmark equivalents — halves, quarters, tenths — are worth memorizing.",
+            "keyFormula": {
+              "label": "The conversion loop",
+              "formula": "\\frac{a}{b} \\xrightarrow{a \\div b} 0.d\\ldots \\xrightarrow{\\times 100} p\\% \\xrightarrow{/100} \\frac{p}{100}",
+              "explanation": "Each arrow is one mechanical step; chaining two arrows connects any pair of forms."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Convert 3/8 to a decimal and a percentage.",
+                "problem": "\\frac{3}{8}",
+                "steps": [
+                  {
+                    "description": "Divide numerator by denominator to get the decimal.",
+                    "math": "3 \\div 8 = 0.375"
+                  },
+                  {
+                    "description": "Multiply by 100 to get the percentage.",
+                    "math": "0.375 \\times 100 = 37.5\\%"
+                  }
+                ],
+                "finalAnswer": "0.375 = 37.5\\%"
+              }
+            ],
+            "tips": [
+              "Memorize the landmarks: 1/2 = 0.5 = 50%, 1/4 = 0.25 = 25%, 1/5 = 0.2 = 20%, 1/8 = 0.125 = 12.5%.",
+              "Fraction to percent in one step: multiply by 100 and keep the fraction bar — 3/8 × 100 = 300/8 = 37.5.",
+              "If a division repeats, either round the decimal or keep the exact fraction."
+            ]
+          }
         },
         {
           "id": "MF.FDP.6.1",
@@ -661,7 +1069,37 @@
           "skills": [
             "Calculate a percentage of a given number (e.g., 20% of 50)"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.RP.A.3"
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.3",
+          "content": {
+            "explanation": "Finding a percentage of a quantity (the part) is multiplication: rewrite the percent as a decimal or fraction and multiply by the whole. The percent equation — part = percent × whole — covers every such problem, and a quick estimate (10% is a tenth, 50% is a half) keeps answers honest.",
+            "keyFormula": {
+              "label": "The percent equation",
+              "formula": "\\text{part} = \\frac{p}{100} \\times \\text{whole}",
+              "explanation": "Convert the percent to a fraction or decimal, then multiply by the whole amount."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A jacket costs $80 and is on sale for 35% off. How many dollars is the discount?",
+                "problem": "35\\% \\text{ of } 80",
+                "steps": [
+                  {
+                    "description": "Convert the percent to a decimal.",
+                    "math": "35\\% = 0.35"
+                  },
+                  {
+                    "description": "Multiply by the whole.",
+                    "math": "0.35 \\times 80 = 28"
+                  }
+                ],
+                "finalAnswer": "\\$28 \\text{ off (sale price } \\$52\\text{)}"
+              }
+            ],
+            "tips": [
+              "Benchmark first: 10% of 80 is 8, so 35% is a bit more than three times that — 28 fits.",
+              "Finding the discount is not finding the sale price; subtract to get what you pay.",
+              "For 50%, 25%, 10%, 1%, use the fraction equivalents (1/2, 1/4, 1/10, 1/100) instead of a calculator."
+            ]
+          }
         },
         {
           "id": "MF.FDP.6.2",
@@ -670,7 +1108,41 @@
             "Find the whole when a part and percentage are given",
             "Find the percentage when part and whole are given"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.RP.A.3"
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.3",
+          "content": {
+            "explanation": "The same percent equation works backward. If you know the part and the whole, divide to find the percent; if you know the part and the percent, divide by the percent (as a decimal) to find the whole. The key is labeling which number is the part and which is the whole before touching the arithmetic.",
+            "keyFormula": {
+              "label": "Solving for percent or whole",
+              "formula": "p = \\frac{\\text{part}}{\\text{whole}} \\times 100 \\qquad \\text{whole} = \\frac{\\text{part}}{p/100}",
+              "explanation": "One equation, three questions — rearrange part = (p/100) × whole to match what is unknown."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "18 students passed a quiz, which is 60% of the class. How many students are in the class?",
+                "problem": "18 = 60\\% \\times \\text{whole}",
+                "steps": [
+                  {
+                    "description": "Label: 18 is the part, 60% is the percent, the class size is the whole.",
+                    "math": "18 = 0.60 \\times w"
+                  },
+                  {
+                    "description": "Divide both sides by 0.60.",
+                    "math": "w = \\frac{18}{0.60} = 30"
+                  },
+                  {
+                    "description": "Check: 60% of 30 is 18.",
+                    "math": "0.60 \\times 30 = 18 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "30 \\text{ students}"
+              }
+            ],
+            "tips": [
+              "The whole must be larger than the part when the percent is under 100% — use that as a check.",
+              "To find what percent one number is of another, divide part by whole then multiply by 100.",
+              "Always finish with a reasonableness check using the equation forward."
+            ]
+          }
         }
       ]
     },
