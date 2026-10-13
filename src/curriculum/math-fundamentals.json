@@ -1,0 +1,1237 @@
+{
+  "courseId": "math-fundamentals",
+  "name": "Math Fundamentals",
+  "version": "v1",
+  "standardsFramework": "CCSS",
+  "units": [
+    {
+      "title": "Foundational Basics",
+      "lessons": [
+        {
+          "id": "MF.FB.1.1",
+          "concept": "Memorizing Multiplication Facts (1-6)",
+          "skills": [
+            "Recall products of single-digit numbers (1x1 to 6x9)",
+            "Solve basic multiplication problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.OA.A.1"
+        },
+        {
+          "id": "MF.FB.1.2",
+          "concept": "Memorizing Multiplication Facts (7-12)",
+          "skills": [
+            "Recall products of single-digit numbers (7x1 to 12x12)",
+            "Solve basic multiplication problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.OA.A.1"
+        },
+        {
+          "id": "MF.FB.1.3",
+          "concept": "Memorizing Division Facts (Introduction)",
+          "skills": [
+            "Relate division to multiplication",
+            "Solve basic division problems (e.g., 12 ÷ 3)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.OA.B.6"
+        },
+        {
+          "id": "MF.FB.1.4",
+          "concept": "Applying Multiplication and Division Facts (Mixed Practice)",
+          "skills": [
+            "Fluently solve mixed multiplication and division problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.OA.A.1"
+        },
+        {
+          "id": "MF.FB.2.1",
+          "concept": "Numeric Long Division (without remainders)",
+          "skills": [
+            "Divide multi-digit numbers by single-digit divisors using the long division algorithm"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.NBT.B.6"
+        },
+        {
+          "id": "MF.FB.2.2",
+          "concept": "Numeric Long Division (with remainders)",
+          "skills": [
+            "Divide multi-digit numbers by single-digit or two-digit divisors, expressing remainders"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.NBT.B.6"
+        },
+        {
+          "id": "MF.FB.3.1",
+          "concept": "Classifying Natural and Whole Numbers",
+          "skills": [
+            "Define and identify natural numbers",
+            "Define and identify whole numbers"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.C.5"
+        },
+        {
+          "id": "MF.FB.3.2",
+          "concept": "Classifying Integers",
+          "skills": [
+            "Define and identify integers",
+            "Understand positive, negative, and zero on a number line"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.C.5"
+        },
+        {
+          "id": "MF.FB.3.3",
+          "concept": "Classifying Rational Numbers",
+          "skills": [
+            "Define rational numbers (fractions and terminating/repeating decimals)",
+            "Identify examples"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.1"
+        },
+        {
+          "id": "MF.FB.3.4",
+          "concept": "Classifying Irrational Numbers",
+          "skills": [
+            "Define irrational numbers (non-repeating, non-terminating decimals)",
+            "Identify examples (e.g., √2, π)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.1"
+        },
+        {
+          "id": "MF.FB.3.5",
+          "concept": "Classifying Real Numbers (Putting It All Together)",
+          "skills": [
+            "Categorize numbers as natural, whole, integer, rational, or irrational",
+            "Place real numbers on a number line"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2",
+          "content": {
+            "explanation": "Number sets nest inside each other. Natural numbers are the counting numbers; add 0 and you have whole numbers; add negatives and you have integers; add all fractions of integers and you have rational numbers; fill the remaining gaps on the number line (numbers with never-repeating, never-ending decimals) and you have the real numbers.",
+            "keyFormula": {
+              "label": "The nesting chain",
+              "formula": "\\mathbb{N} \\subset \\mathbb{W} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}",
+              "explanation": "Every natural number is whole, every whole number is an integer, every integer is rational, every rational is real."
+            },
+            "diagrams": [
+              {
+                "caption": "Every number set lives inside the next: N inside Whole inside Integers inside Rational inside Real — with examples of what each ring adds.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\draw[thick] (0,0) ellipse (4.6 and 3.1);\n  \\node at (0,2.75) {Real Numbers};\n  \\node at (3.2,2.1) {irrationals: sqrt(2), pi};\n  \\draw[thick] (-0.6,-0.3) ellipse (3.3 and 2.2);\n  \\node at (-0.6,1.62) {Rational};\n  \\node at (2.1,1.05) {1/2, 0.75, -2.5};\n  \\draw[thick] (-1.1,-0.6) ellipse (2.15 and 1.35);\n  \\node at (-1.1,0.52) {Integers};\n  \\node at (0.5,0.05) {-3, -7};\n  \\draw[thick] (-1.55,-0.85) ellipse (1.25 and 0.72);\n  \\node at (-1.35,-0.45) {Whole};\n  \\draw[thick,fill=blue!15] (-1.9,-1.12) ellipse (0.62 and 0.34);\n  \\node at (-1.9,-1.14) {N};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"335.312\" height=\"212.754\" viewBox=\"-72 -72 251.484 159.566\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" stroke-width=\".8\" d=\"M163.717 7.513c0-43.843-52.737-79.383-117.793-79.383S-71.87-36.33-71.87 7.513s52.737 79.383 117.794 79.383 117.793-35.54 117.793-79.383Zm-117.793 0\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"45.924\" y=\"7.513\" transform=\"translate(-31.083 -66.948)\">Real</text><text x=\"68.84\" y=\"7.513\" transform=\"translate(-31.083 -66.948)\">Num</text><text x=\"89.952\" y=\"7.513\" transform=\"translate(-31.083 -66.948)\">b</text><text x=\"95.785\" y=\"7.513\" transform=\"translate(-31.083 -66.948)\">ers</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"45.924\" y=\"7.513\" transform=\"translate(33.93 -51.275)\">irrationals:</text><text x=\"97.702\" y=\"7.513\" transform=\"translate(33.93 -51.275)\">sqrt(2),</text><text x=\"133.618\" y=\"7.513\" transform=\"translate(33.93 -51.275)\">pi</text></g><path fill=\"none\" stroke-width=\".8\" d=\"M115.063 15.195c0-31.114-37.833-56.336-84.504-56.336-46.67 0-84.504 25.222-84.504 56.336s37.833 56.336 84.504 56.336 84.504-25.222 84.504-56.336Zm-84.504 0\"/><text x=\"45.924\" y=\"7.513\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-34.045 -38.011)\">Rational</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"45.924\" y=\"7.513\" transform=\"translate(23.22 -24.388)\">1/2,</text><text x=\"67.035\" y=\"7.513\" transform=\"translate(23.22 -24.388)\">0.75,</text><text x=\"90.924\" y=\"7.513\" transform=\"translate(23.22 -24.388)\">-2.5</text></g><path fill=\"none\" stroke-width=\".8\" d=\"M72.811 22.877c0-19.092-24.649-34.57-55.055-34.57-30.407 0-55.056 15.478-55.056 34.57 0 19.093 24.649 34.57 55.056 34.57S72.81 41.97 72.81 22.877Zm-55.055 0\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"45.924\" y=\"7.513\" transform=\"translate(-45.432 -10.871)\">In</text><text x=\"54.813\" y=\"7.513\" transform=\"translate(-45.432 -10.871)\">tegers</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"45.924\" y=\"7.513\" transform=\"translate(1.415 .97)\">-3,</text><text x=\"60.368\" y=\"7.513\" transform=\"translate(1.415 .97)\">-7</text></g><path fill=\"none\" stroke-width=\".8\" d=\"M38.242 29.28c0-10.184-14.331-18.438-32.01-18.438s-32.009 8.254-32.009 18.437 14.331 18.437 32.01 18.437S38.24 39.462 38.24 29.28Zm-32.01 0\"/><text x=\"45.924\" y=\"7.513\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-48.598 14.995)\">Whole</text><path fill=\"#d9d9ff\" stroke-width=\".8\" d=\"M13.146 36.193c0-4.809-7.108-8.707-15.876-8.707s-15.876 3.898-15.876 8.707c0 4.808 7.108 8.706 15.876 8.706s15.876-3.898 15.876-8.706Zm-15.876 0\"/><text x=\"45.924\" y=\"7.513\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-52.404 32.609)\">N</text></g></svg>",
+                "tikzHash": "1c47428a02"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problem": "-7",
+                "steps": [
+                  {
+                    "description": "It is negative, so it is not natural and not whole.",
+                    "math": "-7 \\notin \\mathbb{N},\\quad -7 \\notin \\mathbb{W}"
+                  },
+                  {
+                    "description": "It is a whole-valued negative, so it is an integer.",
+                    "math": "-7 \\in \\mathbb{Z}"
+                  },
+                  {
+                    "description": "Integers are rational (write it over 1) and rational numbers are real.",
+                    "math": "-7 = \\frac{-7}{1} \\in \\mathbb{Q} \\subset \\mathbb{R}"
+                  }
+                ],
+                "finalAnswer": "\\text{Integer, rational, and real}",
+                "problemDescription": "Classify -7: name every set it belongs to."
+              }
+            ],
+            "tips": [
+              "A number can belong to several sets — always list the smallest set first, then every larger one.",
+              "Irrational numbers (like \\u221a2 and \\u03c0) are real but never rational.",
+              "If a decimal terminates or repeats, the number is rational."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Algebraic Properties",
+      "lessons": [
+        {
+          "id": "MF.AP.1.1",
+          "concept": "Understanding the Commutative Property of Addition",
+          "skills": [
+            "Define and apply a + b = b + a",
+            "Reorder numbers in addition problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.3"
+        },
+        {
+          "id": "MF.AP.1.2",
+          "concept": "Understanding the Commutative Property of Multiplication",
+          "skills": [
+            "Define and apply a × b = b × a",
+            "Reorder numbers in multiplication problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.3"
+        },
+        {
+          "id": "MF.AP.2.1",
+          "concept": "Understanding the Associative Property of Addition",
+          "skills": [
+            "Define and apply (a + b) + c = a + (b + c)",
+            "Regroup numbers in addition problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.3"
+        },
+        {
+          "id": "MF.AP.2.2",
+          "concept": "Understanding the Associative Property of Multiplication",
+          "skills": [
+            "Define and apply (a × b) × c = a × (b × c)",
+            "Regroup numbers in multiplication problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.3"
+        },
+        {
+          "id": "MF.AP.3.1",
+          "concept": "Understanding the Distributive Property (Multiplication over Addition)",
+          "skills": [
+            "Define and apply a × (b + c) = (a × b) + (a × c)",
+            "Expand expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.3"
+        },
+        {
+          "id": "MF.AP.3.2",
+          "concept": "Understanding the Distributive Property (Multiplication over Subtraction)",
+          "skills": [
+            "Define and apply a × (b - c) = (a × b) - (a × c)",
+            "Expand expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.3"
+        },
+        {
+          "id": "MF.AP.4.1",
+          "concept": "Understanding the Additive Identity Property",
+          "skills": [
+            "Define and apply a + 0 = a",
+            "Identify the additive identity (0)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.EE.A.1"
+        },
+        {
+          "id": "MF.AP.4.2",
+          "concept": "Understanding the Multiplicative Identity Property",
+          "skills": [
+            "Define and apply a × 1 = a",
+            "Identify the multiplicative identity (1)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.EE.A.1"
+        },
+        {
+          "id": "MF.AP.5.1",
+          "concept": "Understanding the Additive Inverse Property",
+          "skills": [
+            "Define and apply a + (-a) = 0",
+            "Find the additive inverse of a number"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.1"
+        },
+        {
+          "id": "MF.AP.5.2",
+          "concept": "Understanding the Multiplicative Inverse Property",
+          "skills": [
+            "Define and apply a × (1/a) = 1 (for a ≠ 0)",
+            "Find the multiplicative inverse (reciprocal)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.2"
+        },
+        {
+          "id": "MF.AP.6.1",
+          "concept": "Applying Algebraic Properties to Simplify Expressions",
+          "skills": [
+            "Use various properties to simplify numerical and basic algebraic expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.EE.A.1"
+        }
+      ]
+    },
+    {
+      "title": "Arithmetic & Number Theory",
+      "lessons": [
+        {
+          "id": "MF.ANT.1.1",
+          "concept": "Understanding Integers and Absolute Value",
+          "skills": [
+            "Define integers",
+            "Understand absolute value as distance from zero",
+            "Evaluate absolute value expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.C.5"
+        },
+        {
+          "id": "MF.ANT.1.2",
+          "concept": "Adding Integers",
+          "skills": [
+            "Add integers using number lines and rules for positive/negative numbers"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.1"
+        },
+        {
+          "id": "MF.ANT.1.3",
+          "concept": "Subtracting Integers",
+          "skills": [
+            "Subtract integers by adding the opposite",
+            "Solve subtraction problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.1"
+        },
+        {
+          "id": "MF.ANT.1.4",
+          "concept": "Multiplying Integers",
+          "skills": [
+            "Multiply integers using rules for signs",
+            "Apply multiplication in context"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.2"
+        },
+        {
+          "id": "MF.ANT.1.5",
+          "concept": "Dividing Integers",
+          "skills": [
+            "Divide integers using rules for signs",
+            "Understand division by zero is undefined"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.2"
+        },
+        {
+          "id": "MF.ANT.2.1",
+          "concept": "Understanding Prime and Composite Numbers",
+          "skills": [
+            "Define prime and composite numbers",
+            "Identify prime numbers up to 100"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.OA.B.4"
+        },
+        {
+          "id": "MF.ANT.2.2",
+          "concept": "Prime Factorization",
+          "skills": [
+            "Find prime factors of composite numbers using factor trees or division ladder"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.4"
+        },
+        {
+          "id": "MF.ANT.2.3",
+          "concept": "Finding the Greatest Common Factor (GCF)",
+          "skills": [
+            "Find the GCF of two or more numbers using prime factorization or lists of factors"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.4"
+        },
+        {
+          "id": "MF.ANT.2.4",
+          "concept": "Finding the Least Common Multiple (LCM)",
+          "skills": [
+            "Find the LCM of two or more numbers using prime factorization or lists of multiples"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.4"
+        },
+        {
+          "id": "MF.ANT.3.1",
+          "concept": "Understanding Order of Operations (PEMDAS/BODMAS)",
+          "skills": [
+            "Define the order of operations",
+            "Identify grouping symbols, exponents, multiplication, division, addition, subtraction"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2"
+        },
+        {
+          "id": "MF.ANT.3.2",
+          "concept": "Evaluating Expressions Using Order of Operations",
+          "skills": [
+            "Apply PEMDAS/BODMAS to evaluate numerical expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2c"
+        },
+        {
+          "id": "MF.ANT.3.3",
+          "concept": "Evaluating Expressions with Absolute Value using Order of Operations",
+          "skills": [
+            "Apply PEMDAS/BODMAS, treating absolute value as a grouping symbol"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2c"
+        }
+      ]
+    },
+    {
+      "title": "Units & Conversions",
+      "lessons": [
+        {
+          "id": "MF.UC.1.1",
+          "concept": "Understanding Units of Length (Metric System)",
+          "skills": [
+            "Identify and use common metric units of length (mm, cm, m, km)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+        },
+        {
+          "id": "MF.UC.1.2",
+          "concept": "Converting Units of Length (Metric System)",
+          "skills": [
+            "Convert between metric units of length (e.g., cm to m, km to m)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+        },
+        {
+          "id": "MF.UC.1.3",
+          "concept": "Understanding Units of Mass (Metric System)",
+          "skills": [
+            "Identify and use common metric units of mass (g, kg)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+        },
+        {
+          "id": "MF.UC.1.4",
+          "concept": "Converting Units of Mass (Metric System)",
+          "skills": [
+            "Convert between metric units of mass (e.g., g to kg)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+        },
+        {
+          "id": "MF.UC.1.5",
+          "concept": "Understanding Units of Volume/Capacity (Metric System)",
+          "skills": [
+            "Identify and use common metric units of volume/capacity (mL, L)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+        },
+        {
+          "id": "MF.UC.1.6",
+          "concept": "Converting Units of Volume/Capacity (Metric System)",
+          "skills": [
+            "Convert between metric units of volume/capacity (e.g., mL to L)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+        },
+        {
+          "id": "MF.UC.2.1",
+          "concept": "Understanding Units of Length (Imperial System)",
+          "skills": [
+            "Identify and use common imperial units of length (in, ft, yd, mi)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+        },
+        {
+          "id": "MF.UC.2.2",
+          "concept": "Converting Units of Length (Imperial System)",
+          "skills": [
+            "Convert between imperial units of length (e.g., inches to feet, yards to miles)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+        },
+        {
+          "id": "MF.UC.2.3",
+          "concept": "Understanding Units of Weight (Imperial System)",
+          "skills": [
+            "Identify and use common imperial units of weight (oz, lb, ton)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+        },
+        {
+          "id": "MF.UC.2.4",
+          "concept": "Converting Units of Weight (Imperial System)",
+          "skills": [
+            "Convert between imperial units of weight (e.g., ounces to pounds)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+        },
+        {
+          "id": "MF.UC.2.5",
+          "concept": "Understanding Units of Volume/Capacity (Imperial System)",
+          "skills": [
+            "Identify and use common imperial units of volume/capacity (fl oz, cup, pint, quart, gal)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.MD.A.1"
+        },
+        {
+          "id": "MF.UC.2.6",
+          "concept": "Converting Units of Volume/Capacity (Imperial System)",
+          "skills": [
+            "Convert between imperial units of volume/capacity (e.g., cups to quarts)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.MD.A.1"
+        },
+        {
+          "id": "MF.UC.3.1",
+          "concept": "Understanding Conversion Factors",
+          "skills": [
+            "Define conversion factor",
+            "Recognize equivalence ratios (e.g., 1 in = 2.54 cm)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3d"
+        },
+        {
+          "id": "MF.UC.3.2",
+          "concept": "Performing Single-Step Conversions (Dimensional Analysis)",
+          "skills": [
+            "Use conversion factors to convert a quantity from one unit to another (e.g., inches to cm)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-Q.A.1"
+        },
+        {
+          "id": "MF.UC.3.3",
+          "concept": "Performing Multi-Step Conversions (Dimensional Analysis)",
+          "skills": [
+            "Apply a sequence of conversion factors to convert units (e.g., miles to cm)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-Q.A.1"
+        },
+        {
+          "id": "MF.UC.3.4",
+          "concept": "Converting Rates (e.g., miles per hour to feet per second)",
+          "skills": [
+            "Apply dimensional analysis to convert compound units"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-Q.A.1"
+        }
+      ]
+    },
+    {
+      "title": "Fractions, Decimals, Percentages",
+      "lessons": [
+        {
+          "id": "MF.FDP.1.1",
+          "concept": "Understanding Fractions (Parts of a Whole, Equivalent Fractions)",
+          "skills": [
+            "Define numerator and denominator",
+            "Identify fractions of a whole",
+            "Recognize and generate equivalent fractions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.NF.A.1, CCSS.MATH.CONTENT.4.NF.A.1",
+          "content": {
+            "explanation": "A fraction names equal parts of a whole: the denominator (bottom) tells how many equal parts the whole is split into, and the numerator (top) tells how many of those parts we are talking about. Two fractions are equivalent when they name the same amount — multiplying or dividing the numerator and denominator by the same nonzero number produces an equivalent fraction.",
+            "keyFormula": {
+              "label": "Equivalent fractions",
+              "formula": "\\frac{a}{b} = \\frac{a \\times n}{b \\times n} \\quad (n \\neq 0)",
+              "explanation": "Scale top and bottom by the same number and the value stays the same — this is how 1/2 becomes 2/4."
+            },
+            "diagrams": [
+              {
+                "caption": "1/2 and 2/4 shade the same amount, so they are equivalent.",
+                "tikz": "\\begin{tikzpicture}[scale=1.1]\n  % Bar 1: 1/2\n  \\draw[fill=blue!25] (0,0) rectangle (2,0.9);\n  \\draw (0,0) rectangle (4,0.9);\n  \\draw (2,0) -- (2,0.9);\n  \\node at (1,0.45) {$\\frac{1}{2}$};\n  \\node at (3,0.45) {$\\frac{1}{2}$};\n  \\node[below] at (2,-0.05) {$\\frac{1}{2}$ of the bar is shaded};\n  % Bar 2: 2/4\n  \\draw[fill=blue!25] (0,-2.4) rectangle (2,-1.5);\n  \\draw (0,-2.4) rectangle (4,-1.5);\n  \\foreach \\x in {1,2,3} \\draw (\\x,-2.4) -- (\\x,-1.5);\n  \\node at (0.5,-1.95) {$\\frac{1}{4}$};\n  \\node at (1.5,-1.95) {$\\frac{1}{4}$};\n  \\node at (2.5,-1.95) {$\\frac{1}{4}$};\n  \\node at (3.5,-1.95) {$\\frac{1}{4}$};\n  \\node[below] at (2,-2.45) {$\\frac{2}{4}$ of the bar is shaded -- same amount};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"230.255\" height=\"165.082\" viewBox=\"-72 -72 172.691 123.811\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#c0c0ff\" d=\"M-48.52-43.902V-72.07h62.596v28.168ZM14.075-72.07\"/><path fill=\"none\" d=\"M-48.52-43.902V-72.07H76.671v28.168ZM14.076-43.902V-72.07\"/><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(28.105 -11.584)\">1</text><path d=\"M-19.216-58.186h3.986v.4h-3.986z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(28.105 -11.584)\">2</text></g><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(90.701 -11.584)\">1</text><path d=\"M43.38-58.186h3.986v.4H43.38z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(90.701 -11.584)\">2</text></g><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(14.473 13.546)\">1</text><path d=\"M-32.848-33.056h3.986v.4h-3.986z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(14.473 13.546)\">2</text><text x=\"-38.801\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(14.473 13.546)\">of</text><text x=\"-27.412\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(14.473 13.546)\">the</text><text x=\"-10.19\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(14.473 13.546)\">bar</text><text x=\"7.615\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(14.473 13.546)\">is</text><text x=\"17.671\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(14.473 13.546)\">shaded</text></g><path fill=\"#c0c0ff\" d=\"M-48.52 31.214V3.045h62.596v28.169ZM14.075 3.045\"/><path fill=\"none\" d=\"M-48.52 31.214V3.045H76.671v28.169ZM-17.223 31.214V3.045M14.076 31.214V3.045M45.374 31.214V3.045\"/><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(12.456 63.531)\">1</text><path d=\"M-34.865 16.93h3.986v.4h-3.986z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(12.456 63.531)\">4</text></g><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(43.754 63.531)\">1</text><path d=\"M-3.567 16.93H.42v.4h-3.986z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(43.754 63.531)\">4</text></g><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(75.052 63.531)\">1</text><path d=\"M27.731 16.93h3.986v.4h-3.986z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(75.052 63.531)\">4</text></g><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(106.35 63.531)\">1</text><path d=\"M59.03 16.93h3.986v.4H59.03z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(106.35 63.531)\">4</text></g><g stroke=\"none\"><text x=\"-47.321\" y=\"-47.839\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(-20.416 88.662)\">2</text><path d=\"M-67.737 42.06h3.986v.4h-3.986z\"/><text x=\"-47.321\" y=\"-40.453\" font-family=\"cmr7\" font-size=\"7\" transform=\"translate(-20.416 88.662)\">4</text><text x=\"-38.801\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">of</text><text x=\"-27.412\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">the</text><text x=\"-10.19\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">bar</text><text x=\"7.615\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">is</text><text x=\"17.671\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">shaded</text><text x=\"51.06\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">{</text><text x=\"59.393\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">same</text><text x=\"84.449\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">amoun</text><text x=\"113.616\" y=\"-43.902\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-20.416 88.662)\">t</text></g></g></svg>",
+                "tikzHash": "b5543c0709"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problem": "\\frac{2}{3} = \\frac{?}{12}",
+                "steps": [
+                  {
+                    "description": "Ask: 3 times what gives 12?",
+                    "math": "3 \\times 4 = 12"
+                  },
+                  {
+                    "description": "Multiply the numerator by the same number.",
+                    "math": "\\frac{2}{3} = \\frac{2 \\times 4}{3 \\times 4} = \\frac{8}{12}"
+                  }
+                ],
+                "finalAnswer": "\\frac{8}{12}",
+                "problemDescription": "Find a fraction equivalent to 2/3 with denominator 12."
+              }
+            ],
+            "tips": [
+              "Equivalent fractions have the same simplest form — simplify both to check.",
+              "Cross-multiply to compare: a/b = c/d exactly when a·d = b·c.",
+              "Never add or subtract different numbers from top and bottom — that changes the value."
+            ]
+          }
+        },
+        {
+          "id": "MF.FDP.1.2",
+          "concept": "Simplifying Fractions",
+          "skills": [
+            "Find the greatest common factor (GCF) of numerator and denominator",
+            "Reduce fractions to simplest form"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.NF.A.1"
+        },
+        {
+          "id": "MF.FDP.1.3",
+          "concept": "Converting Between Mixed Numbers and Improper Fractions",
+          "skills": [
+            "Convert mixed numbers to improper fractions",
+            "Convert improper fractions to mixed numbers"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.NF.B.3c"
+        },
+        {
+          "id": "MF.FDP.2.1",
+          "concept": "Adding and Subtracting Fractions with Like Denominators",
+          "skills": [
+            "Add and subtract numerators",
+            "Keep the common denominator",
+            "Simplify result"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.NF.B.3a"
+        },
+        {
+          "id": "MF.FDP.2.2",
+          "concept": "Adding and Subtracting Fractions with Unlike Denominators",
+          "skills": [
+            "Find a common denominator",
+            "Rewrite fractions",
+            "Add or subtract numerators",
+            "Simplify result"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.NF.A.1"
+        },
+        {
+          "id": "MF.FDP.3.1",
+          "concept": "Multiplying Fractions",
+          "skills": [
+            "Multiply numerators and denominators",
+            "Simplify before or after multiplying"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.NF.B.4"
+        },
+        {
+          "id": "MF.FDP.3.2",
+          "concept": "Dividing Fractions",
+          "skills": [
+            "Understand reciprocal",
+            "Multiply by the reciprocal (Keep, Change, Flip)",
+            "Simplify result"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.NF.B.7"
+        },
+        {
+          "id": "MF.FDP.4.1",
+          "concept": "Understanding Decimals and Place Value",
+          "skills": [
+            "Identify place value of digits in decimals",
+            "Read and write decimals"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.NF.C.6"
+        },
+        {
+          "id": "MF.FDP.4.2",
+          "concept": "Adding and Subtracting Decimals",
+          "skills": [
+            "Align decimal points",
+            "Add or subtract vertically"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.NBT.B.7"
+        },
+        {
+          "id": "MF.FDP.4.3",
+          "concept": "Multiplying Decimals",
+          "skills": [
+            "Multiply as whole numbers",
+            "Place decimal point based on total decimal places"
+          ],
+          "standard": "CCSS.MATH.CONTENT.5.NBT.B.7"
+        },
+        {
+          "id": "MF.FDP.4.4",
+          "concept": "Dividing Decimals",
+          "skills": [
+            "Move decimal in divisor and dividend",
+            "Divide as whole numbers",
+            "Place decimal point in quotient"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.3"
+        },
+        {
+          "id": "MF.FDP.5.1",
+          "concept": "Understanding Percentages (Percent as a Ratio)",
+          "skills": [
+            "Define percent as \"out of 100\"",
+            "Express percentages as fractions and decimals"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3c"
+        },
+        {
+          "id": "MF.FDP.5.2",
+          "concept": "Converting Between Fractions, Decimals, and Percentages",
+          "skills": [
+            "Convert any given form to the other two forms (e.g., fraction to decimal, decimal to percent)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3c"
+        },
+        {
+          "id": "MF.FDP.6.1",
+          "concept": "Solving Percentage Word Problems (Finding Part)",
+          "skills": [
+            "Calculate a percentage of a given number (e.g., 20% of 50)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.3"
+        },
+        {
+          "id": "MF.FDP.6.2",
+          "concept": "Solving Percentage Word Problems (Finding Whole or Percent)",
+          "skills": [
+            "Find the whole when a part and percentage are given",
+            "Find the percentage when part and whole are given"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.3"
+        }
+      ]
+    },
+    {
+      "title": "Exponents & Roots",
+      "lessons": [
+        {
+          "id": "MF.ER.1.1",
+          "concept": "Understanding Exponents (Base, Exponent, Power)",
+          "skills": [
+            "Define base and exponent",
+            "Evaluate expressions with whole number exponents"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.1"
+        },
+        {
+          "id": "MF.ER.1.2",
+          "concept": "Properties of Exponents: Product and Quotient of Powers",
+          "skills": [
+            "Apply x^a • x^b = x^(a+b) and x^a / x^b = x^(a-b) rules to simplify expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+        },
+        {
+          "id": "MF.ER.1.3",
+          "concept": "Properties of Exponents: Power of a Power",
+          "skills": [
+            "Apply (x^a)^b = x^(ab) rule to simplify expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+        },
+        {
+          "id": "MF.ER.1.4",
+          "concept": "Properties of Exponents: Power of a Product and Quotient",
+          "skills": [
+            "Apply (xy)^a = x^a y^a and (x/y)^a = x^a / y^a rules to simplify expressions"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+        },
+        {
+          "id": "MF.ER.1.5",
+          "concept": "Understanding Zero Exponents",
+          "skills": [
+            "Define x^0 = 1 for any non-zero x",
+            "Evaluate expressions with a zero exponent"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+        },
+        {
+          "id": "MF.ER.1.6",
+          "concept": "Understanding Negative Exponents",
+          "skills": [
+            "Define x^-a = 1/x^a",
+            "Evaluate expressions with negative exponents"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+        },
+        {
+          "id": "MF.ER.1.7",
+          "concept": "Simplifying Expressions Using All Laws of Exponents",
+          "skills": [
+            "Apply all exponent rules to simplify complex expressions involving integer exponents"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.EE.A.1"
+        },
+        {
+          "id": "MF.ER.2.1",
+          "concept": "Understanding Square Roots and Perfect Squares",
+          "skills": [
+            "Define square root",
+            "Identify perfect squares",
+            "Find square roots of perfect squares"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2"
+        },
+        {
+          "id": "MF.ER.2.2",
+          "concept": "Understanding Cube Roots and Perfect Cubes",
+          "skills": [
+            "Define cube root",
+            "Identify perfect cubes",
+            "Find cube roots of perfect cubes"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2"
+        },
+        {
+          "id": "MF.ER.2.3",
+          "concept": "Understanding Nth Roots (Introduction)",
+          "skills": [
+            "Define nth root",
+            "Understand how to evaluate basic nth roots"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.ER.2.4",
+          "concept": "Approximating Square Roots",
+          "skills": [
+            "Estimate square roots of non-perfect squares to the nearest whole number or tenth"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.NS.A.2"
+        }
+      ]
+    },
+    {
+      "title": "Radical Operations",
+      "lessons": [
+        {
+          "id": "MF.RAD.1.1",
+          "concept": "Simplifying Square Roots (Using Perfect Square Factors)",
+          "skills": [
+            "Identify perfect square factors within a radicand",
+            "Rewrite and simplify square roots"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.1.2",
+          "concept": "Simplifying Radical Expressions with Variables (Square Roots)",
+          "skills": [
+            "Simplify square roots containing variable expressions (e.g., √x², √x³)"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.1.3",
+          "concept": "Simplifying Higher Order Radicals (Cube Roots, Nth Roots)",
+          "skills": [
+            "Identify perfect cube/nth-power factors",
+            "Simplify cube roots and basic nth roots"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.2.1",
+          "concept": "Adding and Subtracting Like Radical Expressions",
+          "skills": [
+            "Identify radical expressions with the same index and radicand",
+            "Combine coefficients"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.2.2",
+          "concept": "Adding and Subtracting Unlike Radical Expressions",
+          "skills": [
+            "Simplify radicals first to create like radicals",
+            "Then combine if possible"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.3.1",
+          "concept": "Multiplying Radical Expressions (Monomial by Monomial)",
+          "skills": [
+            "Multiply coefficients and radicands",
+            "Simplify the resulting radical product"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.3.2",
+          "concept": "Multiplying Radical Expressions (Monomial by Binomial)",
+          "skills": [
+            "Apply the distributive property",
+            "Simplify each resulting radical term"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.3.3",
+          "concept": "Multiplying Radical Expressions (Binomial by Binomial - FOIL)",
+          "skills": [
+            "Apply FOIL method",
+            "Simplify each resulting radical term",
+            "Combine like terms"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.4.1",
+          "concept": "Dividing Radical Expressions (Rationalizing Monomial Denominators)",
+          "skills": [
+            "Multiply numerator and denominator by a radical to eliminate radical from denominator",
+            "Simplify result"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        },
+        {
+          "id": "MF.RAD.4.2",
+          "concept": "Dividing Radical Expressions (Rationalizing Binomial Denominators with Conjugates)",
+          "skills": [
+            "Multiply numerator and denominator by the conjugate of the binomial denominator",
+            "Simplify result"
+          ],
+          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+        }
+      ]
+    },
+    {
+      "title": "Ratios, Proportions & Basic Algebra",
+      "lessons": [
+        {
+          "id": "MF.RPBA.1.1",
+          "concept": "Understanding Ratios and Rates",
+          "skills": [
+            "Define a ratio",
+            "Write ratios in various forms",
+            "Define unit rates"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.1, CCSS.MATH.CONTENT.6.RP.A.2"
+        },
+        {
+          "id": "MF.RPBA.1.2",
+          "concept": "Simplifying Ratios",
+          "skills": [
+            "Reduce ratios to their simplest form",
+            "Identify equivalent ratios"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.1"
+        },
+        {
+          "id": "MF.RPBA.2.1",
+          "concept": "Understanding Proportions",
+          "skills": [
+            "Define a proportion as two equal ratios",
+            "Identify if two ratios form a proportion"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.RP.A.3"
+        },
+        {
+          "id": "MF.RPBA.2.2",
+          "concept": "Solving Proportions (using cross-multiplication)",
+          "skills": [
+            "Use cross-multiplication to solve for an unknown variable in a proportion"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.2b"
+        },
+        {
+          "id": "MF.RPBA.2.3",
+          "concept": "Solving Word Problems with Proportions",
+          "skills": [
+            "Set up proportions from real-world scenarios",
+            "Solve to find unknown quantities"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.RP.A.3"
+        },
+        {
+          "id": "MF.RPBA.3.1",
+          "concept": "Understanding Variables and Algebraic Expressions",
+          "skills": [
+            "Define a variable",
+            "Write simple algebraic expressions from verbal phrases"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2a"
+        },
+        {
+          "id": "MF.RPBA.3.2",
+          "concept": "Solving One-Step Equations (Addition/Subtraction)",
+          "skills": [
+            "Use inverse operations to solve equations of the form x + a = b or x - a = b"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.B.7"
+        },
+        {
+          "id": "MF.RPBA.3.3",
+          "concept": "Solving One-Step Equations (Multiplication/Division)",
+          "skills": [
+            "Use inverse operations to solve equations of the form ax = b or x/a = b"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.B.7"
+        },
+        {
+          "id": "MF.RPBA.3.4",
+          "concept": "Creating Simple Equations from Context",
+          "skills": [
+            "Translate simple word problems into one-step linear equations"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.EE.B.6, CCSS.MATH.CONTENT.A-CED.1"
+        }
+      ]
+    },
+    {
+      "title": "Introduction to Sets",
+      "lessons": [
+        {
+          "id": "MF.SETS.1.1",
+          "concept": "Understanding Sets, Elements, and Notation",
+          "skills": [
+            "Define a set",
+            "Identify elements of a set",
+            "Use roster notation and set-builder notation"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.1.2",
+          "concept": "Understanding Subsets and Proper Subsets",
+          "skills": [
+            "Define subset and proper subset",
+            "Identify subsets of a given set",
+            "Determine the number of subsets"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.1.3",
+          "concept": "Understanding Universal Sets and Empty Sets",
+          "skills": [
+            "Define universal set",
+            "Define empty set (∅ or {})",
+            "Identify universal and empty sets in context"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.2.1",
+          "concept": "Set Operations: Union (∪)",
+          "skills": [
+            "Define the union of two sets",
+            "Find the union of given sets",
+            "Represent union using Venn diagrams"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.2.2",
+          "concept": "Set Operations: Intersection (∩)",
+          "skills": [
+            "Define the intersection of two sets",
+            "Find the intersection of given sets",
+            "Represent intersection using Venn diagrams"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.2.3",
+          "concept": "Set Operations: Complement",
+          "skills": [
+            "Define the complement of a set",
+            "Find the complement of a set within a universal set"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.3.1",
+          "concept": "Using Venn Diagrams to Represent Set Operations",
+          "skills": [
+            "Draw and label Venn diagrams for two or three sets",
+            "Shade regions to represent unions, intersections, and complements"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.4.1",
+          "concept": "Understanding the Cardinality of a Set",
+          "skills": [
+            "Define cardinality",
+            "Find the number of elements in a finite set"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        },
+        {
+          "id": "MF.SETS.4.2",
+          "concept": "Applying Cardinality Formulas (n(A ∪ B))",
+          "skills": [
+            "Use the formula n(A ∪ B) = n(A) + n(B) - n(A ∩ B) to solve problems"
+          ],
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+        }
+      ]
+    },
+    {
+      "title": "Geometry Fundamentals",
+      "lessons": [
+        {
+          "id": "MF.GEO.1.1",
+          "concept": "Understanding Perimeter of Polygons",
+          "skills": [
+            "Define perimeter",
+            "Calculate perimeter of squares, rectangles, and triangles"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.MD.D.8"
+        },
+        {
+          "id": "MF.GEO.1.2",
+          "concept": "Understanding Area of Squares and Rectangles",
+          "skills": [
+            "Define area",
+            "Calculate area of squares and rectangles"
+          ],
+          "standard": "CCSS.MATH.CONTENT.3.MD.C.7b"
+        },
+        {
+          "id": "MF.GEO.1.3",
+          "concept": "Understanding Area of Triangles",
+          "skills": [
+            "Define area of a triangle",
+            "Calculate area using the formula (1/2)bh"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.G.A.1"
+        },
+        {
+          "id": "MF.GEO.2.1",
+          "concept": "Understanding Types of Angles (Acute, Obtuse, Right, Straight)",
+          "skills": [
+            "Classify angles based on their measure",
+            "Identify angles in diagrams"
+          ],
+          "standard": "CCSS.MATH.CONTENT.4.G.A.1"
+        },
+        {
+          "id": "MF.GEO.2.2",
+          "concept": "Understanding Complementary Angles",
+          "skills": [
+            "Define complementary angles",
+            "Find the measure of a complementary angle"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.G.B.5"
+        },
+        {
+          "id": "MF.GEO.2.3",
+          "concept": "Understanding Supplementary Angles",
+          "skills": [
+            "Define supplementary angles",
+            "Find the measure of a supplementary angle"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.G.B.5"
+        },
+        {
+          "id": "MF.GEO.2.4",
+          "concept": "Understanding Vertical and Adjacent Angles",
+          "skills": [
+            "Define vertical angles and adjacent angles",
+            "Apply their properties to find angle measures"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.G.B.5"
+        },
+        {
+          "id": "MF.GEO.3.1",
+          "concept": "Understanding the Pythagorean Theorem (a² + b² = c²)",
+          "skills": [
+            "Define the Pythagorean Theorem",
+            "Identify legs and hypotenuse in a right triangle"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.G.B.7"
+        },
+        {
+          "id": "MF.GEO.3.2",
+          "concept": "Applying the Pythagorean Theorem to Find Missing Sides",
+          "skills": [
+            "Use the Pythagorean Theorem to find unknown side lengths in right triangles"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.G.B.7"
+        },
+        {
+          "id": "MF.GEO.3.3",
+          "concept": "Solving Real-World Problems Using the Pythagorean Theorem",
+          "skills": [
+            "Apply the Pythagorean Theorem to solve contextual problems involving right triangles"
+          ],
+          "standard": "CCSS.MATH.CONTENT.8.G.B.7"
+        }
+      ]
+    },
+    {
+      "title": "Statistics & Probability Fundamentals",
+      "lessons": [
+        {
+          "id": "MF.S.1.1",
+          "concept": "Understanding Statistical Questions and Data",
+          "skills": [
+            "Differentiate between statistical and non-statistical questions",
+            "Understand types of data"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.SP.A.1"
+        },
+        {
+          "id": "MF.S.1.2",
+          "concept": "Calculating the Mean of a Data Set",
+          "skills": [
+            "Compute the average of a numerical data set",
+            "Interpret the mean as a measure of center"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+        },
+        {
+          "id": "MF.S.1.3",
+          "concept": "Finding the Median of a Data Set",
+          "skills": [
+            "Order data",
+            "Identify the middle value",
+            "Interpret the median as a measure of center"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+        },
+        {
+          "id": "MF.S.1.4",
+          "concept": "Finding the Mode of a Data Set",
+          "skills": [
+            "Identify the most frequently occurring value(s)",
+            "Interpret the mode as a measure of center"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+        },
+        {
+          "id": "MF.S.2.1",
+          "concept": "Calculating the Range of a Data Set",
+          "skills": [
+            "Compute the difference between the maximum and minimum values",
+            "Interpret range as a measure of variability"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+        },
+        {
+          "id": "MF.S.2.2",
+          "concept": "Calculating the Interquartile Range (IQR)",
+          "skills": [
+            "Find quartiles (Q1, Q3)",
+            "Compute IQR as Q3 - Q1",
+            "Interpret IQR as a measure of variability"
+          ],
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+        },
+        {
+          "id": "MF.S.3.1",
+          "concept": "Understanding Basic Probability (Simple Events)",
+          "skills": [
+            "Define probability",
+            "Identify favorable outcomes and total possible outcomes",
+            "Calculate simple probabilities"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.5"
+        },
+        {
+          "id": "MF.S.3.2",
+          "concept": "Understanding Sample Space and Events",
+          "skills": [
+            "List outcomes in a sample space",
+            "Identify events as subsets of a sample space"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.5"
+        },
+        {
+          "id": "MF.S.3.3",
+          "concept": "Understanding Theoretical vs. Experimental Probability",
+          "skills": [
+            "Differentiate between theoretical and experimental probability",
+            "Calculate each for simple events"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.6"
+        },
+        {
+          "id": "MF.S.3.4",
+          "concept": "Making Predictions Using Probability",
+          "skills": [
+            "Use relative frequency to predict the approximate probability of future events"
+          ],
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.7"
+        }
+      ]
+    }
+  ]
+}
