@@ -1019,7 +1019,49 @@
             "Understand absolute value as distance from zero",
             "Evaluate absolute value expressions"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.C.5"
+          "standard": "CCSS.MATH.CONTENT.6.NS.C.5",
+          "content": {
+            "explanation": "Absolute value is distance from zero on the number line — it strips away direction and keeps only how far. So |5| = 5 and |−5| = 5, because both points sit 5 units from 0. Absolute value is never negative, and it is what lets us compare sizes without caring about signs.",
+            "keyFormula": {
+              "label": "Absolute value",
+              "formula": "|a| = \\begin{cases} a & \\text{if } a \\geq 0 \\\\ -a & \\text{if } a < 0 \\end{cases}",
+              "explanation": "The distance from a to 0. Distances are never negative, so the result is always zero or positive."
+            },
+            "diagrams": [
+              {
+                "caption": "|−4| = 4 and |3| = 3: absolute value counts only the distance to 0, never the direction.",
+                "tikz": "\\begin{tikzpicture}[scale=0.8]\n  \\draw[<->] (-5.3,0) -- (5.3,0);\n  \\foreach \\x in {-5,-4,-3,-2,-1,0,1,2,3,4,5} {\\draw (\\x,0.12) -- (\\x,-0.12) node[below] {\\x};}\n  \\fill[red!70] (-4,0.35) circle (0.15);\n  \\fill[blue!70] (3,0.35) circle (0.15);\n  \\draw[<->, thick, red!70] (-4,0.85) -- (0,0.85);\n  \\node[above, red!70] at (-2,0.9) {distance 4};\n  \\draw[<->, thick, blue!70] (0,1.5) -- (3,1.5);\n  \\node[above, blue!70] at (1.5,1.55) {distance 3};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"322.868\" height=\"86.845\" viewBox=\"-72 -72 242.151 65.134\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-71.14-23.178h240.361\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".32\" d=\"M-69.94-21.578c-.1-.6-1.2-1.5-1.5-1.6.3-.1 1.4-1 1.5-1.6M168.021-24.778c.1.6 1.2 1.5 1.5 1.6-.3.1-1.4 1-1.5 1.6\"/><path fill=\"none\" d=\"M-64.77-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-117.978 12.709)\">-5</text><path fill=\"none\" d=\"M-42.008-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-95.216 12.709)\">-4</text><path fill=\"none\" d=\"M-19.246-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-72.454 12.709)\">-3</text><path fill=\"none\" d=\"M3.516-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-49.691 12.709)\">-2</text><path fill=\"none\" d=\"M26.279-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-26.929 12.709)\">-1</text><path fill=\"none\" d=\"M49.041-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-2.5 12.709)\">0</text><path fill=\"none\" d=\"M71.803-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(20.262 12.709)\">1</text><path fill=\"none\" d=\"M94.566-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(43.025 12.709)\">2</text><path fill=\"none\" d=\"M117.328-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(65.787 12.709)\">3</text><path fill=\"none\" d=\"M140.09-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(88.55 12.709)\">4</text><path fill=\"none\" d=\"M162.852-25.91v5.463\"/><text x=\"49.041\" y=\"-23.178\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(111.311 12.709)\">5</text><path fill=\"#ff4c4c\" stroke=\"none\" d=\"M-38.594-31.145a3.414 3.414 0 1 0-6.828 0 3.414 3.414 0 0 0 6.828 0m-3.414 0\"/><path fill=\"#4c4cff\" stroke=\"none\" d=\"M120.742-31.145a3.414 3.414 0 1 0-6.828 0 3.414 3.414 0 0 0 6.828 0m-3.414 0\"/><g fill=\"#ff4c4c\" stroke=\"#ff4c4c\" stroke-width=\".8\"><path fill=\"none\" d=\"M-41.298-42.526H48.33\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".64\" d=\"M-39.738-40.446c-.13-.78-1.56-1.95-1.95-2.08.39-.13 1.82-1.3 1.95-2.08M46.771-44.606c.13.78 1.56 1.95 1.95 2.08-.39.13-1.82 1.3-1.95 2.08\"/></g><g fill=\"#ff4c4c\" stroke=\"#ff4c4c\"><g fill=\"#ff4d4d\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"49.041\" y=\"-23.178\" transform=\"translate(-67.497 -24.019)\">distance</text><text x=\"87.986\" y=\"-23.178\" transform=\"translate(-67.497 -24.019)\">4</text></g></g><g fill=\"#4c4cff\" stroke=\"#4c4cff\" stroke-width=\".8\"><path fill=\"none\" d=\"M49.751-57.321h66.867\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".64\" d=\"M51.311-55.241c-.13-.78-1.56-1.95-1.95-2.08.39-.13 1.82-1.3 1.95-2.08M115.058-59.401c.13.78 1.56 1.95 1.95 2.08-.39.13-1.82 1.3-1.95 2.08\"/></g><g fill=\"#4c4cff\" stroke=\"#4c4cff\"><g fill=\"#4d4dff\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"49.041\" y=\"-23.178\" transform=\"translate(12.171 -38.815)\">distance</text><text x=\"87.986\" y=\"-23.178\" transform=\"translate(12.171 -38.815)\">3</text></g></g></g></svg>",
+                "tikzHash": "7cf8dc3943"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate each absolute value, then compare.",
+                "problem": "|-7| \\quad |4| \\quad -|4|",
+                "steps": [
+                  {
+                    "description": "−7 sits 7 units from zero.",
+                    "math": "|-7| = 7"
+                  },
+                  {
+                    "description": "4 sits 4 units from zero.",
+                    "math": "|4| = 4"
+                  },
+                  {
+                    "description": "Watch the outside negative: it applies AFTER the absolute value.",
+                    "math": "-|4| = -4"
+                  }
+                ],
+                "finalAnswer": "7, \\; 4, \\; -4"
+              }
+            ],
+            "tips": [
+              "Absolute value bars act like parentheses — simplify inside first: |3 − 8| = |−5| = 5.",
+              "−|a| is negative, but |−a| is positive. The position of the minus sign is everything.",
+              "Think temperature: the change from −4° to 3° is |3 − (−4)| = 7 degrees."
+            ]
+          }
         },
         {
           "id": "MF.ANT.1.2",
@@ -1027,7 +1069,41 @@
           "skills": [
             "Add integers using number lines and rules for positive/negative numbers"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.NS.A.1"
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.1",
+          "content": {
+            "explanation": "Adding integers is movement on the number line: start at the first number, then move right for a positive addend and left for a negative one. Same signs mean the movements team up — add the absolute values and keep the sign. Different signs mean the movements fight — subtract the smaller absolute value from the larger and take the sign of the stronger one.",
+            "keyFormula": {
+              "label": "Adding with different signs",
+              "formula": "a + b \\;\\text{with opposite signs:}\\; \\text{sign of larger } |\\text{value}|, \\; \\big||a| - |b|\\big|",
+              "explanation": "Subtract the absolute values; the answer takes the sign of whichever number was farther from zero."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Add the integers.",
+                "problem": "-8 + 5",
+                "steps": [
+                  {
+                    "description": "Signs differ, so subtract the absolute values.",
+                    "math": "8 - 5 = 3"
+                  },
+                  {
+                    "description": "−8 is farther from zero, so the answer is negative.",
+                    "math": "-8 + 5 = -3"
+                  },
+                  {
+                    "description": "Number-line check: start at −8, move 5 right, land on −3.",
+                    "math": "-8 \\xrightarrow{+5} -3 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "-3"
+              }
+            ],
+            "tips": [
+              "Same signs → add and keep the sign: −4 + (−6) = −10.",
+              "Different signs → subtract and take the stronger sign.",
+              "A deposit plus a withdrawal: $40 + (−$25) = $15 — money intuition works every time."
+            ]
+          }
         },
         {
           "id": "MF.ANT.1.3",
@@ -1036,7 +1112,41 @@
             "Subtract integers by adding the opposite",
             "Solve subtraction problems"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.NS.A.1"
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.1",
+          "content": {
+            "explanation": "Subtracting an integer is the same as adding its opposite: 5 − 8 becomes 5 + (−8), and 5 − (−8) becomes 5 + 8. This one rewrite — keep, change, change — turns every subtraction into the addition rules you already know. Subtracting a negative is why two minuses make a plus.",
+            "keyFormula": {
+              "label": "Keep – Change – Change",
+              "formula": "a - b = a + (-b)",
+              "explanation": "Keep the first number, change subtraction to addition, change the second number to its opposite."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Subtract the integers.",
+                "problem": "-3 - (-7)",
+                "steps": [
+                  {
+                    "description": "Keep −3, change − to +, change −7 to +7.",
+                    "math": "-3 - (-7) = -3 + 7"
+                  },
+                  {
+                    "description": "Now use the addition rule for different signs.",
+                    "math": "7 - 3 = 4"
+                  },
+                  {
+                    "description": "Number-line check: removing 7 units of debt moves you right.",
+                    "math": "-3 \\xrightarrow{+7} 4 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "4"
+              }
+            ],
+            "tips": [
+              "Subtracting a negative always moves right on the number line — the result grows.",
+              "Rewrite first, compute second; never run two signs together without the rewrite.",
+              "Temperature drop problems are subtractions: from −2° down 5° is −2 − 5 = −7°."
+            ]
+          }
         },
         {
           "id": "MF.ANT.1.4",
@@ -1045,7 +1155,37 @@
             "Multiply integers using rules for signs",
             "Apply multiplication in context"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.NS.A.2"
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.2",
+          "content": {
+            "explanation": "Multiplying integers follows a two-step recipe: multiply the absolute values, then set the sign. Same signs give a positive product; different signs give a negative one. A negative times a negative is positive because it reverses direction twice on the number line.",
+            "keyFormula": {
+              "label": "Sign rules for multiplication",
+              "formula": "(+)(+) = (+) \\quad (-)(-) = (+) \\quad (+)(-) = (-) \\quad (-)(+) = (-)",
+              "explanation": "Same signs → positive; different signs → negative. Multiply the absolute values first, then attach the sign."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Multiply the integers.",
+                "problem": "-6 \\times (-4) \\times 2",
+                "steps": [
+                  {
+                    "description": "Multiply the absolute values.",
+                    "math": "6 \\times 4 \\times 2 = 48"
+                  },
+                  {
+                    "description": "Count the negatives: two of them, an even count, so the product is positive.",
+                    "math": "-6 \\times (-4) = 24, \\quad 24 \\times 2 = 48"
+                  }
+                ],
+                "finalAnswer": "48"
+              }
+            ],
+            "tips": [
+              "Count negatives: an even number of negative factors gives a positive product; odd gives negative.",
+              "Zero wins everything: any product containing a factor of 0 is 0.",
+              "The sign rules for division are identical to multiplication — learn them once."
+            ]
+          }
         },
         {
           "id": "MF.ANT.1.5",
@@ -1054,7 +1194,41 @@
             "Divide integers using rules for signs",
             "Understand division by zero is undefined"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.NS.A.2"
+          "standard": "CCSS.MATH.CONTENT.7.NS.A.2",
+          "content": {
+            "explanation": "Dividing integers uses the same sign rules as multiplication: divide the absolute values, then make the answer positive when the signs match and negative when they differ. This works because division is multiplication by the reciprocal — the sign logic carries straight over.",
+            "keyFormula": {
+              "label": "Sign rules for division",
+              "formula": "\\frac{(+)}{(+)} = (+) \\quad \\frac{(-)}{(-)} = (+) \\quad \\frac{(+)}{(-)} = (-) \\quad \\frac{(-)}{(+)} = (-)",
+              "explanation": "Same signs → positive quotient; different signs → negative quotient."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Divide the integers.",
+                "problem": "-48 \\div 6",
+                "steps": [
+                  {
+                    "description": "Divide the absolute values.",
+                    "math": "48 \\div 6 = 8"
+                  },
+                  {
+                    "description": "Signs differ, so the quotient is negative.",
+                    "math": "-48 \\div 6 = -8"
+                  },
+                  {
+                    "description": "Check with the inverse: −8 × 6 must rebuild −48.",
+                    "math": "-8 \\times 6 = -48 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "-8"
+              }
+            ],
+            "tips": [
+              "Division by zero is still undefined — no sign rule saves 5 ÷ 0.",
+              "Zero divided by any nonzero number is 0, and it is neither positive nor negative.",
+              "Check every division by multiplying back: quotient × divisor = dividend."
+            ]
+          }
         },
         {
           "id": "MF.ANT.2.1",
@@ -1063,7 +1237,41 @@
             "Define prime and composite numbers",
             "Identify prime numbers up to 100"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.OA.B.4"
+          "standard": "CCSS.MATH.CONTENT.4.OA.B.4",
+          "content": {
+            "explanation": "A prime number has exactly two factors: 1 and itself. A composite number has more than two — it can be built by multiplying smaller numbers. Seven is prime (only 1 × 7); twelve is composite (1, 2, 3, 4, 6, 12). The number 1 is neither, and 2 is the only even prime.",
+            "keyFormula": {
+              "label": "Prime vs composite",
+              "formula": "p \\text{ prime} \\iff \\text{factors}(p) = \\{1, p\\}",
+              "explanation": "Exactly two factors means prime; more than two means composite. One has a single factor, so it is neither."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Decide whether 17 and 21 are prime or composite.",
+                "problem": "17 \\quad \\text{and} \\quad 21",
+                "steps": [
+                  {
+                    "description": "Test 17: not divisible by 2, 3 (1+7=8 is not a multiple of 3), or 5. Since 5² > 17, we can stop.",
+                    "math": "17 \\text{ has factors } \\{1, 17\\}"
+                  },
+                  {
+                    "description": "Test 21: digits add to 3, so 3 divides it.",
+                    "math": "21 = 3 \\times 7"
+                  },
+                  {
+                    "description": "Count the factor lists.",
+                    "math": "17 \\text{ prime}, \\quad 21 \\text{ composite}"
+                  }
+                ],
+                "finalAnswer": "17 \\text{ prime; } 21 \\text{ composite}"
+              }
+            ],
+            "tips": [
+              "Only test primes up to the square root: if nothing divides n by then, n is prime.",
+              "Every even number above 2 is composite — 2 divides it.",
+              "Memorize the primes to 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29."
+            ]
+          }
         },
         {
           "id": "MF.ANT.2.2",
@@ -1071,7 +1279,49 @@
           "skills": [
             "Find prime factors of composite numbers using factor trees or division ladder"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.B.4"
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.4",
+          "content": {
+            "explanation": "Every composite number breaks down into a unique product of primes — its prime factorization. A factor tree finds it: split the number into any two factors, then keep splitting every composite branch until only primes remain at the leaves. The Fundamental Theorem of Arithmetic guarantees the final list is the same no matter how you split.",
+            "keyFormula": {
+              "label": "Fundamental theorem of arithmetic",
+              "formula": "n = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots \\times p_k^{a_k}",
+              "explanation": "Every whole number greater than 1 is a product of primes in exactly one way (order aside)."
+            },
+            "diagrams": [
+              {
+                "caption": "A factor tree for 36: every branch ends in a prime, so 36 = 2 x 2 x 3 x 3.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\node at (0,2.4) {36};\n  \\node at (-1,1.2) {4};\n  \\node at (1,1.2) {9};\n  \\node at (-1.8,0) {2};\n  \\node at (-0.2,0) {2};\n  \\node at (0.2,0) {3};\n  \\node at (1.8,0) {3};\n  \\draw (0,2.1) -- (-1,1.5);\n  \\draw (0,2.1) -- (1,1.5);\n  \\draw (-1,0.9) -- (-1.8,0.3);\n  \\draw (-1,0.9) -- (-0.2,0.3);\n  \\draw (1,0.9) -- (0.2,0.3);\n  \\draw (1,0.9) -- (1.8,0.3);\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"138.47\" height=\"99.424\" viewBox=\"-72 -72 103.852 74.568\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-5 -58.235)\">36</text><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-28.107 -27.506)\">4</text><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(23.107 -27.506)\">9</text><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-48.593 3.222)\">2</text><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-7.621 3.222)\">2</text><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(2.621 3.222)\">3</text><text x=\"-20.344\" y=\"-4.257\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(43.593 3.222)\">3</text><path fill=\"none\" d=\"M-20.344-58.033-45.95-42.668M-20.344-58.033 5.263-42.668M-45.951-27.304-66.437-11.94M-45.951-27.304l20.486 15.364M5.263-27.304-15.222-11.94M5.263-27.304 25.75-11.94\"/></g></svg>",
+                "tikzHash": "282f779252"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find the prime factorization of 36 using a factor tree, then write it with exponents.",
+                "problem": "36",
+                "steps": [
+                  {
+                    "description": "Split 36 into 4 × 9.",
+                    "math": "36 = 4 \\times 9"
+                  },
+                  {
+                    "description": "Split each composite branch into primes.",
+                    "math": "4 = 2 \\times 2, \\qquad 9 = 3 \\times 3"
+                  },
+                  {
+                    "description": "Collect the leaves and group repeats with exponents.",
+                    "math": "36 = 2^2 \\times 3^2"
+                  }
+                ],
+                "finalAnswer": "2^2 \\times 3^2"
+              }
+            ],
+            "tips": [
+              "Any first split works — 36 = 6 × 6 reaches the same primes.",
+              "Divisibility shortcuts: 2 (even), 3 (digit sum), 5 (ends in 0 or 5).",
+              "Write the final answer in order, smallest prime first, with exponents — it is the standard form."
+            ]
+          }
         },
         {
           "id": "MF.ANT.2.3",
@@ -1079,7 +1329,41 @@
           "skills": [
             "Find the GCF of two or more numbers using prime factorization or lists of factors"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.B.4"
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.4",
+          "content": {
+            "explanation": "The greatest common factor of two numbers is the largest number that divides both. Listing factors works for small numbers; prime factorization scales better — the GCF takes every shared prime raised to the smaller power. GCF is what simplifies fractions and splits groups evenly.",
+            "keyFormula": {
+              "label": "GCF from prime factorizations",
+              "formula": "\\gcd(a, b) = \\prod p^{\\min(\\text{power in } a,\\ \\text{power in } b)}",
+              "explanation": "Keep only the primes both numbers share, each at the smaller exponent."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the GCF of 36 and 48, then use it to simplify 36/48.",
+                "problem": "\\gcd(36, 48)",
+                "steps": [
+                  {
+                    "description": "Factor both numbers into primes.",
+                    "math": "36 = 2^2 \\times 3^2, \\qquad 48 = 2^4 \\times 3"
+                  },
+                  {
+                    "description": "Take each shared prime at the smaller power.",
+                    "math": "\\gcd = 2^2 \\times 3 = 12"
+                  },
+                  {
+                    "description": "Simplify the fraction by dividing top and bottom by 12.",
+                    "math": "\\frac{36}{48} = \\frac{36 \\div 12}{48 \\div 12} = \\frac{3}{4}"
+                  }
+                ],
+                "finalAnswer": "12"
+              }
+            ],
+            "tips": [
+              "If one number divides the other, the smaller one is the GCF: gcd(8, 24) = 8.",
+              "Two numbers with GCF 1 are called relatively prime — like 8 and 15.",
+              "Listing factors is fine under 50; beyond that, prime factorization wins."
+            ]
+          }
         },
         {
           "id": "MF.ANT.2.4",
@@ -1087,7 +1371,41 @@
           "skills": [
             "Find the LCM of two or more numbers using prime factorization or lists of multiples"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.NS.B.4"
+          "standard": "CCSS.MATH.CONTENT.6.NS.B.4",
+          "content": {
+            "explanation": "The least common multiple of two numbers is the smallest number that both divide into evenly. Listing multiples works for small pairs; prime factorization scales — the LCM takes every prime that appears in either number, raised to the larger power. LCM is what builds common denominators and syncs repeating events.",
+            "keyFormula": {
+              "label": "LCM from prime factorizations",
+              "formula": "\\mathrm{lcm}(a, b) = \\prod p^{\\max(\\text{power in } a,\\ \\text{power in } b)}",
+              "explanation": "Take every prime that appears in either factorization, each at the larger exponent."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Buses leave every 12 minutes and every 18 minutes. When do they next leave together?",
+                "problem": "\\mathrm{lcm}(12, 18)",
+                "steps": [
+                  {
+                    "description": "Factor both into primes.",
+                    "math": "12 = 2^2 \\times 3, \\qquad 18 = 2 \\times 3^2"
+                  },
+                  {
+                    "description": "Take every prime at the larger power.",
+                    "math": "\\mathrm{lcm} = 2^2 \\times 3^2 = 4 \\times 9 = 36"
+                  },
+                  {
+                    "description": "Interpret: they depart together every 36 minutes.",
+                    "math": "36 \\text{ minutes}"
+                  }
+                ],
+                "finalAnswer": "36"
+              }
+            ],
+            "tips": [
+              "Handy identity: GCF × LCM = product of the two numbers — find one, divide to get the other.",
+              "If the numbers share no factors, the LCM is simply their product: lcm(4, 9) = 36.",
+              "Adding fractions is the everyday use: the LCD of 1/12 and 1/18 is the LCM, 36."
+            ]
+          }
         },
         {
           "id": "MF.ANT.3.1",
@@ -1096,7 +1414,41 @@
             "Define the order of operations",
             "Identify grouping symbols, exponents, multiplication, division, addition, subtraction"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.A.2"
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2",
+          "content": {
+            "explanation": "Order of operations is the grammar of arithmetic: without it, 2 + 3 × 4 could mean 20 or 14. The agreed order is Parentheses first, then Exponents, then Multiplication and Division (left to right, equal rank), then Addition and Subtraction (left to right, equal rank). PEMDAS is the memory hook — but remember M and D share a level, and so do A and S.",
+            "keyFormula": {
+              "label": "The order",
+              "formula": "\\text{P} \\rightarrow \\text{E} \\rightarrow \\text{M/D left to right} \\rightarrow \\text{A/S left to right}",
+              "explanation": "Parentheses, exponents, then multiplication/division as they appear, then addition/subtraction as they appear."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate the expression.",
+                "problem": "2 + 3 \\times 4",
+                "steps": [
+                  {
+                    "description": "Multiplication before addition — no parentheses or exponents here.",
+                    "math": "3 \\times 4 = 12"
+                  },
+                  {
+                    "description": "Now add.",
+                    "math": "2 + 12 = 14"
+                  },
+                  {
+                    "description": "Contrast: parentheses would change everything.",
+                    "math": "(2 + 3) \\times 4 = 20"
+                  }
+                ],
+                "finalAnswer": "14"
+              }
+            ],
+            "tips": [
+              "M and D are equal partners — do whichever comes first reading left to right; same for A and S.",
+              "A fraction bar acts like parentheses around the top and bottom.",
+              "When in doubt, add parentheses — they are never wrong, only sometimes unnecessary."
+            ]
+          }
         },
         {
           "id": "MF.ANT.3.2",
@@ -1104,7 +1456,45 @@
           "skills": [
             "Apply PEMDAS/BODMAS to evaluate numerical expressions"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.A.2c"
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2c",
+          "content": {
+            "explanation": "Evaluating a multi-step expression means applying the order of operations patiently: work the innermost parentheses first, handle exponents next, sweep left to right for multiplication and division, and finish with addition and subtraction. Rewrite the expression after each single step — one line per move keeps errors visible.",
+            "keyFormula": {
+              "label": "One step per line",
+              "formula": "18 - 2 \\times (3 + 4) \\div 7 = \\,?",
+              "explanation": "Innermost grouping first, then × and ÷ left to right, then + and − left to right."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate the expression.",
+                "problem": "18 - 2 \\times (3 + 4) \\div 7",
+                "steps": [
+                  {
+                    "description": "Parentheses first.",
+                    "math": "18 - 2 \\times 7 \\div 7"
+                  },
+                  {
+                    "description": "Multiplication and division share a level — go left to right, so multiply first.",
+                    "math": "18 - 14 \\div 7"
+                  },
+                  {
+                    "description": "Divide.",
+                    "math": "18 - 2"
+                  },
+                  {
+                    "description": "Subtract.",
+                    "math": "16"
+                  }
+                ],
+                "finalAnswer": "16"
+              }
+            ],
+            "tips": [
+              "Rewrite the whole expression on each line with just one operation resolved.",
+              "Left-to-right matters: 20 ÷ 5 × 2 is 8, not 2.",
+              "Estimate at the end — 16 sits sensibly below 18, so the subtraction direction is right."
+            ]
+          }
         },
         {
           "id": "MF.ANT.3.3",
@@ -1112,7 +1502,45 @@
           "skills": [
             "Apply PEMDAS/BODMAS, treating absolute value as a grouping symbol"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.EE.A.2c"
+          "standard": "CCSS.MATH.CONTENT.6.EE.A.2c",
+          "content": {
+            "explanation": "Absolute value bars are grouping symbols, just like parentheses: simplify inside the bars first, apply the absolute value, and only then continue with the rest of the order of operations. A minus sign outside the bars stays outside — it is applied after the absolute value, never absorbed into it.",
+            "keyFormula": {
+              "label": "Bars are parentheses with a final step",
+              "formula": "|\\text{expression}| = \\text{positive distance once the inside is simplified}",
+              "explanation": "Work inside → take the absolute value → continue outside. The bars belong to the P level of PEMDAS."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Evaluate the expression.",
+                "problem": "3 \\times |4 - 9| + |{-2}|^2",
+                "steps": [
+                  {
+                    "description": "Inside the bars first: 4 − 9 = −5.",
+                    "math": "3 \\times |-5| + |{-2}|^2"
+                  },
+                  {
+                    "description": "Apply each absolute value.",
+                    "math": "3 \\times 5 + 2^2"
+                  },
+                  {
+                    "description": "Exponents next.",
+                    "math": "3 \\times 5 + 4"
+                  },
+                  {
+                    "description": "Multiply, then add.",
+                    "math": "15 + 4 = 19"
+                  }
+                ],
+                "finalAnswer": "19"
+              }
+            ],
+            "tips": [
+              "|−2|² and −|−2|² differ: the first is +4, the second is −4.",
+              "Treat nested groups inside-out: bars inside parentheses inside brackets.",
+              "After the bars resolve to a number, the problem is ordinary order of operations."
+            ]
+          }
         }
       ]
     },
