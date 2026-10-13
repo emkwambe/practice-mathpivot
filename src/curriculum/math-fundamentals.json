@@ -3554,7 +3554,60 @@
             "Identify perfect square factors within a radicand",
             "Rewrite and simplify square roots"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "A square root is simplest when nothing inside it is a perfect square. The key move is the product rule for radicals: the root of a product splits into a product of roots. Factor the radicand so one factor is the largest perfect square you can find, pull its root out front, and leave the rest inside. sqrt(50) becomes sqrt(25 · 2) = 5 sqrt(2).",
+            "keyFormula": {
+              "label": "Product rule for radicals",
+              "formula": "\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b} \\quad (a, b \\geq 0)",
+              "explanation": "Split the radicand into a perfect-square factor and the leftover; take the root of the square part."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify sqrt(50) by pulling out the largest perfect-square factor.",
+                "problem": "\\sqrt{50}",
+                "steps": [
+                  {
+                    "description": "Factor 50 so one factor is a perfect square: 50 = 25 · 2.",
+                    "math": "\\sqrt{50} = \\sqrt{25 \\cdot 2}"
+                  },
+                  {
+                    "description": "Split the root over the product.",
+                    "math": "= \\sqrt{25} \\cdot \\sqrt{2}"
+                  },
+                  {
+                    "description": "Take the root of the perfect square.",
+                    "math": "= 5\\sqrt{2}"
+                  }
+                ],
+                "finalAnswer": "5\\sqrt{2}"
+              },
+              {
+                "problemDescription": "Simplify sqrt(72). Watch for the largest perfect square — taking 4 first means a second pass.",
+                "problem": "\\sqrt{72}",
+                "steps": [
+                  {
+                    "description": "The largest perfect square dividing 72 is 36: 72 = 36 · 2.",
+                    "math": "\\sqrt{72} = \\sqrt{36 \\cdot 2}"
+                  },
+                  {
+                    "description": "Split and take the root of 36.",
+                    "math": "= 6\\sqrt{2}"
+                  },
+                  {
+                    "description": "If you only spotted 4, you would get 2 sqrt(18) and then simplify sqrt(18) again to 3 sqrt(2), giving the same 6 sqrt(2).",
+                    "math": "2\\sqrt{18} = 2 \\cdot 3\\sqrt{2} = 6\\sqrt{2}"
+                  }
+                ],
+                "finalAnswer": "6\\sqrt{2}"
+              }
+            ],
+            "tips": [
+              "Hunt for the LARGEST perfect-square factor (100, 81, 64, 49, 36, 25, 16, 9, 4) to finish in one step.",
+              "The radicand is fully simplified only when no perfect square divides it and it has no fractions.",
+              "A quick test: if the radicand is divisible by 4, 9, or 25, more simplifying is possible."
+            ]
+          }
         },
         {
           "id": "MF.RAD.1.2",
@@ -3562,7 +3615,56 @@
           "skills": [
             "Simplify square roots containing variable expressions (e.g., √x², √x³)"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Variables under a square root simplify with the same perfect-square idea, using exponent laws: even powers come out whole, since sqrt(x^2) = |x|, and an odd power splits into an even part times one leftover copy, like x^7 = x^6 · x. Group variables in pairs — every pair under the root becomes one factor outside.",
+            "keyFormula": {
+              "label": "Square roots of powers",
+              "formula": "\\sqrt{x^2} = |x| \\qquad \\sqrt{x^{2k}} = x^k \\qquad \\sqrt{x^{2k+1}} = x^k \\sqrt{x}",
+              "explanation": "Half the exponent comes out of the root; a leftover exponent of 1 stays inside."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify sqrt(x^7) assuming x is nonnegative.",
+                "problem": "\\sqrt{x^7}",
+                "steps": [
+                  {
+                    "description": "Split the exponent into the biggest even part plus 1: x^7 = x^6 · x.",
+                    "math": "\\sqrt{x^7} = \\sqrt{x^6 \\cdot x}"
+                  },
+                  {
+                    "description": "Take the root of the even power: half of 6 is 3.",
+                    "math": "= x^3 \\sqrt{x}"
+                  }
+                ],
+                "finalAnswer": "x^3 \\sqrt{x}"
+              },
+              {
+                "problemDescription": "Simplify sqrt(50 x^5 y^2) with variables assumed nonnegative.",
+                "problem": "\\sqrt{50 x^5 y^2}",
+                "steps": [
+                  {
+                    "description": "Break the number: 50 = 25 · 2.",
+                    "math": "\\sqrt{50 x^5 y^2} = \\sqrt{25 \\cdot 2 \\cdot x^5 \\cdot y^2}"
+                  },
+                  {
+                    "description": "Break each variable: x^5 = x^4 · x, and y^2 is already even.",
+                    "math": "= \\sqrt{25 \\cdot x^4 \\cdot y^2 \\cdot 2x}"
+                  },
+                  {
+                    "description": "Pull the perfect squares out: 25 becomes 5, x^4 becomes x^2, y^2 becomes y.",
+                    "math": "= 5 x^2 y \\sqrt{2x}"
+                  }
+                ],
+                "finalAnswer": "5 x^2 y \\sqrt{2x}"
+              }
+            ],
+            "tips": [
+              "Think in pairs: x^6 is three pairs, so three x's come out; x^7 is three pairs plus one leftover.",
+              "Technically sqrt(x^2) = |x|, but textbooks often assume variables are nonnegative and write just x.",
+              "Simplify the number AND each variable separately, then combine into one outside part and one leftover radicand."
+            ]
+          }
         },
         {
           "id": "MF.RAD.1.3",
@@ -3571,7 +3673,56 @@
             "Identify perfect cube/nth-power factors",
             "Simplify cube roots and basic nth roots"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Cube roots and higher roots simplify with the same strategy, matching groups to the index: for a cube root, pull out perfect-cube factors and variable groups of three; for an n-th root, pull out n-th powers. The product rule works for any index: the n-th root of a product is the product of the n-th roots.",
+            "keyFormula": {
+              "label": "Product rule for n-th roots",
+              "formula": "\\sqrt[n]{ab} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b} \\qquad \\sqrt[3]{x^3} = x \\qquad \\sqrt[n]{x^{kn}} = x^k",
+              "explanation": "Group the radicand into chunks whose exponent equals the index; each chunk comes out as a single factor."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify the cube root of 54.",
+                "problem": "\\sqrt[3]{54}",
+                "steps": [
+                  {
+                    "description": "Find a perfect cube inside 54: 54 = 27 · 2, and 27 is 3^3.",
+                    "math": "\\sqrt[3]{54} = \\sqrt[3]{27 \\cdot 2}"
+                  },
+                  {
+                    "description": "Split and take the cube root of 27.",
+                    "math": "= 3\\sqrt[3]{2}"
+                  }
+                ],
+                "finalAnswer": "3\\sqrt[3]{2}"
+              },
+              {
+                "problemDescription": "Simplify the cube root of 40 x^7, variables nonnegative.",
+                "problem": "\\sqrt[3]{40 x^7}",
+                "steps": [
+                  {
+                    "description": "Break 40 into a perfect cube times the leftover: 40 = 8 · 5.",
+                    "math": "\\sqrt[3]{40 x^7} = \\sqrt[3]{8 \\cdot 5 \\cdot x^7}"
+                  },
+                  {
+                    "description": "Group the variable in threes: x^7 = x^6 · x, and x^6 = (x^2)^3.",
+                    "math": "= \\sqrt[3]{8 x^6 \\cdot 5x}"
+                  },
+                  {
+                    "description": "Pull the cubes out: 8 becomes 2 and x^6 becomes x^2.",
+                    "math": "= 2 x^2 \\sqrt[3]{5x}"
+                  }
+                ],
+                "finalAnswer": "2 x^2 \\sqrt[3]{5x}"
+              }
+            ],
+            "tips": [
+              "Match the group size to the index: pairs for square roots, triples for cube roots, groups of n for n-th roots.",
+              "Know the perfect cubes by heart: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.",
+              "For variables, divide the exponent by the index: quotient comes out, remainder stays in. For x^7 and index 3, that is x^2 out and x^1 in."
+            ]
+          }
         },
         {
           "id": "MF.RAD.2.1",
@@ -3580,7 +3731,52 @@
             "Identify radical expressions with the same index and radicand",
             "Combine coefficients"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Radicals add and subtract like variables: only like terms combine. Two radical terms are like when they have the SAME index and the SAME radicand — 3 sqrt(2) and 5 sqrt(2) are like terms and combine to 8 sqrt(2), just as 3x + 5x = 8x. Unlike radicals, such as sqrt(2) and sqrt(3), cannot be combined, just as x and y cannot.",
+            "keyFormula": {
+              "label": "Combining like radicals",
+              "formula": "a\\sqrt{c} + b\\sqrt{c} = (a + b)\\sqrt{c}",
+              "explanation": "Add or subtract the coefficients; the radical part stays untouched, exactly like combining x terms."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Combine 3 sqrt(2) + 5 sqrt(2) and then 7 sqrt(5) - 2 sqrt(5).",
+                "problem": "3\\sqrt{2} + 5\\sqrt{2} \\quad \\text{and} \\quad 7\\sqrt{5} - 2\\sqrt{5}",
+                "steps": [
+                  {
+                    "description": "Same index and radicand, so add the coefficients: 3 + 5 = 8.",
+                    "math": "3\\sqrt{2} + 5\\sqrt{2} = 8\\sqrt{2}"
+                  },
+                  {
+                    "description": "Same idea for subtraction: 7 - 2 = 5.",
+                    "math": "7\\sqrt{5} - 2\\sqrt{5} = 5\\sqrt{5}"
+                  }
+                ],
+                "finalAnswer": "8\\sqrt{2} \\text{ and } 5\\sqrt{5}"
+              },
+              {
+                "problemDescription": "Explain why sqrt(2) + sqrt(3) cannot be simplified by addition.",
+                "problem": "\\sqrt{2} + \\sqrt{3}",
+                "steps": [
+                  {
+                    "description": "The radicands differ, so these are unlike terms — like x + y.",
+                    "math": "\\sqrt{2} + \\sqrt{3} \\neq \\sqrt{5}"
+                  },
+                  {
+                    "description": "Numerical check: sqrt(2) is about 1.41 and sqrt(3) about 1.73; the sum is about 3.15, but sqrt(5) is about 2.24.",
+                    "math": "1.41 + 1.73 = 3.15 \\neq 2.24 \\approx \\sqrt{5}"
+                  }
+                ],
+                "finalAnswer": "\\text{cannot be combined (unlike radicals)}"
+              }
+            ],
+            "tips": [
+              "Treat the radical like a variable name: coefficients combine, the radical tags along.",
+              "A lone radical has coefficient 1: sqrt(7) + 2 sqrt(7) = 3 sqrt(7).",
+              "Never add radicands: sqrt(9) + sqrt(16) = 3 + 4 = 7, which is not sqrt(25) = 5."
+            ]
+          }
         },
         {
           "id": "MF.RAD.2.2",
@@ -3589,7 +3785,60 @@
             "Simplify radicals first to create like radicals",
             "Then combine if possible"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Radicals that look unlike often become like after simplifying. sqrt(12) and sqrt(27) cannot be added as written, but simplifying gives 2 sqrt(3) and 3 sqrt(3), which combine to 5 sqrt(3). So the routine is: simplify every radical first, then combine whatever terms share the same radicand. Terms that stay unlike after simplifying are left as they are.",
+            "keyFormula": {
+              "label": "Strategy",
+              "formula": "\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}",
+              "explanation": "Simplify first, combine second — the simplification reveals hidden like radicals."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Simplify sqrt(12) + sqrt(27) by first simplifying each radical.",
+                "problem": "\\sqrt{12} + \\sqrt{27}",
+                "steps": [
+                  {
+                    "description": "Simplify sqrt(12): 12 = 4 · 3.",
+                    "math": "\\sqrt{12} = 2\\sqrt{3}"
+                  },
+                  {
+                    "description": "Simplify sqrt(27): 27 = 9 · 3.",
+                    "math": "\\sqrt{27} = 3\\sqrt{3}"
+                  },
+                  {
+                    "description": "Now the radicands match, so combine the coefficients.",
+                    "math": "2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}"
+                  }
+                ],
+                "finalAnswer": "5\\sqrt{3}"
+              },
+              {
+                "problemDescription": "Simplify 3 sqrt(8) - sqrt(50) + sqrt(18).",
+                "problem": "3\\sqrt{8} - \\sqrt{50} + \\sqrt{18}",
+                "steps": [
+                  {
+                    "description": "Simplify each radical: sqrt(8) = 2 sqrt(2), sqrt(50) = 5 sqrt(2), sqrt(18) = 3 sqrt(2).",
+                    "math": "3(2\\sqrt{2}) - 5\\sqrt{2} + 3\\sqrt{2}"
+                  },
+                  {
+                    "description": "Distribute the 3.",
+                    "math": "6\\sqrt{2} - 5\\sqrt{2} + 3\\sqrt{2}"
+                  },
+                  {
+                    "description": "Combine the coefficients: 6 - 5 + 3 = 4.",
+                    "math": "= 4\\sqrt{2}"
+                  }
+                ],
+                "finalAnswer": "4\\sqrt{2}"
+              }
+            ],
+            "tips": [
+              "Always simplify every radical before deciding terms are unlike — most 'unlike' problems are really like terms in disguise.",
+              "Different indexes never combine: cube root terms and square root terms stay separate.",
+              "If after simplifying the radicands still differ, the expression is finished: 2 sqrt(3) + 5 sqrt(2) is fully simplified."
+            ]
+          }
         },
         {
           "id": "MF.RAD.3.1",
@@ -3598,7 +3847,56 @@
             "Multiply coefficients and radicands",
             "Simplify the resulting radical product"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "To multiply radical monomials, multiply the outside coefficients together and the inside radicands together, then simplify the resulting root. This works because radicals of the same index combine under one root: sqrt(a) times sqrt(b) equals sqrt(ab). The indexes must match — you cannot multiply a square root into a cube root this way.",
+            "keyFormula": {
+              "label": "Multiplying radicals",
+              "formula": "a\\sqrt{c} \\cdot b\\sqrt{d} = ab\\sqrt{cd} \\qquad \\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab} \\; (a, b \\geq 0)",
+              "explanation": "Outside times outside, inside times inside — then simplify the new radicand."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Multiply 3 sqrt(2) by 4 sqrt(6) and simplify.",
+                "problem": "3\\sqrt{2} \\cdot 4\\sqrt{6}",
+                "steps": [
+                  {
+                    "description": "Multiply the coefficients: 3 · 4 = 12. Multiply the radicands: 2 · 6 = 12.",
+                    "math": "= 12\\sqrt{12}"
+                  },
+                  {
+                    "description": "Simplify sqrt(12) = 2 sqrt(3).",
+                    "math": "= 12 \\cdot 2\\sqrt{3}"
+                  },
+                  {
+                    "description": "Multiply the new coefficients.",
+                    "math": "= 24\\sqrt{3}"
+                  }
+                ],
+                "finalAnswer": "24\\sqrt{3}"
+              },
+              {
+                "problemDescription": "Multiply (2 sqrt(5)) squared.",
+                "problem": "\\left(2\\sqrt{5}\\right)^2",
+                "steps": [
+                  {
+                    "description": "Square each factor: 2^2 = 4 and (sqrt(5))^2 = 5.",
+                    "math": "\\left(2\\sqrt{5}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{5}\\right)^2 = 4 \\cdot 5"
+                  },
+                  {
+                    "description": "A square root squared returns the radicand — the answer is a whole number.",
+                    "math": "= 20"
+                  }
+                ],
+                "finalAnswer": "20"
+              }
+            ],
+            "tips": [
+              "Squaring a square root removes it: (sqrt(7))^2 = 7 — this powers many rationalizing tricks.",
+              "Always simplify the product's radicand; most textbook problems are designed so something pulls out.",
+              "Indexes must match to merge radicands: sqrt(2) · cbrt(2) cannot combine into one root."
+            ]
+          }
         },
         {
           "id": "MF.RAD.3.2",
@@ -3607,7 +3905,60 @@
             "Apply the distributive property",
             "Simplify each resulting radical term"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Multiplying a monomial by a binomial containing radicals is the distributive property at work: multiply the outside factor into each term, using outside-times-outside and inside-times-inside on every product, then simplify each radical and combine any like terms that appear.",
+            "keyFormula": {
+              "label": "Distributive property",
+              "formula": "a\\sqrt{c}\\left(d\\sqrt{e} + f\\sqrt{g}\\right) = ad\\sqrt{ce} + af\\sqrt{cg}",
+              "explanation": "Distribute to every term, multiply coefficients and radicands separately, then simplify."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Expand and simplify sqrt(3)(sqrt(6) + 2 sqrt(3)).",
+                "problem": "\\sqrt{3}\\left(\\sqrt{6} + 2\\sqrt{3}\\right)",
+                "steps": [
+                  {
+                    "description": "Distribute sqrt(3) to each term.",
+                    "math": "= \\sqrt{3} \\cdot \\sqrt{6} + \\sqrt{3} \\cdot 2\\sqrt{3}"
+                  },
+                  {
+                    "description": "Multiply each pair: sqrt(18) and 2 · 3.",
+                    "math": "= \\sqrt{18} + 2 \\cdot 3"
+                  },
+                  {
+                    "description": "Simplify sqrt(18) = 3 sqrt(2) and collect.",
+                    "math": "= 3\\sqrt{2} + 6"
+                  }
+                ],
+                "finalAnswer": "6 + 3\\sqrt{2}"
+              },
+              {
+                "problemDescription": "Expand and simplify 2 sqrt(5)(3 sqrt(2) - sqrt(10)).",
+                "problem": "2\\sqrt{5}\\left(3\\sqrt{2} - \\sqrt{10}\\right)",
+                "steps": [
+                  {
+                    "description": "Distribute: 2 sqrt(5) times each term.",
+                    "math": "= 6\\sqrt{10} - 2\\sqrt{50}"
+                  },
+                  {
+                    "description": "Simplify sqrt(50) = 5 sqrt(2).",
+                    "math": "= 6\\sqrt{10} - 2 \\cdot 5\\sqrt{2}"
+                  },
+                  {
+                    "description": "Finish the second term; the radicands differ, so nothing combines.",
+                    "math": "= 6\\sqrt{10} - 10\\sqrt{2}"
+                  }
+                ],
+                "finalAnswer": "6\\sqrt{10} - 10\\sqrt{2}"
+              }
+            ],
+            "tips": [
+              "Distribute to EVERY term — a missed term is the most common error here.",
+              "Simplify each product as you go; keeping radicands small makes like terms easy to spot.",
+              "Write integer terms first and radical terms after, in standard form: 6 + 3 sqrt(2)."
+            ]
+          }
         },
         {
           "id": "MF.RAD.3.3",
@@ -3617,7 +3968,56 @@
             "Simplify each resulting radical term",
             "Combine like terms"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "Two binomials with radicals multiply by FOIL — First, Outer, Inner, Last — exactly like (x + 2)(x + 3). Each of the four products follows the radical multiplication rule, then you simplify and combine like terms. A special case worth memorizing: conjugate pairs like (a + sqrt(b))(a - sqrt(b)) have cancelling middle terms, leaving a difference of squares with no radical at all.",
+            "keyFormula": {
+              "label": "FOIL and the conjugate pattern",
+              "formula": "(a + b)(c + d) = ac + ad + bc + bd \\qquad (a + \\sqrt{b})(a - \\sqrt{b}) = a^2 - b",
+              "explanation": "Conjugates eliminate radicals: the Outer and Inner terms cancel, and (sqrt(b))^2 = b."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Expand and simplify (2 + sqrt(3))(4 + sqrt(3)) using FOIL.",
+                "problem": "(2 + \\sqrt{3})(4 + \\sqrt{3})",
+                "steps": [
+                  {
+                    "description": "First: 2 · 4 = 8. Outer: 2 sqrt(3). Inner: 4 sqrt(3). Last: sqrt(3) · sqrt(3) = 3.",
+                    "math": "= 8 + 2\\sqrt{3} + 4\\sqrt{3} + 3"
+                  },
+                  {
+                    "description": "Combine the integers and the like radical terms.",
+                    "math": "= 11 + 6\\sqrt{3}"
+                  }
+                ],
+                "finalAnswer": "11 + 6\\sqrt{3}"
+              },
+              {
+                "problemDescription": "Expand (5 + sqrt(2))(5 - sqrt(2)) and notice the radical disappears.",
+                "problem": "(5 + \\sqrt{2})(5 - \\sqrt{2})",
+                "steps": [
+                  {
+                    "description": "FOIL: First 25, Outer -5 sqrt(2), Inner +5 sqrt(2), Last -(sqrt(2))^2 = -2.",
+                    "math": "= 25 - 5\\sqrt{2} + 5\\sqrt{2} - 2"
+                  },
+                  {
+                    "description": "The radical terms cancel — the signature of conjugates.",
+                    "math": "= 25 - 2"
+                  },
+                  {
+                    "description": "Subtract.",
+                    "math": "= 23"
+                  }
+                ],
+                "finalAnswer": "23"
+              }
+            ],
+            "tips": [
+              "FOIL order keeps you from dropping a product: First, Outer, Inner, Last.",
+              "Conjugate pairs multiply to a plain integer: this is why conjugates rationalize binomial denominators.",
+              "(sqrt(a) + sqrt(b))^2 is NOT a + b — the middle term 2 sqrt(ab) survives, giving a + 2 sqrt(ab) + b."
+            ]
+          }
         },
         {
           "id": "MF.RAD.4.1",
@@ -3626,7 +4026,56 @@
             "Multiply numerator and denominator by a radical to eliminate radical from denominator",
             "Simplify result"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "A simplified fraction never has a radical in the denominator. Removing it is called rationalizing: multiply top and bottom by a radical that turns the denominator into a whole number. Since multiplying by sqrt(2)/sqrt(2) is multiplying by 1, the value stays the same — only the form changes. For a monomial denominator like sqrt(2), multiply by sqrt(2) over itself.",
+            "keyFormula": {
+              "label": "Rationalizing a monomial denominator",
+              "formula": "\\frac{a}{\\sqrt{b}} = \\frac{a}{\\sqrt{b}} \\cdot \\frac{\\sqrt{b}}{\\sqrt{b}} = \\frac{a\\sqrt{b}}{b}",
+              "explanation": "The denominator becomes (sqrt(b))^2 = b, a whole number; the numerator picks up the radical instead."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Rationalize the denominator of 5 / sqrt(2).",
+                "problem": "\\frac{5}{\\sqrt{2}}",
+                "steps": [
+                  {
+                    "description": "Multiply top and bottom by sqrt(2).",
+                    "math": "\\frac{5}{\\sqrt{2}} \\cdot \\frac{\\sqrt{2}}{\\sqrt{2}} = \\frac{5\\sqrt{2}}{\\sqrt{2} \\cdot \\sqrt{2}}"
+                  },
+                  {
+                    "description": "The denominator squares away to 2.",
+                    "math": "= \\frac{5\\sqrt{2}}{2}"
+                  }
+                ],
+                "finalAnswer": "\\frac{5\\sqrt{2}}{2}"
+              },
+              {
+                "problemDescription": "Rationalize 6 / sqrt(12), simplifying along the way.",
+                "problem": "\\frac{6}{\\sqrt{12}}",
+                "steps": [
+                  {
+                    "description": "Simplify the denominator first: sqrt(12) = 2 sqrt(3).",
+                    "math": "\\frac{6}{\\sqrt{12}} = \\frac{6}{2\\sqrt{3}} = \\frac{3}{\\sqrt{3}}"
+                  },
+                  {
+                    "description": "Multiply top and bottom by sqrt(3).",
+                    "math": "= \\frac{3}{\\sqrt{3}} \\cdot \\frac{\\sqrt{3}}{\\sqrt{3}} = \\frac{3\\sqrt{3}}{3}"
+                  },
+                  {
+                    "description": "Cancel the 3s.",
+                    "math": "= \\sqrt{3}"
+                  }
+                ],
+                "finalAnswer": "\\sqrt{3}"
+              }
+            ],
+            "tips": [
+              "Simplify the denominator's radical BEFORE rationalizing — smaller numbers, less work.",
+              "You are multiplying by 1 in disguise, so the fraction's value never changes.",
+              "For cube roots, multiply by whatever completes the cube: 1/cbrt(2) needs cbrt(4)/cbrt(4) to reach cbrt(8) = 2."
+            ]
+          }
         },
         {
           "id": "MF.RAD.4.2",
@@ -3635,7 +4084,60 @@
             "Multiply numerator and denominator by the conjugate of the binomial denominator",
             "Simplify result"
           ],
-          "standard": "CCSS.MATH.CONTENT.N-RN.2"
+          "standard": "CCSS.MATH.CONTENT.N-RN.2",
+          "content": {
+            "explanation": "When the denominator is a binomial like 3 + sqrt(2), multiplying by the radical alone will not clear it — you need the conjugate, the same expression with the middle sign flipped. Conjugates multiply by the difference of squares: (a + b)(a - b) = a^2 - b^2, which wipes out the radical completely. Multiply top and bottom by the conjugate, expand both, and simplify.",
+            "keyFormula": {
+              "label": "Conjugate rationalization",
+              "formula": "\\frac{c}{a + \\sqrt{b}} = \\frac{c}{a + \\sqrt{b}} \\cdot \\frac{a - \\sqrt{b}}{a - \\sqrt{b}} = \\frac{c(a - \\sqrt{b})}{a^2 - b}",
+              "explanation": "The denominator becomes a^2 - b, a whole number, because conjugates multiply by the difference of squares."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Rationalize the denominator of 4 / (3 + sqrt(2)).",
+                "problem": "\\frac{4}{3 + \\sqrt{2}}",
+                "steps": [
+                  {
+                    "description": "The conjugate of 3 + sqrt(2) is 3 - sqrt(2). Multiply top and bottom by it.",
+                    "math": "\\frac{4}{3 + \\sqrt{2}} \\cdot \\frac{3 - \\sqrt{2}}{3 - \\sqrt{2}}"
+                  },
+                  {
+                    "description": "Denominator by difference of squares: 9 - 2 = 7.",
+                    "math": "= \\frac{4(3 - \\sqrt{2})}{9 - 2} = \\frac{4(3 - \\sqrt{2})}{7}"
+                  },
+                  {
+                    "description": "Distribute the 4 for the final form.",
+                    "math": "= \\frac{12 - 4\\sqrt{2}}{7}"
+                  }
+                ],
+                "finalAnswer": "\\frac{12 - 4\\sqrt{2}}{7}"
+              },
+              {
+                "problemDescription": "Rationalize (sqrt(5)) / (sqrt(5) - sqrt(3)).",
+                "problem": "\\frac{\\sqrt{5}}{\\sqrt{5} - \\sqrt{3}}",
+                "steps": [
+                  {
+                    "description": "The conjugate of sqrt(5) - sqrt(3) is sqrt(5) + sqrt(3).",
+                    "math": "\\frac{\\sqrt{5}}{\\sqrt{5} - \\sqrt{3}} \\cdot \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{5} + \\sqrt{3}}"
+                  },
+                  {
+                    "description": "Numerator: sqrt(5)(sqrt(5) + sqrt(3)) = 5 + sqrt(15).",
+                    "math": "= \\frac{5 + \\sqrt{15}}{(\\sqrt{5})^2 - (\\sqrt{3})^2}"
+                  },
+                  {
+                    "description": "Denominator: 5 - 3 = 2.",
+                    "math": "= \\frac{5 + \\sqrt{15}}{2}"
+                  }
+                ],
+                "finalAnswer": "\\frac{5 + \\sqrt{15}}{2}"
+              }
+            ],
+            "tips": [
+              "Flip ONLY the middle sign: the conjugate of 3 + sqrt(2) is 3 - sqrt(2), not -3 - sqrt(2).",
+              "Check the denominator math with the shortcut: (a + sqrt(b))(a - sqrt(b)) = a^2 - b, no FOIL needed.",
+              "After rationalizing, look for a common factor to reduce: (12 - 4 sqrt(2))/7 cannot reduce, but (6 - 3 sqrt(2))/3 = 2 - sqrt(2)."
+            ]
+          }
         }
       ]
     },
