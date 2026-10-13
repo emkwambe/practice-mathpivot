@@ -21,6 +21,10 @@ const tex2svg: (src: string) => Promise<string> = (mod as any).default ?? (mod a
 
 // TikZJax runs a minimal TeX — no \documentclass, limited \usepackage
 // support. Keep the wrapper as bare as the known-good smoke test.
+// Font limits discovered through verification: no \times, \cdot, \subset,
+// \mathbb, or \sqrt glyphs and no unicode punctuation in TikZ text;
+// math works only inside tikzpicture node labels. Use plain text
+// ("4 x 3", "sqrt(2)") for anything beyond basic + - = digits.
 const PREAMBLE = ['\\begin{document}']
 const POSTAMBLE = ['\\end{document}']
 
