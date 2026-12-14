@@ -5853,7 +5853,52 @@
             "Differentiate between statistical and non-statistical questions",
             "Understand types of data"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.SP.A.1"
+          "standard": "CCSS.MATH.CONTENT.6.SP.A.1",
+          "content": {
+            "explanation": "A statistical question anticipates VARIABILITY in its answers. 'How tall are the students in our class?' is statistical because answers differ from person to person; 'How tall is Maya?' is not, because it has one fixed answer. Data collected to answer statistical questions comes in two flavors: numerical data (measurements and counts, like heights or scores) and categorical data (labels and groups, like eye color or favorite subject).",
+            "keyFormula": {
+              "label": "The variability test",
+              "formula": "\\text{statistical question} \\;\\Longleftrightarrow\\; \\text{answers are expected to vary}",
+              "explanation": "One fixed answer means not statistical; a spread of possible answers means statistical."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Decide which of these are statistical questions: (a) How many siblings does each student in class have? (b) How many siblings does Jordan have?",
+                "problem": "\\text{(a) class-wide siblings} \\quad \\text{(b) Jordan's siblings}",
+                "steps": [
+                  {
+                    "description": "Question (a) expects different answers from different students — variability exists.",
+                    "math": "\\text{(a) statistical}"
+                  },
+                  {
+                    "description": "Question (b) has exactly one answer about one person — no variability.",
+                    "math": "\\text{(b) not statistical}"
+                  }
+                ],
+                "finalAnswer": "\\text{(a) statistical, (b) not statistical}"
+              },
+              {
+                "problemDescription": "Classify each data type: heights of players, jersey colors, points scored per game, and pizza toppings preferred.",
+                "problem": "\\text{heights, colors, points, toppings}",
+                "steps": [
+                  {
+                    "description": "Heights and points are measured or counted numbers.",
+                    "math": "\\text{heights: numerical} \\quad \\text{points: numerical}"
+                  },
+                  {
+                    "description": "Colors and toppings are labels, not quantities.",
+                    "math": "\\text{colors: categorical} \\quad \\text{toppings: categorical}"
+                  }
+                ],
+                "finalAnswer": "\\text{numerical: heights, points; categorical: colors, toppings}"
+              }
+            ],
+            "tips": [
+              "Ask yourself: would different people give different answers? If yes, the question is statistical.",
+              "Numerical data answers 'how much' or 'how many'; categorical data answers 'which kind'.",
+              "Numbers can still be categorical: jersey NUMBERS label players — averaging them is meaningless."
+            ]
+          }
         },
         {
           "id": "MF.S.1.2",
@@ -5862,7 +5907,56 @@
             "Compute the average of a numerical data set",
             "Interpret the mean as a measure of center"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c",
+          "content": {
+            "explanation": "The mean is the balancing point of a data set — add all the values and share the total equally among them by dividing by the count. It answers: if everyone pooled their values and split them evenly, what would each get? The mean uses every value, which makes it sensitive to outliers: one extreme value can drag it far from the typical experience.",
+            "keyFormula": {
+              "label": "Mean",
+              "formula": "\\bar{x} = \\frac{x_1 + x_2 + \\cdots + x_n}{n}",
+              "explanation": "Sum the values, divide by how many there are."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the mean of the test scores 80, 85, 90, 75, 100.",
+                "problem": "80, \\; 85, \\; 90, \\; 75, \\; 100",
+                "steps": [
+                  {
+                    "description": "Add all five scores.",
+                    "math": "80 + 85 + 90 + 75 + 100 = 430"
+                  },
+                  {
+                    "description": "Divide by the count, 5.",
+                    "math": "\\bar{x} = \\frac{430}{5} = 86"
+                  }
+                ],
+                "finalAnswer": "\\bar{x} = 86"
+              },
+              {
+                "problemDescription": "The set 10, 12, 11, 13 has mean 11.5. Add the outlier 60 to the set and recompute the mean to see the outlier effect.",
+                "problem": "10, \\; 12, \\; 11, \\; 13, \\; 60",
+                "steps": [
+                  {
+                    "description": "Sum the five values.",
+                    "math": "10 + 12 + 11 + 13 + 60 = 106"
+                  },
+                  {
+                    "description": "Divide by 5.",
+                    "math": "\\bar{x} = \\frac{106}{5} = 21.2"
+                  },
+                  {
+                    "description": "The mean jumped from 11.5 to 21.2 — far above four of the five values. Outliers pull the mean hard.",
+                    "math": "11.5 \\;\\longrightarrow\\; 21.2"
+                  }
+                ],
+                "finalAnswer": "\\bar{x} = 21.2 \\; \\text{(outlier effect)}"
+              }
+            ],
+            "tips": [
+              "The mean need not be a value in the data set — a mean of 86 is fine even if nobody scored 86.",
+              "Check plausibility: the mean must lie between the minimum and maximum values.",
+              "With extreme outliers present, the median usually describes 'typical' better than the mean."
+            ]
+          }
         },
         {
           "id": "MF.S.1.3",
@@ -5872,7 +5966,52 @@
             "Identify the middle value",
             "Interpret the median as a measure of center"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c",
+          "content": {
+            "explanation": "The median is the middle value of an ORDERED data set — half the values lie at or below it, half at or above. With an odd count it is the center value; with an even count it is the mean of the two center values. Because it only cares about position, the median resists outliers completely: replace the maximum with a billion and the median barely notices.",
+            "keyFormula": {
+              "label": "Median",
+              "formula": "\\text{odd } n: \\text{ middle value} \\qquad \\text{even } n: \\text{ mean of the two middle values}",
+              "explanation": "Order the data first — the median of unordered data is meaningless."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the median of 7, 2, 9, 4, 5.",
+                "problem": "7, \\; 2, \\; 9, \\; 4, \\; 5",
+                "steps": [
+                  {
+                    "description": "Order the values from least to greatest.",
+                    "math": "2, \\; 4, \\; 5, \\; 7, \\; 9"
+                  },
+                  {
+                    "description": "Five values — the middle one is the third.",
+                    "math": "\\text{median} = 5"
+                  }
+                ],
+                "finalAnswer": "\\text{median} = 5"
+              },
+              {
+                "problemDescription": "Find the median of 3, 8, 1, 10, 6, 4 (an even count).",
+                "problem": "3, \\; 8, \\; 1, \\; 10, \\; 6, \\; 4",
+                "steps": [
+                  {
+                    "description": "Order the six values.",
+                    "math": "1, \\; 3, \\; 4, \\; 6, \\; 8, \\; 10"
+                  },
+                  {
+                    "description": "The two middle values are 4 and 6; average them.",
+                    "math": "\\text{median} = \\frac{4 + 6}{2} = 5"
+                  }
+                ],
+                "finalAnswer": "\\text{median} = 5"
+              }
+            ],
+            "tips": [
+              "ALWAYS order the data first — the most common median mistake is skipping this.",
+              "Cross off from both ends to find the middle quickly; if two survive, average them.",
+              "Median or mean? For skewed data (house prices, incomes), quote the median."
+            ]
+          }
         },
         {
           "id": "MF.S.1.4",
@@ -5881,7 +6020,52 @@
             "Identify the most frequently occurring value(s)",
             "Interpret the mode as a measure of center"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c",
+          "content": {
+            "explanation": "The mode is the value that appears most often. A data set can have one mode, several modes (bimodal or multimodal when values tie for most frequent), or no mode at all when every value appears equally. The mode is the only measure of center that works for categorical data — you can find the modal favorite color, but not its mean.",
+            "keyFormula": {
+              "label": "Mode",
+              "formula": "\\text{mode} = \\text{value(s) with the highest frequency}",
+              "explanation": "Count appearances; the champion(s) are the mode."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the mode of 4, 7, 4, 2, 7, 4, 9.",
+                "problem": "4, \\; 7, \\; 4, \\; 2, \\; 7, \\; 4, \\; 9",
+                "steps": [
+                  {
+                    "description": "Tally each value: 4 appears 3 times, 7 appears 2 times, 2 and 9 appear once.",
+                    "math": "4 \\to 3 \\text{ times (most)}"
+                  },
+                  {
+                    "description": "The most frequent value is the mode.",
+                    "math": "\\text{mode} = 4"
+                  }
+                ],
+                "finalAnswer": "\\text{mode} = 4"
+              },
+              {
+                "problemDescription": "Find the mode of 5, 5, 6, 7, 7, 8 and of 1, 2, 3, 4.",
+                "problem": "\\{5,5,6,7,7,8\\} \\quad \\text{and} \\quad \\{1,2,3,4\\}",
+                "steps": [
+                  {
+                    "description": "In the first set, 5 and 7 both appear twice — a tie means two modes.",
+                    "math": "\\text{bimodal: } 5 \\text{ and } 7"
+                  },
+                  {
+                    "description": "In the second set every value appears once, so there is no mode.",
+                    "math": "\\text{no mode}"
+                  }
+                ],
+                "finalAnswer": "\\text{5 and 7 (bimodal); none}"
+              }
+            ],
+            "tips": [
+              "Mode = MOST frequent. The word 'mode' shares its root with 'moda' — fashion, what is popular.",
+              "Ties are allowed: report ALL values tied for most frequent.",
+              "For categorical data the mode is your only measure of center — mean and median need numbers."
+            ]
+          }
         },
         {
           "id": "MF.S.2.1",
@@ -5890,7 +6074,56 @@
             "Compute the difference between the maximum and minimum values",
             "Interpret range as a measure of variability"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c",
+          "content": {
+            "explanation": "The range measures spread in the simplest way: maximum minus minimum. A small range means the data huddle together; a large range means they are stretched out. The range uses only the two extreme values, so a single outlier inflates it dramatically — that is both its weakness and a quick way to spot wild values.",
+            "keyFormula": {
+              "label": "Range",
+              "formula": "\\text{range} = \\text{maximum} - \\text{minimum}",
+              "explanation": "One subtraction captures the full width of the data."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the range of the daily temperatures 68, 72, 65, 70, 74, 69 (degrees F).",
+                "problem": "68, \\; 72, \\; 65, \\; 70, \\; 74, \\; 69",
+                "steps": [
+                  {
+                    "description": "Find the maximum and minimum.",
+                    "math": "\\max = 74, \\quad \\min = 65"
+                  },
+                  {
+                    "description": "Subtract.",
+                    "math": "\\text{range} = 74 - 65 = 9^\\circ \\text{F}"
+                  }
+                ],
+                "finalAnswer": "9^\\circ \\text{F}"
+              },
+              {
+                "problemDescription": "Two classes take the same quiz. Class A scores 78, 80, 82, 79, 81; Class B scores 60, 95, 80, 72, 88. Compare their ranges and interpret.",
+                "problem": "A: 78,80,82,79,81 \\quad B: 60,95,80,72,88",
+                "steps": [
+                  {
+                    "description": "Range of A: 82 minus 78.",
+                    "math": "\\text{range}_A = 82 - 78 = 4"
+                  },
+                  {
+                    "description": "Range of B: 95 minus 60.",
+                    "math": "\\text{range}_B = 95 - 60 = 35"
+                  },
+                  {
+                    "description": "Class A is consistent; Class B is widely spread, even though the middles are similar.",
+                    "math": "4 \\ll 35 \\;\\Longrightarrow\\; B \\text{ far more variable}"
+                  }
+                ],
+                "finalAnswer": "4 \\text{ vs } 35 \\text{ — Class B much more spread out}"
+              }
+            ],
+            "tips": [
+              "Range needs only max and min — find those two first, ignore everything else.",
+              "The range has the same units as the data: points, degrees, dollars.",
+              "A huge range with clustered data signals an outlier; check with the IQR for the spread of the middle half."
+            ]
+          }
         },
         {
           "id": "MF.S.2.2",
@@ -5900,7 +6133,68 @@
             "Compute IQR as Q3 - Q1",
             "Interpret IQR as a measure of variability"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c"
+          "standard": "CCSS.MATH.CONTENT.6.SP.B.5c",
+          "content": {
+            "explanation": "Quartiles slice ordered data into four equal parts. Q1 is the median of the lower half, Q3 the median of the upper half, and the interquartile range IQR = Q3 - Q1 measures the spread of the middle 50 percent — the typical band where most data lives. Because it ignores the extremes entirely, the IQR is the outlier-proof partner of the range.",
+            "keyFormula": {
+              "label": "Interquartile range",
+              "formula": "\\mathrm{IQR} = Q_3 - Q_1",
+              "explanation": "Q1 is the median of the lower half; Q3 the median of the upper half. The IQR covers the middle half of the data."
+            },
+            "diagrams": [
+              {
+                "caption": "A box plot: the box spans Q1 to Q3 (the middle 50 percent), whiskers reach the extremes.",
+                "tikz": "\\begin{tikzpicture}[scale=0.85]\n  \\draw[->] (0,0) -- (8.2,0);\n  \\draw (1,0.15) -- (1,-0.15) node[below] {min};\n  \\draw (2.5,0.15) -- (2.5,-0.15) node[below] {Q1};\n  \\draw (4.2,0.15) -- (4.2,-0.15) node[below] {med};\n  \\draw (5.8,0.15) -- (5.8,-0.15) node[below] {Q3};\n  \\draw (7.4,0.15) -- (7.4,-0.15) node[below] {max};\n  \\draw (1,0) -- (2.5,0);\n  \\draw (5.8,0) -- (7.4,0);\n  \\draw (2.5,0.55) rectangle (5.8,0.05);\n  \\draw (4.2,0.05) -- (4.2,0.55);\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"264.956\" height=\"43.697\" viewBox=\"-72 -72 198.717 32.773\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-72.07-58.768h197.857\"/><path fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".32\" d=\"M124.587-60.368c.1.6 1.2 1.5 1.5 1.6-.3.1-1.4 1-1.5 1.6\"/><path fill=\"none\" d=\"M-47.885-62.396v7.255\"/><text x=\"-72.07\" y=\"-58.768\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(15.852 13.84)\">min</text><path fill=\"none\" d=\"M-11.608-62.396v7.255\"/><text x=\"-72.07\" y=\"-58.768\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(54.074 13.994)\">Q1</text><path fill=\"none\" d=\"M29.507-62.396v7.255\"/><text x=\"-72.07\" y=\"-58.768\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(92.41 14.105)\">med</text><path fill=\"none\" d=\"M68.203-62.396v7.255\"/><text x=\"-72.07\" y=\"-58.768\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(133.884 13.994)\">Q3</text><path fill=\"none\" d=\"M106.899-62.396v7.255\"/><text x=\"-72.07\" y=\"-58.768\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(169.663 11.466)\">max</text><path fill=\"none\" d=\"M-47.885-58.768h36.277M68.203-58.768H106.9M-11.608-72.07v12.093h79.811V-72.07ZM29.507-59.977V-72.07\"/></g></svg>",
+                "tikzHash": "0284fb67c6"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find Q1, Q3, and the IQR of 2, 4, 5, 7, 8, 10, 12.",
+                "problem": "2, \\; 4, \\; 5, \\; 7, \\; 8, \\; 10, \\; 12",
+                "steps": [
+                  {
+                    "description": "The median of all seven values is the 4th: 7.",
+                    "math": "\\text{median} = 7"
+                  },
+                  {
+                    "description": "The lower half (2, 4, 5) has median Q1 = 4; the upper half (8, 10, 12) has median Q3 = 10.",
+                    "math": "Q_1 = 4, \\quad Q_3 = 10"
+                  },
+                  {
+                    "description": "Subtract.",
+                    "math": "\\mathrm{IQR} = 10 - 4 = 6"
+                  }
+                ],
+                "finalAnswer": "Q_1 = 4, \\; Q_3 = 10, \\; \\mathrm{IQR} = 6"
+              },
+              {
+                "problemDescription": "Same data but with an outlier appended: 2, 4, 5, 7, 8, 10, 12, 50. Compare range and IQR.",
+                "problem": "2, \\; 4, \\; 5, \\; 7, \\; 8, \\; 10, \\; 12, \\; 50",
+                "steps": [
+                  {
+                    "description": "The range explodes from 10 to 48.",
+                    "math": "\\text{range} = 50 - 2 = 48"
+                  },
+                  {
+                    "description": "But the quartiles barely move: Q1 is the median of 2,4,5,7, which is 4.5, and Q3 is the median of 8,10,12,50, which is 11.",
+                    "math": "Q_1 = 4.5, \\quad Q_3 = 11, \\quad \\mathrm{IQR} = 6.5"
+                  },
+                  {
+                    "description": "Range went 10 to 48; IQR only 6 to 6.5. The IQR shrugs off outliers.",
+                    "math": "\\text{range: } 10 \\to 48 \\qquad \\mathrm{IQR}: 6 \\to 6.5"
+                  }
+                ],
+                "finalAnswer": "\\mathrm{IQR} = 6.5 \\; \\text{(outlier barely matters)}"
+              }
+            ],
+            "tips": [
+              "Order the data, find the median, then find the median of each half — that is the whole algorithm.",
+              "The IQR measures the middle 50 percent; the range measures everything including freak values.",
+              "Outlier fence: values below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR are flagged as outliers."
+            ]
+          }
         },
         {
           "id": "MF.S.3.1",
@@ -5910,7 +6204,56 @@
             "Identify favorable outcomes and total possible outcomes",
             "Calculate simple probabilities"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.SP.C.5"
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.5",
+          "content": {
+            "explanation": "Probability measures how likely an event is, as a number from 0 (impossible) to 1 (certain). For equally likely outcomes, it is a simple fraction: favorable outcomes over total outcomes. A probability of 1/6 on a die means that over many, many rolls, about one-sixth will land that way — it is a long-run pattern, not a promise about the next roll.",
+            "keyFormula": {
+              "label": "Simple probability",
+              "formula": "P(\\text{event}) = \\frac{\\text{favorable outcomes}}{\\text{total possible outcomes}}",
+              "explanation": "Valid when all outcomes are equally likely, like fair dice and fair coins."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A fair six-sided die is rolled once. Find the probability of rolling a 4, and of rolling an even number.",
+                "problem": "P(4) \\quad \\text{and} \\quad P(\\text{even})",
+                "steps": [
+                  {
+                    "description": "One favorable face out of six for the number 4.",
+                    "math": "P(4) = \\frac{1}{6}"
+                  },
+                  {
+                    "description": "The even faces are 2, 4, 6: three favorable out of six.",
+                    "math": "P(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}"
+                  }
+                ],
+                "finalAnswer": "\\frac{1}{6} \\text{ and } \\frac{1}{2}"
+              },
+              {
+                "problemDescription": "A bag holds 3 red, 2 blue, and 5 green marbles. One marble is drawn at random. Find P(blue) and P(not red).",
+                "problem": "P(\\text{blue}), \\; P(\\text{not red}), \\quad 3R, 2B, 5G",
+                "steps": [
+                  {
+                    "description": "Total marbles: 3 + 2 + 5 = 10. Blue: 2 favorable.",
+                    "math": "P(\\text{blue}) = \\frac{2}{10} = \\frac{1}{5}"
+                  },
+                  {
+                    "description": "Not red means blue or green: 2 + 5 = 7 favorable.",
+                    "math": "P(\\text{not red}) = \\frac{7}{10}"
+                  },
+                  {
+                    "description": "Check with the complement: 1 - P(red) = 1 - 3/10.",
+                    "math": "1 - \\frac{3}{10} = \\frac{7}{10} \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\frac{1}{5} \\text{ and } \\frac{7}{10}"
+              }
+            ],
+            "tips": [
+              "Probability lives between 0 and 1 — an answer of 5/4 or -0.2 means an error.",
+              "Always simplify the fraction, and feel free to also state it as a decimal or percent.",
+              "Complement shortcut: P(not A) = 1 - P(A) — often the fastest route."
+            ]
+          }
         },
         {
           "id": "MF.S.3.2",
@@ -5919,7 +6262,52 @@
             "List outcomes in a sample space",
             "Identify events as subsets of a sample space"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.SP.C.5"
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.5",
+          "content": {
+            "explanation": "The sample space is the complete list of everything that CAN happen — for one die it is {1, 2, 3, 4, 5, 6}; for two coins it is {HH, HT, TH, TT}. An event is any subset of the sample space: 'exactly one head' is the event {HT, TH}. Writing the full sample space first turns probability into counting: favorable outcomes are simply the event's elements.",
+            "keyFormula": {
+              "label": "Sample space and event",
+              "formula": "S = \\{\\text{all possible outcomes}\\} \\qquad P(E) = \\frac{n(E)}{n(S)}",
+              "explanation": "An event E is a subset of S; its probability is its size over the total size."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Two fair coins are flipped. List the sample space and find the probability of exactly one head.",
+                "problem": "\\text{two coins: } S = \\, ?",
+                "steps": [
+                  {
+                    "description": "Each coin shows H or T; list all four ordered pairs.",
+                    "math": "S = \\{HH, \\; HT, \\; TH, \\; TT\\}"
+                  },
+                  {
+                    "description": "Exactly one head happens in HT and TH — two of four outcomes.",
+                    "math": "P(\\text{exactly one H}) = \\frac{2}{4} = \\frac{1}{2}"
+                  }
+                ],
+                "finalAnswer": "\\frac{1}{2}"
+              },
+              {
+                "problemDescription": "A spinner has equal sections numbered 1 through 8. Write the sample space, then find P(multiple of 3).",
+                "problem": "S = \\{1, 2, \\ldots, 8\\}",
+                "steps": [
+                  {
+                    "description": "The sample space is the eight numbers.",
+                    "math": "S = \\{1,2,3,4,5,6,7,8\\}, \\; n(S) = 8"
+                  },
+                  {
+                    "description": "Multiples of 3 inside S are 3 and 6 — the event has 2 elements.",
+                    "math": "E = \\{3, 6\\} \\;\\Longrightarrow\\; P(E) = \\frac{2}{8} = \\frac{1}{4}"
+                  }
+                ],
+                "finalAnswer": "\\frac{1}{4}"
+              }
+            ],
+            "tips": [
+              "HT and TH are DIFFERENT outcomes — order matters when you flip two coins or roll two dice.",
+              "If listing is tedious, count systematically: 2 coins give 2 x 2 = 4 outcomes; 2 dice give 6 x 6 = 36.",
+              "The event is a subset: every element of E must come from S."
+            ]
+          }
         },
         {
           "id": "MF.S.3.3",
@@ -5928,7 +6316,60 @@
             "Differentiate between theoretical and experimental probability",
             "Calculate each for simple events"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.SP.C.6"
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.6",
+          "content": {
+            "explanation": "Theoretical probability is what SHOULD happen by the math: 1/6 for each die face. Experimental probability is what DID happen in trials: roll a die 60 times and count. The law of large numbers says the experimental value creeps toward the theoretical one as trials pile up — 10 rolls can look wild, but 10,000 rolls will hug 1/6 closely. A stubborn gap between the two suggests the object is not fair.",
+            "keyFormula": {
+              "label": "Two kinds of probability",
+              "formula": "P_{\\text{theory}} = \\frac{\\text{favorable}}{\\text{total}} \\qquad P_{\\text{exp}} = \\frac{\\text{times it happened}}{\\text{trials run}}",
+              "explanation": "Theory predicts; experiment measures. They converge as trials grow."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A coin is flipped 50 times and lands heads 28 times. Find the experimental and theoretical probabilities of heads.",
+                "problem": "28 \\text{ heads in } 50 \\text{ flips}",
+                "steps": [
+                  {
+                    "description": "Experimental: divide what happened by the trials.",
+                    "math": "P_{\\text{exp}} = \\frac{28}{50} = 0.56"
+                  },
+                  {
+                    "description": "Theoretical: a fair coin gives heads half the time.",
+                    "math": "P_{\\text{theory}} = \\frac{1}{2} = 0.50"
+                  },
+                  {
+                    "description": "0.56 is close to 0.50 — normal wobble for only 50 flips.",
+                    "math": "0.56 \\approx 0.50 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "P_{\\text{exp}} = 0.56, \\; P_{\\text{theory}} = 0.50"
+              },
+              {
+                "problemDescription": "A die is rolled 600 times and the face 6 appears 140 times. Compare with theory and comment on fairness.",
+                "problem": "140 \\text{ sixes in } 600 \\text{ rolls}",
+                "steps": [
+                  {
+                    "description": "Experimental probability of a 6.",
+                    "math": "P_{\\text{exp}} = \\frac{140}{600} \\approx 0.233"
+                  },
+                  {
+                    "description": "Theoretical probability.",
+                    "math": "P_{\\text{theory}} = \\frac{1}{6} \\approx 0.167"
+                  },
+                  {
+                    "description": "With 600 trials, 0.233 sits far above 0.167 — suspicious; the die may be loaded toward 6.",
+                    "math": "0.233 \\gg 0.167 \\;\\Longrightarrow\\; \\text{possibly unfair}"
+                  }
+                ],
+                "finalAnswer": "0.233 \\text{ vs } 0.167 \\text{ — the die looks loaded}"
+              }
+            ],
+            "tips": [
+              "Small samples lie: 7 heads in 10 flips proves nothing; 700 in 1000 would.",
+              "Law of large numbers: more trials, closer to theory — guaranteed by math, not luck.",
+              "Casinos and insurers live on this: individual outcomes are uncertain, long-run averages are not."
+            ]
+          }
         },
         {
           "id": "MF.S.3.4",
@@ -5936,7 +6377,56 @@
           "skills": [
             "Use relative frequency to predict the approximate probability of future events"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.SP.C.7"
+          "standard": "CCSS.MATH.CONTENT.7.SP.C.7",
+          "content": {
+            "explanation": "Probability turns into prediction by scaling: expected count = probability times number of trials. If a free throw has probability 0.7, a player taking 200 shots should make about 140. The same logic works from data: use the observed relative frequency as the probability estimate, then multiply by future trials. Predictions are expectations, not guarantees — actual counts wobble around them.",
+            "keyFormula": {
+              "label": "Expected count",
+              "formula": "\\text{expected count} = P(\\text{event}) \\times \\text{number of trials}",
+              "explanation": "Scale the probability up to the number of future trials; use relative frequency when theory is unavailable."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "The probability of rain on any April day is estimated at 0.3. About how many rainy days should a 30-day April expect?",
+                "problem": "P(\\text{rain}) = 0.3, \\quad n = 30",
+                "steps": [
+                  {
+                    "description": "Multiply the probability by the number of days.",
+                    "math": "0.3 \\times 30 = 9"
+                  },
+                  {
+                    "description": "Expect about 9 rainy days — not exactly 9, but in that neighborhood.",
+                    "math": "\\text{expect} \\approx 9 \\text{ rainy days}"
+                  }
+                ],
+                "finalAnswer": "\\approx 9 \\text{ rainy days}"
+              },
+              {
+                "problemDescription": "A quality inspector tested 400 bulbs and found 12 defective. Predict how many defectives to expect in a shipment of 10,000 bulbs.",
+                "problem": "12 \\text{ defective in } 400; \\;\\; \\text{predict for } 10{,}000",
+                "steps": [
+                  {
+                    "description": "Use the relative frequency as the probability estimate.",
+                    "math": "P(\\text{defective}) = \\frac{12}{400} = 0.03"
+                  },
+                  {
+                    "description": "Scale up to the shipment.",
+                    "math": "0.03 \\times 10{,}000 = 300"
+                  },
+                  {
+                    "description": "Expect roughly 300 defective bulbs — an estimate, not a guarantee.",
+                    "math": "\\approx 300 \\text{ bulbs}"
+                  }
+                ],
+                "finalAnswer": "\\approx 300 \\text{ defective bulbs}"
+              }
+            ],
+            "tips": [
+              "Prediction = probability x trials. Memorize that one line.",
+              "Relative frequency from data is your best probability estimate when no theory exists.",
+              "Expected counts need not be whole: expecting 9.3 rainy days is fine — it is an average, not a quota."
+            ]
+          }
         }
       ]
     }
