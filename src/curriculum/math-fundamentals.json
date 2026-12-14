@@ -4688,7 +4688,52 @@
             "Identify elements of a set",
             "Use roster notation and set-builder notation"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "A set is a well-defined collection of distinct objects, called elements. Sets are written with curly braces in roster notation — the elements listed out, like V = {a, e, i, o, u} — or in set-builder notation, which describes the membership rule, like {x | x is a vowel}, read 'the set of all x such that x is a vowel'. Order and repetition never matter: {1, 2, 2, 3} is the same set as {1, 2, 3}.",
+            "keyFormula": {
+              "label": "Membership notation",
+              "formula": "a \\in A \\; \\text{means 'a is an element of A'} \\qquad b \\notin A \\; \\text{means 'b is not'}",
+              "explanation": "The ∈ symbol tests membership: 3 ∈ {1, 2, 3} is true; 5 ∈ {1, 2, 3} is false."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Write the set of whole numbers less than 6 in roster notation, then decide whether 4 and 7 belong to it.",
+                "problem": "W = \\{x \\mid x \\text{ is a whole number}, \\; x < 6\\}",
+                "steps": [
+                  {
+                    "description": "Whole numbers start at 0. List every whole number below 6.",
+                    "math": "W = \\{0, 1, 2, 3, 4, 5\\}"
+                  },
+                  {
+                    "description": "4 is in the list; 7 is not.",
+                    "math": "4 \\in W \\qquad 7 \\notin W"
+                  }
+                ],
+                "finalAnswer": "W = \\{0,1,2,3,4,5\\}, \\; 4 \\in W, \\; 7 \\notin W"
+              },
+              {
+                "problemDescription": "Translate the roster set P = {2, 3, 5, 7} into a set-builder description.",
+                "problem": "P = \\{2, 3, 5, 7\\}",
+                "steps": [
+                  {
+                    "description": "Notice what the elements share: they are exactly the prime numbers below 10.",
+                    "math": "\\text{elements are the primes} < 10"
+                  },
+                  {
+                    "description": "Write the rule in set-builder notation.",
+                    "math": "P = \\{x \\mid x \\text{ is prime and } x < 10\\}"
+                  }
+                ],
+                "finalAnswer": "P = \\{x \\mid x \\text{ is prime}, \\; x < 10\\}"
+              }
+            ],
+            "tips": [
+              "Sets ignore order and duplicates: {3, 1, 2} and {1, 2, 2, 3} are the same set.",
+              "Roster notation lists; set-builder notation describes. Use roster for small finite sets, builder for rules.",
+              "Well-defined means no opinion allowed: 'the set of tall people' is not a set, but 'people over 180 cm' is."
+            ]
+          }
         },
         {
           "id": "MF.SETS.1.2",
@@ -4698,7 +4743,60 @@
             "Identify subsets of a given set",
             "Determine the number of subsets"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "Set A is a subset of B when every element of A also belongs to B — written A ⊆ B. It is a proper subset when B additionally has at least one element A lacks — written A ⊂ B. Counting subsets follows a beautiful pattern: a set with n elements has exactly 2^n subsets, because each element independently chooses to be in or out.",
+            "keyFormula": {
+              "label": "Subsets and their count",
+              "formula": "A \\subseteq B \\; \\text{(subset)} \\qquad A \\subset B \\; \\text{(proper subset)} \\qquad \\text{subsets of an } n\\text{-element set} = 2^n",
+              "explanation": "Every set is a subset of itself and the empty set is a subset of every set; proper subsets exclude the set itself."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "List all subsets of {1, 2} and verify the 2^n count.",
+                "problem": "A = \\{1, 2\\}",
+                "steps": [
+                  {
+                    "description": "Each element is either in or out — four combinations.",
+                    "math": "\\varnothing, \\; \\{1\\}, \\; \\{2\\}, \\; \\{1, 2\\}"
+                  },
+                  {
+                    "description": "Count check: with n = 2 elements there should be 2^2 = 4 subsets.",
+                    "math": "2^2 = 4 \\checkmark"
+                  },
+                  {
+                    "description": "Of these, the proper subsets exclude the set itself.",
+                    "math": "\\text{proper: } \\varnothing, \\{1\\}, \\{2\\}"
+                  }
+                ],
+                "finalAnswer": "4 \\text{ subsets, } 3 \\text{ of them proper}"
+              },
+              {
+                "problemDescription": "Given A = {a, b} and B = {a, b, c}, decide between subset and proper subset, and count the subsets of B.",
+                "problem": "A = \\{a, b\\}, \\quad B = \\{a, b, c\\}",
+                "steps": [
+                  {
+                    "description": "Every element of A (both a and b) is in B, so A is a subset.",
+                    "math": "A \\subseteq B"
+                  },
+                  {
+                    "description": "B has an extra element c that A lacks, so A is a proper subset.",
+                    "math": "A \\subset B"
+                  },
+                  {
+                    "description": "B has 3 elements, so it has 2^3 subsets.",
+                    "math": "2^3 = 8 \\text{ subsets}"
+                  }
+                ],
+                "finalAnswer": "A \\subset B, \\quad B \\text{ has } 8 \\text{ subsets}"
+              }
+            ],
+            "tips": [
+              "The empty set is a subset of EVERY set — there is no element of ∅ that could fail the test.",
+              "2^n counts ALL subsets including the empty set and the set itself; proper subsets number 2^n - 1.",
+              "Compare with membership: 2 ∈ {1,2,3} talks about an element; {2} ⊆ {1,2,3} talks about a set."
+            ]
+          }
         },
         {
           "id": "MF.SETS.1.3",
@@ -4708,7 +4806,56 @@
             "Define empty set (∅ or {})",
             "Identify universal and empty sets in context"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "The universal set U is the pool of everything under consideration — the context. If we talk about digits, U might be {0,1,...,9}; if about students in a school, U is all enrolled students. The empty set ∅ (also written {}) contains nothing at all: it is the set of solutions to an impossible condition, like even primes greater than 2. Every operation with sets happens relative to a chosen universal set.",
+            "keyFormula": {
+              "label": "Universal and empty sets",
+              "formula": "U = \\text{everything in context} \\qquad \\varnothing = \\{ \\} = \\text{nothing}",
+              "explanation": "∅ has zero elements; note that {∅} is a set CONTAINING the empty set, so it has one element."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Let U be the digits 0 through 9. Describe the set of digits greater than 12.",
+                "problem": "U = \\{0,1,2,3,4,5,6,7,8,9\\}, \\quad A = \\{x \\in U \\mid x > 12\\}",
+                "steps": [
+                  {
+                    "description": "No digit is greater than 12 — the condition is impossible inside U.",
+                    "math": "A = \\varnothing"
+                  },
+                  {
+                    "description": "The empty set is still a valid set, and it is a subset of U.",
+                    "math": "\\varnothing \\subseteq U"
+                  }
+                ],
+                "finalAnswer": "A = \\varnothing"
+              },
+              {
+                "problemDescription": "Distinguish ∅, {0}, and {∅}: how many elements does each have?",
+                "problem": "\\varnothing, \\quad \\{0\\}, \\quad \\{\\varnothing\\}",
+                "steps": [
+                  {
+                    "description": "The empty set holds nothing.",
+                    "math": "n(\\varnothing) = 0"
+                  },
+                  {
+                    "description": "The set {0} holds one element: the number zero.",
+                    "math": "n(\\{0\\}) = 1"
+                  },
+                  {
+                    "description": "The set {∅} holds one element: the empty set itself.",
+                    "math": "n(\\{\\varnothing\\}) = 1"
+                  }
+                ],
+                "finalAnswer": "0, \\; 1, \\; \\text{and } 1 \\text{ element respectively}"
+              }
+            ],
+            "tips": [
+              "∅ and {∅} are different: the first has zero elements, the second has one.",
+              "The universal set changes with context — always ask 'everything of what kind?'",
+              "0 is a number; ∅ is a set. Writing ∅ = {0} is a classic mistake."
+            ]
+          }
         },
         {
           "id": "MF.SETS.2.1",
@@ -4718,7 +4865,60 @@
             "Find the union of given sets",
             "Represent union using Venn diagrams"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "The union of two sets gathers everything that belongs to either one — or both. A ∪ B contains every element that is in A, in B, or in both, listed once. Think of merging two guest lists: anyone on either list is invited, and duplicates get one invitation. The word OR is the union's signal.",
+            "keyFormula": {
+              "label": "Union",
+              "formula": "A \\cup B = \\{x \\mid x \\in A \\text{ or } x \\in B\\}",
+              "explanation": "In A, in B, or in both — every element qualifies, duplicates counted once."
+            },
+            "diagrams": [
+              {
+                "caption": "The union shades both circles completely: anything in A, in B, or in both.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\fill[gray!35] (-0.7,0) circle (1.3);\n  \\fill[gray!35] (0.7,0) circle (1.3);\n  \\draw (-0.7,0) circle (1.3);\n  \\draw (0.7,0) circle (1.3);\n  \\node at (-1.3,0.9) {A};\n  \\node at (1.3,0.9) {B};\n  \\node at (0,-1.8) {A union B};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"137.106\" height=\"115.11\" viewBox=\"-72 -72 102.829 86.332\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#d3d3d3\" stroke=\"none\" d=\"M-5.49-38.78c0-18.386-14.905-33.29-33.29-33.29-18.386 0-33.29 14.904-33.29 33.29S-57.166-5.49-38.78-5.49-5.49-20.396-5.49-38.78m-33.29 0\"/><path fill=\"#d3d3d3\" stroke=\"none\" d=\"M30.36-38.78c0-18.386-14.905-33.29-33.29-33.29-18.386 0-33.29 14.904-33.29 33.29S-21.316-5.49-2.93-5.49s33.29-14.905 33.29-33.29m-33.29 0\"/><path fill=\"none\" d=\"M-5.49-38.78c0-18.386-14.905-33.29-33.29-33.29-18.386 0-33.29 14.904-33.29 33.29S-57.166-5.49-38.78-5.49-5.49-20.396-5.49-38.78Zm-33.29 0\"/><path fill=\"none\" d=\"M30.36-38.78c0-18.386-14.905-33.29-33.29-33.29-18.386 0-33.29 14.904-33.29 33.29S-21.316-5.49-2.93-5.49s33.29-14.905 33.29-33.29Zm-33.29 0\"/><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-37.04 -19.63)\">A</text><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(29.748 -19.63)\">B</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-20.855\" y=\"-38.78\" transform=\"translate(-22.847 49.51)\">A</text><text x=\"-10.022\" y=\"-38.78\" transform=\"translate(-22.847 49.51)\">union</text><text x=\"17.756\" y=\"-38.78\" transform=\"translate(-22.847 49.51)\">B</text></g></g></svg>",
+                "tikzHash": "ffab48e0b0"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find the union of A = {1, 2, 3, 4} and B = {3, 4, 5, 6}.",
+                "problem": "A \\cup B, \\quad A = \\{1,2,3,4\\}, \\; B = \\{3,4,5,6\\}",
+                "steps": [
+                  {
+                    "description": "Start with everything in A.",
+                    "math": "\\{1, 2, 3, 4\\}"
+                  },
+                  {
+                    "description": "Add elements of B not already listed: 5 and 6 (the 3 and 4 are duplicates).",
+                    "math": "A \\cup B = \\{1, 2, 3, 4, 5, 6\\}"
+                  }
+                ],
+                "finalAnswer": "\\{1, 2, 3, 4, 5, 6\\}"
+              },
+              {
+                "problemDescription": "At a club fair, 12 students signed up for chess, 9 for robotics, and 4 signed up for both. Write a union statement for total signups.",
+                "problem": "n(C) = 12, \\; n(R) = 9, \\; n(C \\cap R) = 4",
+                "steps": [
+                  {
+                    "description": "The union counts everyone in either club, but the 4 double-signups must not be counted twice.",
+                    "math": "n(C \\cup R) = 12 + 9 - 4"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "n(C \\cup R) = 17"
+                  }
+                ],
+                "finalAnswer": "17 \\text{ students}"
+              }
+            ],
+            "tips": [
+              "Union = OR = everything from both sets, duplicates listed once.",
+              "Simply adding sizes overcounts the overlap; subtract it once (see the cardinality formula).",
+              "If one set is inside the other, the union is just the bigger set: A ⊆ B means A ∪ B = B."
+            ]
+          }
         },
         {
           "id": "MF.SETS.2.2",
@@ -4728,7 +4928,60 @@
             "Find the intersection of given sets",
             "Represent intersection using Venn diagrams"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "The intersection of two sets keeps only what they share. A ∩ B contains exactly the elements that are in A AND in B at the same time. On a Venn diagram it is the lens-shaped overlap. If the sets share nothing, the intersection is the empty set and the sets are called disjoint. The word AND is the intersection's signal.",
+            "keyFormula": {
+              "label": "Intersection",
+              "formula": "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}",
+              "explanation": "Only elements present in BOTH sets survive; disjoint sets have A ∩ B = ∅."
+            },
+            "diagrams": [
+              {
+                "caption": "The intersection shades only the overlap: elements in both A and B.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\draw[fill=gray!12] (-0.7,0) circle (1.3);\n  \\draw[fill=gray!12] (0.7,0) circle (1.3);\n  \\begin{scope}\n    \\clip (-0.7,0) circle (1.3);\n    \\fill[gray!60] (0.7,0) circle (1.3);\n  \\end{scope}\n  \\draw (-0.7,0) circle (1.3);\n  \\draw (0.7,0) circle (1.3);\n  \\node at (-1.3,0.9) {A};\n  \\node at (1.3,0.9) {B};\n  \\node at (0,-1.8) {A intersect B};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"137.106\" height=\"115.11\" viewBox=\"-72 -72 102.829 86.332\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\" transform=\"matrix(1 0 0 -1 -20.855 -38.78)\"><path fill=\"#f0f0f0\" d=\"M15.365 0c0 18.386-14.904 33.29-33.29 33.29S-51.215 18.386-51.215 0s14.904-33.29 33.29-33.29S15.365-18.386 15.365 0Zm-33.29 0\"/><path fill=\"#f0f0f0\" d=\"M51.215 0c0 18.386-14.904 33.29-33.29 33.29S-15.365 18.386-15.365 0-.46-33.29 17.925-33.29 51.215-18.386 51.215 0Zm-33.29 0\"/><clipPath id=\"pgfe39d3386b3af765fb9520e4169d23735cp1\"><path d=\"M15.365 0c0 18.386-14.904 33.29-33.29 33.29S-51.215 18.386-51.215 0s14.904-33.29 33.29-33.29S15.365-18.386 15.365 0Zm-33.29 0\"/></clipPath><g clip-path=\"url(#pgfe39d3386b3af765fb9520e4169d23735cp1)\"><path fill=\"#b3b3b3\" stroke=\"none\" d=\"M51.215 0c0 18.386-14.904 33.29-33.29 33.29S-15.365 18.386-15.365 0-.46-33.29 17.925-33.29 51.215-18.386 51.215 0m-33.29 0\"/></g><path fill=\"none\" d=\"M15.365 0c0 18.386-14.904 33.29-33.29 33.29S-51.215 18.386-51.215 0s14.904-33.29 33.29-33.29S15.365-18.386 15.365 0Zm-33.29 0\"/><path fill=\"none\" d=\"M51.215 0c0 18.386-14.904 33.29-33.29 33.29S-15.365 18.386-15.365 0-.46-33.29 17.925-33.29 51.215-18.386 51.215 0Zm-33.29 0\"/><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"matrix(1 0 0 -1 -16.184 -19.15)\">A</text><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"matrix(1 0 0 -1 50.603 -19.15)\">B</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-20.855\" y=\"-38.78\" transform=\"matrix(1 0 0 -1 -8.283 -88.29)\">A</text><text x=\"-10.022\" y=\"-38.78\" transform=\"matrix(1 0 0 -1 -8.283 -88.29)\">in</text><text x=\"-1.967\" y=\"-38.78\" transform=\"matrix(1 0 0 -1 -8.283 -88.29)\">tersect</text><text x=\"30.339\" y=\"-38.78\" transform=\"matrix(1 0 0 -1 -8.283 -88.29)\">B</text></g></g></svg>",
+                "tikzHash": "e700640610"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find the intersection of A = {1, 2, 3, 4} and B = {3, 4, 5, 6}.",
+                "problem": "A \\cap B, \\quad A = \\{1,2,3,4\\}, \\; B = \\{3,4,5,6\\}",
+                "steps": [
+                  {
+                    "description": "Check each element of A: is it also in B? Only 3 and 4 qualify.",
+                    "math": "3 \\in B \\checkmark \\quad 4 \\in B \\checkmark"
+                  },
+                  {
+                    "description": "Collect the shared elements.",
+                    "math": "A \\cap B = \\{3, 4\\}"
+                  }
+                ],
+                "finalAnswer": "\\{3, 4\\}"
+              },
+              {
+                "problemDescription": "Let E = {2, 4, 6, 8} (even digits under 10) and P = {2, 3, 5, 7} (prime digits). Find E ∩ P and interpret it.",
+                "problem": "E \\cap P",
+                "steps": [
+                  {
+                    "description": "Which numbers are both even AND prime? Only 2.",
+                    "math": "E \\cap P = \\{2\\}"
+                  },
+                  {
+                    "description": "This matches a famous fact: 2 is the only even prime.",
+                    "math": "2 \\text{ is the only even prime}"
+                  }
+                ],
+                "finalAnswer": "\\{2\\}"
+              }
+            ],
+            "tips": [
+              "Intersection = AND = only the shared elements.",
+              "No overlap means the intersection is ∅ and the sets are disjoint.",
+              "Memory hook: ∩ looks like a bridge only the common elements can cross; ∪ is a cup holding everything."
+            ]
+          }
         },
         {
           "id": "MF.SETS.2.3",
@@ -4737,7 +4990,56 @@
             "Define the complement of a set",
             "Find the complement of a set within a universal set"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "The complement of a set A is everything in the universal set that A leaves out — written A' or A^c. Complements are always relative to a universal set: the complement of {even digits} inside the digits is the odd digits, but inside all integers it would also include 11, -3, and every other non-even-digit integer. A set and its complement never overlap and together fill U.",
+            "keyFormula": {
+              "label": "Complement",
+              "formula": "A' = \\{x \\in U \\mid x \\notin A\\} \\qquad A \\cup A' = U \\qquad A \\cap A' = \\varnothing",
+              "explanation": "Everything in U but not in A; A and A' are disjoint and cover the universal set."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Let U = {1,2,...,10} and A = {2, 4, 6, 8, 10}. Find the complement of A.",
+                "problem": "A', \\quad U = \\{1,\\ldots,10\\}, \\; A = \\{2,4,6,8,10\\}",
+                "steps": [
+                  {
+                    "description": "Go through U and keep everything A does not contain.",
+                    "math": "1, 3, 5, 7, 9 \\notin A"
+                  },
+                  {
+                    "description": "Collect those elements.",
+                    "math": "A' = \\{1, 3, 5, 7, 9\\}"
+                  },
+                  {
+                    "description": "Sanity check: A and A' are disjoint and together give all of U.",
+                    "math": "A \\cup A' = U \\checkmark"
+                  }
+                ],
+                "finalAnswer": "A' = \\{1,3,5,7,9\\}"
+              },
+              {
+                "problemDescription": "In a class of 30 students (the universal set), 18 play a sport. How many do not, and what set is that?",
+                "problem": "n(U) = 30, \\quad n(S) = 18",
+                "steps": [
+                  {
+                    "description": "The students who do not play a sport form the complement S'.",
+                    "math": "n(S') = n(U) - n(S)"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "n(S') = 30 - 18 = 12"
+                  }
+                ],
+                "finalAnswer": "12 \\text{ students, forming } S'"
+              }
+            ],
+            "tips": [
+              "Complement = NOT = everything in U outside the set.",
+              "Double complement returns the original: (A')' = A.",
+              "Counting shortcut: n(A') = n(U) - n(A) — often much faster than listing."
+            ]
+          }
         },
         {
           "id": "MF.SETS.3.1",
@@ -4746,7 +5048,64 @@
             "Draw and label Venn diagrams for two or three sets",
             "Shade regions to represent unions, intersections, and complements"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "A Venn diagram draws sets as overlapping circles inside a rectangle labeled U, the universal set. Each region answers one yes/no combination: inside A only, inside both, inside B only, or outside both. Shading a region is how you picture an operation: shade everything for a union, only the lens for an intersection, everything outside a circle for a complement. Diagrams turn abstract set statements into something you can see and count.",
+            "keyFormula": {
+              "label": "Regions of a two-set diagram",
+              "formula": "\\text{A only} = A \\cap B' \\qquad \\text{both} = A \\cap B \\qquad \\text{B only} = B \\cap A' \\qquad \\text{outside} = (A \\cup B)'",
+              "explanation": "Four regions cover every possibility for two sets; three sets make eight regions."
+            },
+            "diagrams": [
+              {
+                "caption": "A two-set Venn diagram has four regions: A only, both, B only, and outside both.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\draw (-2.6,-1.9) rectangle (2.6,1.9);\n  \\node at (2.3,1.6) {U};\n  \\draw (-0.7,0) circle (1.3);\n  \\draw (0.7,0) circle (1.3);\n  \\node at (-1.3,0.9) {A};\n  \\node at (1.3,0.9) {B};\n  \\node at (-1.1,-0.2) {A only};\n  \\node at (1.1,-0.2) {B only};\n  \\node at (0,-0.2) {both};\n  \\node at (0,-1.65) {outside};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"178.078\" height=\"130.548\" viewBox=\"-72 -72 133.558 97.911\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-72.07 25.237V-72.07H61.088v97.307ZM61.088-72.07\"/><text x=\"-5.491\" y=\"-23.416\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(55.147 -37.555)\">U</text><path fill=\"none\" d=\"M9.874-23.416c0-18.386-14.904-33.29-33.29-33.29s-33.29 14.904-33.29 33.29 14.905 33.29 33.29 33.29c18.386 0 33.29-14.905 33.29-33.29Zm-33.29 0\"/><path fill=\"none\" d=\"M45.724-23.416c0-18.386-14.904-33.29-33.29-33.29s-33.29 14.904-33.29 33.29 14.905 33.29 33.29 33.29c18.386 0 33.29-14.905 33.29-33.29Zm-33.29 0\"/><text x=\"-5.491\" y=\"-23.416\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-37.04 -19.63)\">A</text><text x=\"-5.491\" y=\"-23.416\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(29.748 -19.63)\">B</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-5.491\" y=\"-23.416\" transform=\"translate(-42.89 7.621)\">A</text><text x=\"5.342\" y=\"-23.416\" transform=\"translate(-42.89 7.621)\">only</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-5.491\" y=\"-23.416\" transform=\"translate(13.654 7.621)\">B</text><text x=\"4.926\" y=\"-23.416\" transform=\"translate(13.654 7.621)\">only</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-5.491\" y=\"-23.416\" transform=\"translate(-10.139 8.594)\">b</text><text x=\".342\" y=\"-23.416\" transform=\"translate(-10.139 8.594)\">oth</text></g><text x=\"-5.491\" y=\"-23.416\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-15.583 45.724)\">outside</text></g></svg>",
+                "tikzHash": "0bd924c61f"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Place U = {1,...,8}, A = {1,2,3,4}, B = {3,4,5,6} into the four regions of a Venn diagram.",
+                "problem": "U = \\{1..8\\}, \\; A = \\{1,2,3,4\\}, \\; B = \\{3,4,5,6\\}",
+                "steps": [
+                  {
+                    "description": "The overlap holds the shared elements.",
+                    "math": "A \\cap B = \\{3, 4\\} \\; \\text{(both)}"
+                  },
+                  {
+                    "description": "Elements only in A and only in B fill the outer crescents.",
+                    "math": "\\text{A only} = \\{1,2\\}, \\quad \\text{B only} = \\{5,6\\}"
+                  },
+                  {
+                    "description": "Whatever remains of U sits outside both circles.",
+                    "math": "\\text{outside} = \\{7, 8\\}"
+                  }
+                ],
+                "finalAnswer": "\\{1,2\\} \\mid \\{3,4\\} \\mid \\{5,6\\} \\mid \\text{outside } \\{7,8\\}"
+              },
+              {
+                "problemDescription": "Describe in words what region the shading (A ∪ B)' represents.",
+                "problem": "(A \\cup B)'",
+                "steps": [
+                  {
+                    "description": "A ∪ B is everything inside either circle.",
+                    "math": "A \\cup B = \\text{inside A or B}"
+                  },
+                  {
+                    "description": "The complement flips it: everything OUTSIDE both circles but still in U.",
+                    "math": "(A \\cup B)' = \\text{outside both circles}"
+                  }
+                ],
+                "finalAnswer": "\\text{elements in neither A nor B}"
+              }
+            ],
+            "tips": [
+              "Draw the rectangle first and label it U — regions outside the circles still belong to the diagram.",
+              "To shade a compound operation, build it in stages: shade A, then B, then keep or flip as the symbols demand.",
+              "Three overlapping circles make 8 regions; always place the center (all three) first when filling in numbers."
+            ]
+          }
         },
         {
           "id": "MF.SETS.4.1",
@@ -4755,7 +5114,52 @@
             "Define cardinality",
             "Find the number of elements in a finite set"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "The cardinality of a finite set is simply how many elements it contains, written n(A) or |A|. Duplicates do not count, because sets store each element once: n({1, 2, 2, 3}) = 3, not 4. The empty set has cardinality 0. Cardinality is the bridge from set language to counting problems.",
+            "keyFormula": {
+              "label": "Cardinality",
+              "formula": "n(A) = \\text{number of distinct elements of } A \\qquad n(\\varnothing) = 0",
+              "explanation": "Count each element once, no matter how many times it was written."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the cardinality of A = {2, 4, 4, 6, 8, 8, 8} and of the empty set.",
+                "problem": "n(A), \\quad A = \\{2,4,4,6,8,8,8\\}",
+                "steps": [
+                  {
+                    "description": "Sets ignore repeats: A really equals {2, 4, 6, 8}.",
+                    "math": "A = \\{2, 4, 6, 8\\}"
+                  },
+                  {
+                    "description": "Count the distinct elements.",
+                    "math": "n(A) = 4, \\qquad n(\\varnothing) = 0"
+                  }
+                ],
+                "finalAnswer": "n(A) = 4"
+              },
+              {
+                "problemDescription": "Let V be the set of vowels in the word MATHEMATICS. Find n(V).",
+                "problem": "V = \\{\\text{vowels of MATHEMATICS}\\}",
+                "steps": [
+                  {
+                    "description": "The vowels appearing are A, E, I — each stored once even though A repeats in the word.",
+                    "math": "V = \\{A, E, I\\}"
+                  },
+                  {
+                    "description": "Count the distinct vowels.",
+                    "math": "n(V) = 3"
+                  }
+                ],
+                "finalAnswer": "n(V) = 3"
+              }
+            ],
+            "tips": [
+              "Cardinality counts DISTINCT elements — rewrite the set without duplicates first.",
+              "n(∅) = 0 but n({∅}) = 1: a bag containing an empty bag is not empty.",
+              "Cardinality of a union is NOT just n(A) + n(B) when the sets overlap — see the next lesson."
+            ]
+          }
         },
         {
           "id": "MF.SETS.4.2",
@@ -4763,7 +5167,68 @@
           "skills": [
             "Use the formula n(A ∪ B) = n(A) + n(B) - n(A ∩ B) to solve problems"
           ],
-          "standard": "CCSS.MATH.CONTENT.S-CP.A.1"
+          "standard": "CCSS.MATH.CONTENT.S-CP.A.1",
+          "content": {
+            "explanation": "The inclusion-exclusion principle counts a union correctly: add the two set sizes, then subtract the overlap, because those elements were counted twice. This single formula solves most two-group survey problems: how many take French or Spanish, own a cat or a dog, play soccer or basketball. Rearranged, it also finds a missing overlap or a missing group size.",
+            "keyFormula": {
+              "label": "Inclusion-exclusion (two sets)",
+              "formula": "n(A \\cup B) = n(A) + n(B) - n(A \\cap B)",
+              "explanation": "The overlap is in both counts, so subtract it once to count it exactly once."
+            },
+            "diagrams": [
+              {
+                "caption": "Adding n(A) + n(B) counts the overlap twice; subtracting it once fixes the total.",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\draw[fill=gray!25] (-0.7,0) circle (1.3);\n  \\draw[fill=gray!25] (0.7,0) circle (1.3);\n  \\node at (-1.3,0.9) {A};\n  \\node at (1.3,0.9) {B};\n  \\node at (-1.1,-0.2) {x1};\n  \\node at (0,-0.2) {x2};\n  \\node at (1.1,-0.2) {x2};\n  \\node at (0,-1.8) {overlap counted twice};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"137.106\" height=\"116.48\" viewBox=\"-72 -72 102.829 87.36\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"#e0e0e0\" d=\"M-5.49-38.78c0-18.386-14.905-33.29-33.29-33.29-18.386 0-33.29 14.904-33.29 33.29S-57.166-5.49-38.78-5.49-5.49-20.396-5.49-38.78Zm-33.29 0\"/><path fill=\"#e0e0e0\" d=\"M30.36-38.78c0-18.386-14.905-33.29-33.29-33.29-18.386 0-33.29 14.904-33.29 33.29S-21.316-5.49-2.93-5.49s33.29-14.905 33.29-33.29Zm-33.29 0\"/><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-37.04 -19.63)\">A</text><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(29.748 -19.63)\">B</text><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-33.307 8.344)\">x1</text><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-5.139 8.344)\">x2</text><text x=\"-20.855\" y=\"-38.78\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(23.03 8.344)\">x2</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-20.855\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">o</text><text x=\"-16.133\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">v</text><text x=\"-11.133\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">erlap</text><text x=\"13.895\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">coun</text><text x=\"34.172\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">ted</text><text x=\"51.395\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">t</text><text x=\"55.006\" y=\"-38.78\" transform=\"translate(-47.375 48.593)\">wice</text></g></g></svg>",
+                "tikzHash": "1b61fc849f"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "In a class, 15 students study French, 12 study Spanish, and 5 study both. How many study at least one of the two languages?",
+                "problem": "n(F) = 15, \\; n(S) = 12, \\; n(F \\cap S) = 5",
+                "steps": [
+                  {
+                    "description": "Apply inclusion-exclusion.",
+                    "math": "n(F \\cup S) = 15 + 12 - 5"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "n(F \\cup S) = 22"
+                  },
+                  {
+                    "description": "Check by regions: only French 10, both 5, only Spanish 7; total 10 + 5 + 7 = 22.",
+                    "math": "10 + 5 + 7 = 22 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "22 \\text{ students}"
+              },
+              {
+                "problemDescription": "Of 40 students, 25 play soccer and 18 play basketball. If 8 play neither, how many play both sports?",
+                "problem": "n(U) = 40, \\; n(S) = 25, \\; n(B) = 18, \\; n(\\text{neither}) = 8",
+                "steps": [
+                  {
+                    "description": "Students playing at least one sport: total minus neither.",
+                    "math": "n(S \\cup B) = 40 - 8 = 32"
+                  },
+                  {
+                    "description": "Plug into inclusion-exclusion with the overlap unknown.",
+                    "math": "32 = 25 + 18 - n(S \\cap B)"
+                  },
+                  {
+                    "description": "Solve: 25 + 18 = 43, and 43 - 32 = 11.",
+                    "math": "n(S \\cap B) = 11"
+                  }
+                ],
+                "finalAnswer": "11 \\text{ students play both}"
+              }
+            ],
+            "tips": [
+              "At least one means the union; both means the intersection; neither means the complement of the union.",
+              "Neither is given? Find the union first with n(U) - n(neither), then solve for the overlap.",
+              "Region check: only-A + both + only-B must equal the union — always verify with a quick sum."
+            ]
+          }
         }
       ]
     },
