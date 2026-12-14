@@ -5242,7 +5242,52 @@
             "Define perimeter",
             "Calculate perimeter of squares, rectangles, and triangles"
           ],
-          "standard": "CCSS.MATH.CONTENT.3.MD.D.8"
+          "standard": "CCSS.MATH.CONTENT.3.MD.D.8",
+          "content": {
+            "explanation": "Perimeter is the total distance around a shape — the length of a fence enclosing it. For any polygon, add up all the side lengths. Shortcuts follow from symmetry: a rectangle has two pairs of equal sides, so P = 2l + 2w, and a square has four equal sides, so P = 4s. Perimeter is measured in plain units (cm, ft) — not square units.",
+            "keyFormula": {
+              "label": "Perimeter formulas",
+              "formula": "P_{\\text{rectangle}} = 2l + 2w \\qquad P_{\\text{square}} = 4s \\qquad P_{\\text{triangle}} = a + b + c",
+              "explanation": "Add every side; use the shortcuts when sides repeat."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the perimeter of a rectangle with length 9 cm and width 4 cm.",
+                "problem": "l = 9 \\text{ cm}, \\quad w = 4 \\text{ cm}",
+                "steps": [
+                  {
+                    "description": "Apply the rectangle formula.",
+                    "math": "P = 2l + 2w = 2(9) + 2(4)"
+                  },
+                  {
+                    "description": "Compute each product, then add.",
+                    "math": "P = 18 + 8 = 26 \\text{ cm}"
+                  }
+                ],
+                "finalAnswer": "26 \\text{ cm}"
+              },
+              {
+                "problemDescription": "A triangle has sides 5 m, 7 m, and 9 m. A square has the same perimeter as the triangle. Find the square's side length.",
+                "problem": "a = 5, \\; b = 7, \\; c = 9 \\quad \\text{and} \\quad P_{\\text{square}} = P_{\\text{triangle}}",
+                "steps": [
+                  {
+                    "description": "Add the triangle's sides.",
+                    "math": "P = 5 + 7 + 9 = 21 \\text{ m}"
+                  },
+                  {
+                    "description": "The square's four equal sides share that perimeter, so divide by 4.",
+                    "math": "s = 21 \\div 4 = 5.25 \\text{ m}"
+                  }
+                ],
+                "finalAnswer": "s = 5.25 \\text{ m}"
+              }
+            ],
+            "tips": [
+              "Perimeter is a length: answer in cm, m, ft — never square units.",
+              "Missing a side? Opposite sides of a rectangle are equal, so you already know it.",
+              "Estimate first: a 9-by-4 rectangle needs roughly 2(10) + 2(4) ≈ 28, so 26 cm is believable."
+            ]
+          }
         },
         {
           "id": "MF.GEO.1.2",
@@ -5251,7 +5296,60 @@
             "Define area",
             "Calculate area of squares and rectangles"
           ],
-          "standard": "CCSS.MATH.CONTENT.3.MD.C.7b"
+          "standard": "CCSS.MATH.CONTENT.3.MD.C.7b",
+          "content": {
+            "explanation": "Area measures the surface a shape covers, counted in square units. A 4-by-3 rectangle holds exactly 4 rows of 3 unit squares, so its area is 12 square units — this is why the formula is length times width. A square is the special case where length and width match, giving A = s^2. Area is always reported in square units: cm^2, m^2, ft^2.",
+            "keyFormula": {
+              "label": "Area of rectangles and squares",
+              "formula": "A_{\\text{rectangle}} = l \\times w \\qquad A_{\\text{square}} = s^2",
+              "explanation": "Count the unit squares in the grid: rows times columns."
+            },
+            "diagrams": [
+              {
+                "caption": "A 4-by-3 rectangle tiles into 12 unit squares: area = 4 x 3 = 12.",
+                "tikz": "\\begin{tikzpicture}[scale=0.55]\n  \\draw[step=1] (0,0) grid (4,3);\n  \\node at (2,-0.5) {4};\n  \\node at (-0.5,1.5) {3};\n  \\node at (2,1.5) {12 squares};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"101.939\" height=\"82.036\" viewBox=\"-72 -72 76.454 61.527\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-58.612-25.123H3.984m-62.596-15.649H3.984M-58.612-56.42H3.984m-62.596-15.644H3.984m-62.596 46.942V-72.07m15.649 46.947V-72.07m15.649 46.947V-72.07m15.649 46.947V-72.07M3.978-25.123V-72.07m.006 0\"/><text x=\"-58.612\" y=\"-25.123\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(28.798 11.047)\">4</text><text x=\"-58.612\" y=\"-25.123\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(-10.325 -20.251)\">3</text><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-58.612\" y=\"-25.123\" transform=\"translate(8.59 -21.224)\">12</text><text x=\"-45.279\" y=\"-25.123\" transform=\"translate(8.59 -21.224)\">squares</text></g></g></svg>",
+                "tikzHash": "ccf6507a02"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find the area of a rectangle 9 cm long and 4 cm wide.",
+                "problem": "A = l \\times w, \\quad l = 9, \\; w = 4",
+                "steps": [
+                  {
+                    "description": "Multiply length by width.",
+                    "math": "A = 9 \\times 4 = 36"
+                  },
+                  {
+                    "description": "Attach square units.",
+                    "math": "A = 36 \\text{ cm}^2"
+                  }
+                ],
+                "finalAnswer": "36 \\text{ cm}^2"
+              },
+              {
+                "problemDescription": "A square garden covers 49 square meters. How long is each side, and what is its perimeter?",
+                "problem": "A = 49 \\text{ m}^2",
+                "steps": [
+                  {
+                    "description": "The side squared gives 49, so the side is the square root of 49.",
+                    "math": "s = \\sqrt{49} = 7 \\text{ m}"
+                  },
+                  {
+                    "description": "Perimeter is 4 times the side.",
+                    "math": "P = 4 \\times 7 = 28 \\text{ m}"
+                  }
+                ],
+                "finalAnswer": "s = 7 \\text{ m}, \\; P = 28 \\text{ m}"
+              }
+            ],
+            "tips": [
+              "Area answers come in SQUARE units: cm^2, m^2. If your answer is in plain cm, you computed perimeter.",
+              "Same area does not mean same perimeter: a 1x12 and a 3x4 rectangle both have area 12 but perimeters 26 and 14.",
+              "Area of a square works backwards: side = square root of the area."
+            ]
+          }
         },
         {
           "id": "MF.GEO.1.3",
@@ -5260,7 +5358,60 @@
             "Define area of a triangle",
             "Calculate area using the formula (1/2)bh"
           ],
-          "standard": "CCSS.MATH.CONTENT.6.G.A.1"
+          "standard": "CCSS.MATH.CONTENT.6.G.A.1",
+          "content": {
+            "explanation": "A triangle is exactly half of a parallelogram, and half of the matching rectangle when it is a right triangle — which is why its area formula carries a 1/2. The base is any side you choose; the height is the perpendicular distance from the base to the opposite corner, NOT necessarily a side of the triangle. Only perpendicular height counts.",
+            "keyFormula": {
+              "label": "Area of a triangle",
+              "formula": "A = \\frac{1}{2} \\times b \\times h",
+              "explanation": "b is the base; h is the perpendicular height to that base."
+            },
+            "diagrams": [
+              {
+                "caption": "The height is perpendicular to the base — here it is a dashed line, not a side of the triangle.",
+                "tikz": "\\begin{tikzpicture}[scale=0.8]\n  \\draw (0,0) -- (5,0) -- (3,2.4) -- cycle;\n  \\draw[dashed] (3,0) -- (3,2.4);\n  \\draw (3,0.25) -- (3.25,0.25) -- (3.25,0);\n  \\node at (2.5,-0.4) {base b};\n  \\node at (3.7,1.2) {height h};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"152.282\" height=\"94.319\" viewBox=\"-72 -72 114.211 70.739\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-72.07-17.44H41.741L-3.783-72.07Z\"/><path fill=\"none\" stroke-dasharray=\"3.0,3.0\" d=\"M-3.783-17.44v-54.63\"/><path fill=\"none\" d=\"M-3.783-23.131h5.69v5.69\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-72.07\" y=\"-17.441\" transform=\"translate(42.989 12.577)\">base</text><text x=\"-49.792\" y=\"-17.441\" transform=\"translate(42.989 12.577)\">b</text></g><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-72.07\" y=\"-17.441\" transform=\"translate(66.304 -24.815)\">heigh</text><text x=\"-49.014\" y=\"-17.441\" transform=\"translate(66.304 -24.815)\">t</text><text x=\"-41.792\" y=\"-17.441\" transform=\"translate(66.304 -24.815)\">h</text></g></g></svg>",
+                "tikzHash": "4ba3c552f4"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Find the area of a triangle with base 10 cm and height 6 cm.",
+                "problem": "A = \\frac{1}{2} b h, \\quad b = 10, \\; h = 6",
+                "steps": [
+                  {
+                    "description": "Multiply base times height first.",
+                    "math": "b \\times h = 10 \\times 6 = 60"
+                  },
+                  {
+                    "description": "Take half.",
+                    "math": "A = \\frac{1}{2} \\times 60 = 30 \\text{ cm}^2"
+                  }
+                ],
+                "finalAnswer": "30 \\text{ cm}^2"
+              },
+              {
+                "problemDescription": "A triangle has area 24 m^2 and base 8 m. Find its height.",
+                "problem": "24 = \\frac{1}{2} \\times 8 \\times h",
+                "steps": [
+                  {
+                    "description": "Simplify the right side: half of 8 is 4.",
+                    "math": "24 = 4h"
+                  },
+                  {
+                    "description": "Divide both sides by 4.",
+                    "math": "h = 6 \\text{ m}"
+                  }
+                ],
+                "finalAnswer": "h = 6 \\text{ m}"
+              }
+            ],
+            "tips": [
+              "The height must be PERPENDICULAR to the chosen base — a slanted side is not the height (unless the triangle is right).",
+              "Halve first or multiply first, whichever is easier: half of 10 is 5, then 5 x 6 = 30.",
+              "Any side can serve as the base — the area comes out the same with the matching height."
+            ]
+          }
         },
         {
           "id": "MF.GEO.2.1",
@@ -5269,7 +5420,60 @@
             "Classify angles based on their measure",
             "Identify angles in diagrams"
           ],
-          "standard": "CCSS.MATH.CONTENT.4.G.A.1"
+          "standard": "CCSS.MATH.CONTENT.4.G.A.1",
+          "content": {
+            "explanation": "Angles are classified by their measure in degrees. An acute angle is less than 90 degrees — sharp and narrow. A right angle is exactly 90 degrees, marked with a small square. An obtuse angle lies between 90 and 180 degrees — wide and open. A straight angle is exactly 180 degrees, a flat line. Estimating by comparing to the nearest right angle keeps classifications quick and reliable.",
+            "keyFormula": {
+              "label": "Angle types",
+              "formula": "\\text{acute} < 90^\\circ \\quad \\text{right} = 90^\\circ \\quad 90^\\circ < \\text{obtuse} < 180^\\circ \\quad \\text{straight} = 180^\\circ",
+              "explanation": "Compare any angle against the 90-degree corner of a book page to classify it."
+            },
+            "diagrams": [
+              {
+                "caption": "Acute (left), right with its square marker (middle), and obtuse (right).",
+                "tikz": "\\begin{tikzpicture}[scale=0.9]\n  \\draw (0,0) -- (1.2,0);\n  \\draw (0,0) -- (1.0,0.7);\n  \\node at (0.6,-0.35) {acute};\n  \\draw (2.4,0) -- (3.6,0);\n  \\draw (2.4,0) -- (2.4,1.0);\n  \\draw (2.4,0.2) -- (2.6,0.2) -- (2.6,0);\n  \\node at (3.0,-0.35) {right};\n  \\draw (4.8,0) -- (6.0,0);\n  \\draw (4.8,0) -- (4.2,0.9);\n  \\node at (5.4,-0.35) {obtuse};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"208.009\" height=\"56.73\" viewBox=\"-72 -72 156.007 42.547\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-72.07-46.463h30.729M-72.07-46.463l25.607-17.925\"/><text x=\"-72.07\" y=\"-46.463\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(3.698 12.038)\">acute</text><path fill=\"none\" d=\"M-10.613-46.463h30.73M-10.613-46.463V-72.07M-10.613-51.584h5.122v5.121\"/><g stroke=\"none\" font-family=\"cmr10\" font-size=\"10\"><text x=\"-72.07\" y=\"-46.463\" transform=\"translate(66.391 11.463)\">righ</text><text x=\"-55.098\" y=\"-46.463\" transform=\"translate(66.391 11.463)\">t</text></g><path fill=\"none\" d=\"M50.845-46.463h30.729M50.845-46.463 35.481-69.509\"/><text x=\"-72.07\" y=\"-46.463\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(124.085 12.435)\">obtuse</text></g></svg>",
+                "tikzHash": "563ef95a8f"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Classify angles measuring 35 degrees, 90 degrees, 128 degrees, and 180 degrees.",
+                "problem": "35^\\circ, \\; 90^\\circ, \\; 128^\\circ, \\; 180^\\circ",
+                "steps": [
+                  {
+                    "description": "35 is below 90: acute. 90 exactly: right.",
+                    "math": "35^\\circ \\to \\text{acute}, \\quad 90^\\circ \\to \\text{right}"
+                  },
+                  {
+                    "description": "128 is between 90 and 180: obtuse. 180 exactly: straight.",
+                    "math": "128^\\circ \\to \\text{obtuse}, \\quad 180^\\circ \\to \\text{straight}"
+                  }
+                ],
+                "finalAnswer": "\\text{acute, right, obtuse, straight}"
+              },
+              {
+                "problemDescription": "An angle in a roof truss measures 91 degrees. Without measuring precisely, a worker called it acute. Classify it correctly.",
+                "problem": "\\theta = 91^\\circ",
+                "steps": [
+                  {
+                    "description": "91 is just above 90, so it fails the acute test.",
+                    "math": "91^\\circ > 90^\\circ"
+                  },
+                  {
+                    "description": "Between 90 and 180 means obtuse.",
+                    "math": "\\theta \\text{ is obtuse}"
+                  }
+                ],
+                "finalAnswer": "\\text{obtuse}"
+              }
+            ],
+            "tips": [
+              "Use a page corner as a 90-degree gauge: narrower is acute, wider is obtuse.",
+              "The little square marker in a diagram always means exactly 90 degrees.",
+              "Memory hook: 'a-cute' little angle is small; 'obtuse' sounds like 'obese' — wide."
+            ]
+          }
         },
         {
           "id": "MF.GEO.2.2",
@@ -5278,7 +5482,60 @@
             "Define complementary angles",
             "Find the measure of a complementary angle"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.G.B.5"
+          "standard": "CCSS.MATH.CONTENT.7.G.B.5",
+          "content": {
+            "explanation": "Two angles are complementary when their measures add to 90 degrees — together they fill a right angle. Each is the complement of the other. Complementary angles often sit side by side splitting a right angle, but they do not need to touch; any two angles summing to 90 qualify. Finding a missing complement is a one-step subtraction from 90.",
+            "keyFormula": {
+              "label": "Complementary angles",
+              "formula": "\\alpha + \\beta = 90^\\circ \\;\\;\\Longrightarrow\\;\\; \\beta = 90^\\circ - \\alpha",
+              "explanation": "Complements complete a right angle; subtract from 90 to find the missing one."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the complement of a 37-degree angle.",
+                "problem": "\\alpha = 37^\\circ",
+                "steps": [
+                  {
+                    "description": "Subtract from 90.",
+                    "math": "\\beta = 90^\\circ - 37^\\circ"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "\\beta = 53^\\circ"
+                  },
+                  {
+                    "description": "Check: 37 + 53 = 90. Correct.",
+                    "math": "37^\\circ + 53^\\circ = 90^\\circ \\checkmark"
+                  }
+                ],
+                "finalAnswer": "53^\\circ"
+              },
+              {
+                "problemDescription": "A right angle is split into two angles, one measuring x and the other 2x. Find both angles.",
+                "problem": "x + 2x = 90^\\circ",
+                "steps": [
+                  {
+                    "description": "Combine like terms.",
+                    "math": "3x = 90^\\circ"
+                  },
+                  {
+                    "description": "Divide by 3.",
+                    "math": "x = 30^\\circ"
+                  },
+                  {
+                    "description": "The angles are x and 2x.",
+                    "math": "30^\\circ \\text{ and } 60^\\circ"
+                  }
+                ],
+                "finalAnswer": "30^\\circ \\text{ and } 60^\\circ"
+              }
+            ],
+            "tips": [
+              "Complementary = Corner (right angle). Both start with C — that's the memory hook.",
+              "The angles need not be adjacent: 20 degrees in one diagram and 70 degrees in another are still complementary.",
+              "Complement of x degrees is always (90 - x) degrees — set up the equation if the relationship is trickier."
+            ]
+          }
         },
         {
           "id": "MF.GEO.2.3",
@@ -5287,7 +5544,60 @@
             "Define supplementary angles",
             "Find the measure of a supplementary angle"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.G.B.5"
+          "standard": "CCSS.MATH.CONTENT.7.G.B.5",
+          "content": {
+            "explanation": "Two angles are supplementary when their measures add to 180 degrees — together they form a straight line. Angles sitting together on a straight line (a linear pair) are always supplementary, but any two angles summing to 180 qualify even if they never touch. Finding a missing supplement is a one-step subtraction from 180.",
+            "keyFormula": {
+              "label": "Supplementary angles",
+              "formula": "\\alpha + \\beta = 180^\\circ \\;\\;\\Longrightarrow\\;\\; \\beta = 180^\\circ - \\alpha",
+              "explanation": "Supplements complete a straight line; subtract from 180 to find the missing one."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Find the supplement of a 65-degree angle.",
+                "problem": "\\alpha = 65^\\circ",
+                "steps": [
+                  {
+                    "description": "Subtract from 180.",
+                    "math": "\\beta = 180^\\circ - 65^\\circ"
+                  },
+                  {
+                    "description": "Compute.",
+                    "math": "\\beta = 115^\\circ"
+                  },
+                  {
+                    "description": "Check: 65 + 115 = 180. Correct.",
+                    "math": "65^\\circ + 115^\\circ = 180^\\circ \\checkmark"
+                  }
+                ],
+                "finalAnswer": "115^\\circ"
+              },
+              {
+                "problemDescription": "Two angles form a linear pair. One is 30 degrees more than twice the other. Find both angles.",
+                "problem": "x + (2x + 30) = 180^\\circ",
+                "steps": [
+                  {
+                    "description": "Combine like terms.",
+                    "math": "3x + 30 = 180"
+                  },
+                  {
+                    "description": "Subtract 30, then divide by 3.",
+                    "math": "3x = 150 \\;\\;\\Longrightarrow\\;\\; x = 50^\\circ"
+                  },
+                  {
+                    "description": "The larger angle is 2(50) + 30.",
+                    "math": "2(50) + 30 = 130^\\circ"
+                  }
+                ],
+                "finalAnswer": "50^\\circ \\text{ and } 130^\\circ"
+              }
+            ],
+            "tips": [
+              "Supplementary = Straight line. Both start with S — pair it with the C of Complementary/Corner.",
+              "Angles on a straight line always sum to 180 degrees — use this whenever you see a linear pair.",
+              "A right angle's supplement is another right angle: 90 + 90 = 180."
+            ]
+          }
         },
         {
           "id": "MF.GEO.2.4",
@@ -5296,7 +5606,60 @@
             "Define vertical angles and adjacent angles",
             "Apply their properties to find angle measures"
           ],
-          "standard": "CCSS.MATH.CONTENT.7.G.B.5"
+          "standard": "CCSS.MATH.CONTENT.7.G.B.5",
+          "content": {
+            "explanation": "When two lines cross, they make four angles. Angles sharing only a vertex and a side — next to each other — are adjacent, and adjacent angles on a straight line sum to 180. Angles across from each other are vertical angles, and vertical angles are ALWAYS equal. These two facts alone can pin down every angle at an intersection from a single measurement.",
+            "keyFormula": {
+              "label": "Intersection facts",
+              "formula": "\\text{vertical angles are equal} \\qquad \\text{adjacent angles on a line sum to } 180^\\circ",
+              "explanation": "Across: equal. Next door: supplementary. Two rules, all four angles."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "Two lines intersect and one angle measures 70 degrees. Find the other three angles.",
+                "problem": "\\angle 1 = 70^\\circ",
+                "steps": [
+                  {
+                    "description": "The angle vertical to it is equal.",
+                    "math": "\\angle 3 = 70^\\circ"
+                  },
+                  {
+                    "description": "Either adjacent angle forms a linear pair with it.",
+                    "math": "\\angle 2 = 180^\\circ - 70^\\circ = 110^\\circ"
+                  },
+                  {
+                    "description": "The last angle is vertical to the 110-degree angle.",
+                    "math": "\\angle 4 = 110^\\circ"
+                  }
+                ],
+                "finalAnswer": "70^\\circ, 110^\\circ, 70^\\circ, 110^\\circ"
+              },
+              {
+                "problemDescription": "At an intersection, two vertical angles measure 3x + 15 degrees and 5x - 25 degrees. Find x and each angle.",
+                "problem": "3x + 15 = 5x - 25",
+                "steps": [
+                  {
+                    "description": "Vertical angles are equal, which gives the equation. Subtract 3x from both sides.",
+                    "math": "15 = 2x - 25"
+                  },
+                  {
+                    "description": "Add 25, then divide by 2.",
+                    "math": "40 = 2x \\;\\;\\Longrightarrow\\;\\; x = 20"
+                  },
+                  {
+                    "description": "Substitute back: 3(20) + 15 = 75, and 5(20) - 25 = 75. Both match.",
+                    "math": "\\text{each angle} = 75^\\circ \\checkmark"
+                  }
+                ],
+                "finalAnswer": "x = 20, \\; \\text{angles} = 75^\\circ"
+              }
+            ],
+            "tips": [
+              "Vertical angles look across the X at each other — 'vertical' here means sharing a vertex, not up-down.",
+              "If all four angles come out equal at an intersection, the lines are perpendicular: four 90s.",
+              "Adjacent angles that are NOT on a straight line need not be supplementary — check for the line first."
+            ]
+          }
         },
         {
           "id": "MF.GEO.3.1",
@@ -5305,7 +5668,60 @@
             "Define the Pythagorean Theorem",
             "Identify legs and hypotenuse in a right triangle"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.G.B.7"
+          "standard": "CCSS.MATH.CONTENT.8.G.B.7",
+          "content": {
+            "explanation": "In a right triangle, the two sides forming the right angle are the legs, and the side across from it — always the longest — is the hypotenuse. The Pythagorean theorem ties them together: leg squared plus leg squared equals hypotenuse squared. It works ONLY for right triangles, and it is the foundation of distance measurement in geometry, construction, and navigation.",
+            "keyFormula": {
+              "label": "Pythagorean theorem",
+              "formula": "a^2 + b^2 = c^2",
+              "explanation": "a and b are the legs; c is the hypotenuse, opposite the right angle."
+            },
+            "diagrams": [
+              {
+                "caption": "A 3-4-5 right triangle: 9 + 16 = 25, so 3^2 + 4^2 = 5^2.",
+                "tikz": "\\begin{tikzpicture}[scale=0.7]\n  \\draw (0,0) -- (4,0) -- (4,3) -- cycle;\n  \\draw (4,0.3) -- (3.7,0.3) -- (3.7,0);\n  \\node at (2,-0.4) {4};\n  \\node at (4.35,1.5) {3};\n  \\node at (1.6,1.9) {5};\n\\end{tikzpicture}",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"123.562\" height=\"99.296\" viewBox=\"-72 -72 92.671 74.472\"><g stroke=\"#000\" stroke-miterlimit=\"10\" stroke-width=\".4\"><path fill=\"none\" d=\"M-72.07-12.32H7.597v-59.75Z\"/><path fill=\"none\" d=\"M7.597-18.295H1.622v5.975\"/><text x=\"-72.07\" y=\"-12.32\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(37.334 11.189)\">4</text><text x=\"-72.07\" y=\"-12.32\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(84.138 -26.653)\">3</text><text x=\"-72.07\" y=\"-12.32\" stroke=\"none\" font-family=\"cmr10\" font-size=\"10\" transform=\"translate(29.367 -34.62)\">5</text></g></svg>",
+                "tikzHash": "403b134c48"
+              }
+            ],
+            "workedExamples": [
+              {
+                "problemDescription": "Verify the Pythagorean theorem for the 3-4-5 triangle.",
+                "problem": "a = 3, \\; b = 4, \\; c = 5",
+                "steps": [
+                  {
+                    "description": "Square the legs and add.",
+                    "math": "3^2 + 4^2 = 9 + 16 = 25"
+                  },
+                  {
+                    "description": "Square the hypotenuse and compare.",
+                    "math": "5^2 = 25 \\;\\;\\Longrightarrow\\;\\; 9 + 16 = 25 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "3^2 + 4^2 = 5^2 \\checkmark"
+              },
+              {
+                "problemDescription": "Identify the legs and the hypotenuse: a right triangle has sides 8, 15, and 17.",
+                "problem": "8, \\; 15, \\; 17",
+                "steps": [
+                  {
+                    "description": "The hypotenuse is always the longest side: 17.",
+                    "math": "c = 17"
+                  },
+                  {
+                    "description": "The legs are the other two. Verify: 64 + 225 = 289.",
+                    "math": "8^2 + 15^2 = 64 + 225 = 289 = 17^2 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "\\text{legs } 8 \\text{ and } 15, \\text{ hypotenuse } 17"
+              }
+            ],
+            "tips": [
+              "The theorem is for RIGHT triangles only — no right angle, no a^2 + b^2 = c^2.",
+              "The hypotenuse is always opposite the right-angle marker and always the longest side.",
+              "Memorize the famous triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25 — and their multiples like 6-8-10."
+            ]
+          }
         },
         {
           "id": "MF.GEO.3.2",
@@ -5313,7 +5729,56 @@
           "skills": [
             "Use the Pythagorean Theorem to find unknown side lengths in right triangles"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.G.B.7"
+          "standard": "CCSS.MATH.CONTENT.8.G.B.7",
+          "content": {
+            "explanation": "With any two sides of a right triangle known, the Pythagorean theorem finds the third. Finding the hypotenuse: add the squares and take the root. Finding a leg: SUBTRACT the known leg's square from the hypotenuse's square, then take the root. The direction of subtraction matters — the hypotenuse is always the biggest side, so it is never the one being subtracted from a leg.",
+            "keyFormula": {
+              "label": "Solving for each side",
+              "formula": "c = \\sqrt{a^2 + b^2} \\qquad a = \\sqrt{c^2 - b^2}",
+              "explanation": "Add squares for the hypotenuse; subtract squares for a leg."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "The legs of a right triangle are 6 and 8. Find the hypotenuse.",
+                "problem": "a = 6, \\; b = 8",
+                "steps": [
+                  {
+                    "description": "Square the legs and add.",
+                    "math": "c^2 = 6^2 + 8^2 = 36 + 64 = 100"
+                  },
+                  {
+                    "description": "Take the square root.",
+                    "math": "c = \\sqrt{100} = 10"
+                  }
+                ],
+                "finalAnswer": "c = 10"
+              },
+              {
+                "problemDescription": "A right triangle has hypotenuse 13 and one leg 5. Find the other leg.",
+                "problem": "c = 13, \\; b = 5",
+                "steps": [
+                  {
+                    "description": "Subtract the leg's square from the hypotenuse's square.",
+                    "math": "a^2 = 13^2 - 5^2 = 169 - 25 = 144"
+                  },
+                  {
+                    "description": "Take the square root.",
+                    "math": "a = \\sqrt{144} = 12"
+                  },
+                  {
+                    "description": "Recognize the 5-12-13 triple as a check.",
+                    "math": "5^2 + 12^2 = 13^2 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "a = 12"
+              }
+            ],
+            "tips": [
+              "Hypotenuse: ADD squares. Leg: SUBTRACT squares — always hypotenuse minus leg.",
+              "If your leg comes out longer than the hypotenuse, you added when you should have subtracted.",
+              "Roots that are not whole numbers are fine: leave them simplified, like sqrt(20) = 2 sqrt(5)."
+            ]
+          }
         },
         {
           "id": "MF.GEO.3.3",
@@ -5321,7 +5786,60 @@
           "skills": [
             "Apply the Pythagorean Theorem to solve contextual problems involving right triangles"
           ],
-          "standard": "CCSS.MATH.CONTENT.8.G.B.7"
+          "standard": "CCSS.MATH.CONTENT.8.G.B.7",
+          "content": {
+            "explanation": "Real-world right triangles hide in ladders against walls, ramps, guy wires, shadows, and screen diagonals. The routine: sketch the situation, mark the right angle, label the known sides, decide whether the unknown is a leg or the hypotenuse, then apply the theorem. Rectangular objects — TVs, doors, fields — always split into two right triangles along a diagonal.",
+            "keyFormula": {
+              "label": "Diagonal of a rectangle",
+              "formula": "d = \\sqrt{l^2 + w^2}",
+              "explanation": "The diagonal is the hypotenuse of the right triangle formed by the length and width."
+            },
+            "workedExamples": [
+              {
+                "problemDescription": "A 13-foot ladder leans against a wall with its base 5 feet from the wall. How high up the wall does it reach?",
+                "problem": "c = 13 \\text{ ft}, \\; a = 5 \\text{ ft}",
+                "steps": [
+                  {
+                    "description": "The ladder is the hypotenuse; the wall and ground are the legs. Subtract squares.",
+                    "math": "b^2 = 13^2 - 5^2 = 169 - 25 = 144"
+                  },
+                  {
+                    "description": "Take the root.",
+                    "math": "b = 12 \\text{ ft}"
+                  },
+                  {
+                    "description": "Sanity check: 12 ft up is less than the 13 ft ladder. Believable.",
+                    "math": "12 < 13 \\checkmark"
+                  }
+                ],
+                "finalAnswer": "12 \\text{ ft up the wall}"
+              },
+              {
+                "problemDescription": "A rectangular TV screen is 48 inches wide and 27 inches tall. What is its diagonal size?",
+                "problem": "d = \\sqrt{48^2 + 27^2}",
+                "steps": [
+                  {
+                    "description": "Square the width and height, then add.",
+                    "math": "48^2 + 27^2 = 2304 + 729 = 3033"
+                  },
+                  {
+                    "description": "Take the square root.",
+                    "math": "d = \\sqrt{3033} \\approx 55.1"
+                  },
+                  {
+                    "description": "Round to the advertised size.",
+                    "math": "d \\approx 55 \\text{ inches}"
+                  }
+                ],
+                "finalAnswer": "\\approx 55 \\text{ inch diagonal}"
+              }
+            ],
+            "tips": [
+              "Always sketch first — deciding which side is the hypotenuse is the whole battle.",
+              "TVs and monitors are sold by diagonal size: now you know where that number comes from.",
+              "The hypotenuse must beat both legs: if your 'height up the wall' exceeds the ladder length, something flipped."
+            ]
+          }
         }
       ]
     },
