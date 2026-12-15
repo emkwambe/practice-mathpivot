@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Menu, X } from 'lucide-react'
-import { SignInButton, SignUpButton, SignOutButton } from '@clerk/clerk-react'
+import { SignInButton, SignUpButton, SignOutButton } from "@clerk/react"
 import { useAuth } from '@/hooks/useAuth'
 
 const navLinks = [

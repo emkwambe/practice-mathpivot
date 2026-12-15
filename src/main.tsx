@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import { ClerkProvider } from '@clerk/clerk-react'
+import { ClerkProvider } from "@clerk/react"
 import 'katex/dist/katex.min.css'
 import './index.css'
 import { TRPCProvider } from "@/providers/trpc"
