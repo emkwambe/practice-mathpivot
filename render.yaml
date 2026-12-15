@@ -1,0 +1,23 @@
+# Render blueprint for MathPivot — practice.mathpivot.com
+# Render dashboard → New → Blueprint Instance → pick this repo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: mathpivot-practice
+    runtime: node
+    plan: starter
+    # pnpm via corepack (packageManager field pins pnpm@10.23.0)
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false # paste pooled Neon connection string in Render dashboard
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: VITE_CLERK_PUBLISHABLE_KEY
+        sync: false # baked into the frontend at build time; rebuild after changing
