@@ -1,30 +1,31 @@
 import { Link } from 'react-router'
 
-const techniqueLinks = [
-  { label: 'Basic Integration', to: '/learn?tech=basic' },
-  { label: 'U-Substitution', to: '/learn?tech=u-substitution' },
-  { label: 'Integration by Parts', to: '/learn?tech=parts' },
-  { label: 'Trig Integrals', to: '/learn?tech=trigonometric' },
-  { label: 'Trig Substitution', to: '/learn?tech=trig-substitution' },
-  { label: 'Partial Fractions', to: '/learn?tech=partial-fractions' },
-  { label: 'Improper Integrals', to: '/learn?tech=improper' },
-  { label: 'Mixed Practice', to: '/learn?tech=mixed' },
+const courseLinks = [
+  { label: 'Calculus', to: '/practice' },
+  { label: 'Math 1 EOC', to: '/practice' },
+  { label: 'Math 3 EOC', to: '/practice' },
+  { label: 'Math 6 EOG', to: '/practice' },
+  { label: 'Math 7 EOG', to: '/practice' },
+  { label: 'Math 8 EOG', to: '/practice' },
 ]
 
 const resourceLinks = [
   { label: 'Generator', to: '/generator' },
   { label: 'Practice Mode', to: '/practice' },
+  { label: 'Worksheets', to: '/worksheets' },
   { label: 'Learn', to: '/learn' },
   { label: 'About', to: '/about' },
 ]
 
 const connectLinks = [
-  { label: 'GitHub', to: '#' },
-  { label: 'Report Issue', to: '#' },
-  { label: 'Suggest Feature', to: '#' },
+  { label: 'GitHub', href: 'https://github.com/emkwambe/practice-mathpivot' },
+  { label: 'Report Issue', href: 'https://github.com/emkwambe/practice-mathpivot/issues' },
+  { label: 'Suggest Feature', href: 'https://github.com/emkwambe/practice-mathpivot/issues' },
 ]
 
 export default function Footer() {
+  const year = new Date().getFullYear()
+
   return (
     <footer className="print:hidden w-full border-t border-[#1F1F1F] bg-[#050505]">
       <div className="container-mathgen pt-20 pb-10">
@@ -36,20 +37,20 @@ export default function Footer() {
               <span className="font-display text-[1.25rem] text-white">MathPivot</span>
             </Link>
             <p className="text-[0.875rem] text-[#8A8A8A] leading-relaxed">
-              Free integration practice problems for calculus students.
+              Free practice problems for calculus students and NC Math EOC/EOG prep.
             </p>
             <p className="text-[0.75rem] text-[#555555]">
-              2025 MathPivot. Open source.
+              {year} MathPivot. Open source.
             </p>
           </div>
 
-          {/* Techniques Column */}
+          {/* Courses Column */}
           <div className="flex flex-col gap-4">
             <h4 className="text-[0.875rem] font-semibold text-white uppercase tracking-wider">
-              Techniques
+              Courses
             </h4>
             <ul className="flex flex-col gap-2.5">
-              {techniqueLinks.map((link) => (
+              {courseLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
@@ -89,12 +90,14 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               {connectLinks.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    to={link.to}
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-[0.875rem] text-[#8A8A8A] hover:text-white transition-colors duration-200"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -104,7 +107,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-16 pt-6 border-t border-[#1F1F1F] text-center">
           <p className="text-[0.75rem] text-[#555555]">
-            2025 MathPivot. Built for calculus students everywhere.
+            {year} MathPivot. Built for math students everywhere.
           </p>
         </div>
       </div>
