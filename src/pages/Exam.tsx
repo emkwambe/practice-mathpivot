@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import ExamSetup from '@/components/exam/ExamSetup'
 import ExamRunner from '@/components/exam/ExamRunner'
 import ExamResults, { type DomainScore } from '@/components/exam/ExamResults'
-import { EXAM_SPECS, type ExamDomain } from '@/lib/exam/blueprint'
+import { EXAM_SPECS, type ExamSpec } from '@/lib/exam/blueprint'
 import { buildExam, type ExamItem } from '@/lib/exam/buildExam'
 import { checkAnswer } from '@/lib/answerChecker'
 
@@ -43,10 +43,7 @@ function saveAttempt(attempt: ExamAttempt) {
 type Phase = 'setup' | 'running' | 'results'
 
 export default function Exam() {
-  // v1: Math 1 EOC is the only released-form blueprint. The picker generalizes
-  // when Math 3 / EOG blueprints land.
-  const spec = EXAM_SPECS[0]
-
+  const [spec, setSpec] = useState<ExamSpec>(EXAM_SPECS[0])
   const [phase, setPhase] = useState<Phase>('setup')
   const [items, setItems] = useState<ExamItem[]>([])
   const [timeLimitSec, setTimeLimitSec] = useState<number | null>(null)
@@ -83,18 +80,14 @@ export default function Exam() {
   }, [phase, items, answers])
 
   const domainScores = useMemo(() => {
-    const scores: Record<ExamDomain, DomainScore> = {
-      algebra: { correct: 0, total: 0 },
-      functions: { correct: 0, total: 0 },
-      statistics: { correct: 0, total: 0 },
-      geometry: { correct: 0, total: 0 },
-    }
+    const scores: Record<string, DomainScore> = {}
+    for (const key of Object.keys(spec.domains)) scores[key] = { correct: 0, total: 0 }
     for (const it of items) {
       scores[it.domain].total++
       if (correctMap[it.n]) scores[it.domain].correct++
     }
     return scores
-  }, [items, correctMap])
+  }, [items, correctMap, spec])
 
   const finishExam = useCallback(
     (finalAnswers: Record<number, string>, used: number) => {
@@ -138,7 +131,9 @@ export default function Exam() {
 
   return (
     <div className="container-mathgen py-10">
-      {phase === 'setup' && <ExamSetup spec={spec} history={history} onStart={startExam} />}
+      {phase === 'setup' && (
+        <ExamSetup specs={EXAM_SPECS} spec={spec} onSelectSpec={setSpec} history={history} onStart={startExam} />
+      )}
       {phase === 'running' && (
         <ExamRunner items={items} timeLimitSec={timeLimitSec} onFinish={finishExam} onExit={exitToSetup} />
       )}
@@ -148,6 +143,7 @@ export default function Exam() {
           answers={answers}
           correctMap={correctMap}
           domainScores={domainScores}
+          domainLabels={spec.domains}
           secondsUsed={secondsUsed}
           timed={timeLimitSec != null}
           onRetake={() => startExam(timeLimitSec == null ? null : timeLimitSec / 60)}

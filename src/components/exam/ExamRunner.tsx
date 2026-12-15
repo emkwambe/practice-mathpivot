@@ -314,7 +314,7 @@ export default function ExamRunner({ items, timeLimitSec, onFinish, onExit }: Ex
               <p className="text-[#8A8A8A] text-[0.9rem] mb-6">
                 {unansweredCount > 0
                   ? `You still have ${unansweredCount} unanswered item${unansweredCount === 1 ? '' : 's'}. Unanswered items are scored as incorrect.`
-                  : 'All 50 items answered. Ready to see your score report?'}
+                  : `All ${items.length} items answered. Ready to see your score report?`}
               </p>
               <div className="flex gap-3">
                 <button

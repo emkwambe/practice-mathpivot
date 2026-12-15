@@ -4,16 +4,28 @@
 
 import type { Problem, ProblemFactory } from '../problemGenerator';
 import { math1Factories } from '../problems/math1';
+import { math3Factories } from '../problems/math3';
+import { math6Factories } from '../problems/math6';
+import { math7Factories } from '../problems/math7';
+import { math8Factories } from '../problems/math8';
 import { mulberry32 } from '../problems/math1/rng';
-import type { ExamDomain, ExamSlot, ExamSpec } from './blueprint';
+import type { ExamSlot, ExamSpec } from './blueprint';
 
 export interface ExamItem {
   /** Item number on the form (1-based). */
   n: number;
-  domain: ExamDomain;
+  domain: string;
   calculator: 'inactive' | 'active';
   problem: Problem;
 }
+
+const FACTORY_MAPS: Record<string, Record<string, ProblemFactory[]>> = {
+  'math1-eoc': math1Factories,
+  'math3-eoc': math3Factories,
+  'math6-eog': math6Factories,
+  'math7-eog': math7Factories,
+  'math8-eog': math8Factories,
+};
 
 function hashString(str: string): number {
   let hash = 0;
@@ -36,8 +48,7 @@ function itemTypeOf(factory: ProblemFactory): 'MC' | 'GR' | 'FR' {
   return t;
 }
 
-function pickFactory(slot: ExamSlot, seed: number): ProblemFactory {
-  const pool = math1Factories[slot.technique];
+function pickFactory(pool: ProblemFactory[], slot: ExamSlot, seed: number): ProblemFactory {
   if (slot.factoryName) {
     const pinned = pool.find((f) => f.name === slot.factoryName);
     if (pinned) return pinned;
@@ -49,15 +60,19 @@ function pickFactory(slot: ExamSlot, seed: number): ProblemFactory {
 }
 
 export function buildExam(spec: ExamSpec, seed: number): ExamItem[] {
+  const factoryMap = FACTORY_MAPS[spec.subject];
+  if (!factoryMap) throw new Error(`No factory registry for exam subject ${spec.subject}`);
   return spec.blueprint.map((slot) => {
-    const factory = pickFactory(slot, seed);
+    const pool = factoryMap[slot.technique];
+    if (!pool || pool.length === 0) throw new Error(`No factories for technique ${slot.technique}`);
+    const factory = pickFactory(pool, slot, seed);
     const hash = hashString(`exam-${spec.subject}-${seed}-${slot.n}`);
     const rng = mulberry32(hash ^ Math.imul(seed + slot.n, 2654435761));
     const template = factory(rng, slot.difficulty);
     const problem: Problem = {
       id: `exam-${spec.subject}-${seed}-${slot.n}`,
       subject: spec.subject,
-      technique: slot.technique,
+      technique: slot.technique as Problem['technique'],
       difficulty: slot.difficulty,
       question: template.question,
       answer: template.answer,
@@ -75,8 +90,9 @@ export function buildExam(spec: ExamSpec, seed: number): ExamItem[] {
 }
 
 /** Domain totals for the score report, computed from the blueprint. */
-export function domainTotals(spec: ExamSpec): Record<ExamDomain, number> {
-  const totals: Record<ExamDomain, number> = { algebra: 0, functions: 0, statistics: 0, geometry: 0 };
+export function domainTotals(spec: ExamSpec): Record<string, number> {
+  const totals: Record<string, number> = {};
+  for (const key of Object.keys(spec.domains)) totals[key] = 0;
   for (const slot of spec.blueprint) totals[slot.domain]++;
   return totals;
 }

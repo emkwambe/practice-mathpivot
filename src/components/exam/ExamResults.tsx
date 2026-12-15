@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle, ChevronDown, RotateCcw, XCircle, MinusCircle, Award } from 'lucide-react'
 import MathDisplay from '@/components/MathDisplay'
-import { DOMAIN_LABELS, type ExamDomain } from '@/lib/exam/blueprint'
 import type { ExamItem } from '@/lib/exam/buildExam'
 
 export interface DomainScore {
@@ -15,7 +14,8 @@ interface ExamResultsProps {
   answers: Record<number, string>
   /** Per-item correctness, computed by the caller. */
   correctMap: Record<number, boolean>
-  domainScores: Record<ExamDomain, DomainScore>
+  domainScores: Record<string, DomainScore>
+  domainLabels: Record<string, string>
   secondsUsed: number
   timed: boolean
   onRetake: () => void
@@ -41,6 +41,7 @@ export default function ExamResults({
   answers,
   correctMap,
   domainScores,
+  domainLabels,
   secondsUsed,
   timed,
   onRetake,
@@ -91,13 +92,13 @@ export default function ExamResults({
       >
         <h2 className="text-white font-semibold mb-4">Score by domain</h2>
         <div className="space-y-4">
-          {(Object.keys(domainScores) as ExamDomain[]).map((d) => {
+          {(Object.keys(domainScores) as string[]).map((d) => {
             const { correct, total } = domainScores[d]
             const dpct = total > 0 ? (correct / total) * 100 : 0
             return (
               <div key={d}>
                 <div className="flex justify-between text-[0.85rem] mb-1.5">
-                  <span className="text-[#D4D4D4] font-medium">{DOMAIN_LABELS[d]}</span>
+                  <span className="text-[#D4D4D4] font-medium">{domainLabels[d] ?? d}</span>
                   <span className="text-[#8A8A8A]">{correct}/{total} · {Math.round(dpct)}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-[#1F1F1F] overflow-hidden">
@@ -177,7 +178,7 @@ export default function ExamResults({
                   )}
                   <span className="text-[#8A8A8A] text-[0.85rem] font-mono shrink-0">#{it.n}</span>
                   <span className="text-[0.78rem] uppercase tracking-[0.06em] text-[#666] shrink-0 hidden sm:inline">
-                    {DOMAIN_LABELS[it.domain]}
+                    {domainLabels[it.domain] ?? it.domain}
                   </span>
                   <span className="flex-1" />
                   <span className="text-[0.85rem] text-[#B0B0B0]">
