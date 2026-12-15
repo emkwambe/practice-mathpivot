@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Generator from './pages/Generator'
 import Practice from './pages/Practice'
+import Exam from './pages/Exam'
 import Worksheets from './pages/Worksheets'
 import Learn from './pages/Learn'
 import About from './pages/About'
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/generator" element={<Generator />} />
         <Route path="/practice" element={<Practice />} />
+        <Route path="/exam" element={<Exam />} />
         <Route path="/worksheets" element={<Worksheets />} />
         <Route path="/learn" element={<Learn />} />
         <Route path="/about" element={<About />} />

@@ -8,6 +8,7 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/generator', label: 'Generator' },
   { to: '/practice', label: 'Practice' },
+  { to: '/exam', label: 'Exam' },
   { to: '/worksheets', label: 'Worksheets' },
   { to: '/learn', label: 'Learn' },
   { to: '/about', label: 'About' },
