@@ -30,7 +30,16 @@ practice.mathpivot.com
 
 ---
 
-## Phase 1: Deploy Calculus Practice (CURRENT)
+## Phase 1: Deploy Calculus Practice — ✅ COMPLETE (2026-12-15)
+
+**https://practice.mathpivot.com is LIVE.** Single-domain deployment serving all courses
+(Calculus + Math 1/3 EOC + Math 6/7/8 EOG + Math Fundamentals Learn curriculum, 124/124
+rich lessons). Stack: Render web service (`practice-mathpivot`, $7 starter, Node 22,
+`render.yaml` blueprint in repo, auto-deploy on push to main) + Neon Postgres + Clerk
+production instance (secondary-app config: clerk.practice.mathpivot.com, email records
+verified) + Squarespace DNS (zone migrated from Google Domains) + TLS via Google Trust
+Services (auto-renew). Verified end-to-end 2026-12-15: all routes 200, API live, CI green.
+
 
 **Status:** Code complete, needs deployment
 **Revenue:** $12/mo subscription + $19 one-time course pack
