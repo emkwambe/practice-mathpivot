@@ -18,6 +18,8 @@ const resourceLinks = [
 ]
 
 const connectLinks = [
+  { label: 'Math Coaching', href: 'https://mathpivot.com/coaches' },
+  { label: 'Math Clinics', href: 'https://mathpivot.com/#programs' },
   { label: 'GitHub', href: 'https://github.com/emkwambe/practice-mathpivot' },
   { label: 'Report Issue', href: 'https://github.com/emkwambe/practice-mathpivot/issues' },
   { label: 'Suggest Feature', href: 'https://github.com/emkwambe/practice-mathpivot/issues' },
