@@ -1556,6 +1556,248 @@ ORACLES['genRectangleDiagonals'] = (t) => {
   };
 };
 
+// ── batch 14: m3 functions & transformations ───────────────────────────────
+
+// Shared: evaluate a branch expression ("2x + 4" or "\frac{13}{x}").
+const evalBranch = (expr: string, x: number): number => {
+  const fm = expr.match(/^\\frac\{(-?\d+)\}\{x\}$/);
+  if (fm) return parseInt(fm[1]) / x;
+  return evalPoly(parsePoly(expr), x);
+};
+// Shared: parse "f(x) = \begin{cases} A & for x < T \\ B & for x >= T".
+const parsePiecewise = (q: string) => {
+  const m = q.match(/\\begin\{cases\} (.+?) & \\text\{for \} x < (-?\d+) \\\\ (.+?) & \\text\{for \} x \\geq -?\d+ \\end\{cases\}/);
+  if (!m) return null;
+  const T = parseInt(m[2]);
+  return { below: m[1], above: m[3], T, at: (x: number) => evalBranch(x < T ? m[1] : m[3], x) };
+};
+
+// Piecewise GR: f(a) + f(b), exact fraction arithmetic.
+ORACLES['genPiecewiseEvalGR'] = (t) => {
+  const P = parsePiecewise(t.question);
+  const am = (t.context ?? '').match(/f\((-?\d+)\) \+ f\((-?\d+)\)/);
+  if (!P || !am) return err('piecewise or args not found');
+  const va = P.at(parseInt(am[1])), vb = P.at(parseInt(am[2]));
+  const v = va + vb;
+  const r = Math.round(v);
+  if (Math.abs(v - r) < 1e-9) return { expected: fmt(r) };
+  // recover the exact fraction: smallest denominator d ≤ 1000 with v·d integral
+  for (let d = 2; d <= 1000; d++) {
+    const n = Math.round(v * d);
+    if (Math.abs(v * d - n) < 1e-9) {
+      const g = (a: number, b: number): number => (b === 0 ? a : g(b, a % b));
+      const gg = g(Math.abs(n), d);
+      const nn = n / gg, dd = d / gg;
+      return { expected: dd === 1 ? fmt(nn) : `${nn < 0 ? '-' : ''}\\frac{${Math.abs(nn)}}{${dd}}` };
+    }
+  }
+  return err(`could not recover fraction for ${v}`);
+};
+
+// Piecewise MC: single evaluation, branch chosen by the threshold.
+ORACLES['genPiecewiseEvalMC'] = (t) => {
+  const P = parsePiecewise(t.question);
+  const am = (t.context ?? '').match(/value of f\((-?\d+)\)/);
+  if (!P || !am) return err('piecewise or arg not found');
+  const v = P.at(parseInt(am[1]));
+  return {
+    expected: fmt(Math.round(v * 1e6) / 1e6),
+    alsoMatches: (c) => Math.abs(parseFloat(c) - v) < 1e-9,
+  };
+};
+
+// 1/x translated: g(x) = 1/(x ± h) ± v; the correct choice is identical numerically.
+ORACLES['genTranslateRecip'] = (t) => {
+  const m = (t.context ?? '').match(/translated (\d+) units? (up|down) and (\d+) units? to the (left|right)/);
+  if (!m) return err('translation not found in context');
+  const v = (m[2] === 'up' ? 1 : -1) * parseInt(m[1]);
+  const h = (m[4] === 'left' ? 1 : -1) * parseInt(m[3]); // g(x) = 1/(x + h) + v
+  const target = (x: number) => 1 / (x + h) + v;
+  const truth = (c: string) => {
+    const cm = c.match(/\\frac\{1\}\{x ([+-]) (\d+)\} ([+-]) (\d+)/);
+    if (!cm) return false;
+    const hc = (cm[1] === '-' ? -1 : 1) * parseInt(cm[2]);
+    const vc = (cm[3] === '-' ? -1 : 1) * parseInt(cm[4]);
+    return [1, 2, 5].every((x) => Math.abs(1 / (x + hc) + vc - target(x)) < 1e-9);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} identical translations`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// |x| translated: y = |x ∓ h| ± v; numeric identity.
+ORACLES['genTranslateAbs'] = (t) => {
+  const m = (t.context ?? '').match(/to the (right|left) (\d+) units? and (up|down) (\d+) units?/);
+  if (!m) return err('translation not found in context');
+  const h = (m[1] === 'right' ? 1 : -1) * parseInt(m[2]); // y = |x - h| + v
+  const v = (m[3] === 'up' ? 1 : -1) * parseInt(m[4]);
+  const target = (x: number) => Math.abs(x - h) + v;
+  const truth = (c: string) => {
+    const cm = c.match(/y = \|x ([+-]) (\d+)\| ([+-]) (\d+)/);
+    if (!cm) return false;
+    const hc = (cm[1] === '-' ? 1 : -1) * parseInt(cm[2]); // |x + a| → h = -a
+    const vc = (cm[3] === '-' ? -1 : 1) * parseInt(cm[4]);
+    return [-3, 0, 2, 7].every((x) => Math.abs(Math.abs(x - hc) + vc - target(x)) < 1e-9);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} identical translations`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Inverse of f(x) = (x - b)/d: choice g must satisfy g(f(x)) = x.
+ORACLES['genInverseLinear'] = (t) => {
+  const qm = t.question.match(/\\frac\{x - (\d+)\}\{(\d+)\}/);
+  if (!qm) return err('function not found');
+  const b = parseInt(qm[1]), d = parseInt(qm[2]);
+  const f = (x: number) => (x - b) / d;
+  const parseG = (c: string): ((x: number) => number) | null => {
+    let m = c.match(/= (\d+)x ([+-]) (\d+)$/);
+    if (m) { const D = parseInt(m[1]), M = (m[2] === '-' ? -1 : 1) * parseInt(m[3]); return (x) => D * x + M; }
+    m = c.match(/= \\frac\{x ([+-]) (\d+)\}\{(\d+)\}$/);
+    if (m) { const s = (m[1] === '-' ? -1 : 1) * parseInt(m[2]), dd = parseInt(m[3]); return (x) => (x + s) / dd; }
+    return null;
+  };
+  const truth = (c: string) => {
+    const g = parseG(c);
+    return g !== null && Math.abs(g(f(3)) - 3) < 1e-9 && Math.abs(g(f(11)) - 11) < 1e-9;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} valid inverses`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Cubic end behavior / extrema: evaluate each statement from the polynomial.
+ORACLES['genCubicBehavior'] = (t) => {
+  const P = parsePoly(t.question.replace(/^f\(x\) = /, ''));
+  const f = (x: number) => evalPoly(P, x);
+  const a3 = P.get(3) ?? 0;
+  // derivative 3a x^2 + 2b x + c
+  const A = 3 * a3, B = 2 * (P.get(2) ?? 0), C = P.get(1) ?? 0;
+  const disc = B * B - 4 * A * C;
+  let maxPt: [number, number] | null = null;
+  if (disc > 0 && A !== 0) {
+    const r1 = (-B - Math.sqrt(disc)) / (2 * A), r2 = (-B + Math.sqrt(disc)) / (2 * A);
+    const rMax = a3 > 0 ? r1 : r2; // smaller root is the max for positive lead
+    maxPt = [rMax, f(rMax)];
+  }
+  const truth = (c: string): boolean => {
+    if (c === 'As x → −∞, y → −∞') return a3 > 0;
+    if (c === 'As x → −∞, y → ∞') return a3 < 0;
+    if (c === 'As x → ∞, y → ∞') return a3 > 0;
+    if (c === 'As x → ∞, y → −∞') return a3 < 0;
+    const mm = c.match(/relative (maximum|minimum) at about \((-?\d+), (-?\d+)\)/);
+    if (mm) {
+      if (!maxPt) return false;
+      const isMax = mm[1] === 'maximum';
+      // maxPt holds the max; the min is the other critical point
+      if (isMax) return Math.abs(parseInt(mm[2]) - maxPt[0]) < 0.5 && Math.abs(parseInt(mm[3]) - maxPt[1]) < 1;
+      const r1 = (-B - Math.sqrt(disc)) / (2 * A), r2 = (-B + Math.sqrt(disc)) / (2 * A);
+      const rMin = a3 > 0 ? r2 : r1;
+      return Math.abs(parseInt(mm[2]) - rMin) < 0.5 && Math.abs(parseInt(mm[3]) - f(rMin)) < 1;
+    }
+    return false;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} true statements`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Shared: extract (px, py) polyline points + axis calibration from a stemSvg.
+const parseGraphSvg = (svg: string) => {
+  const pm = svg.match(/<path d="M([\d.,L ]+)"/);
+  if (!pm) return null;
+  const pts = [...pm[1].matchAll(/([\d.]+),([\d.]+)/g)].map((m) => [parseFloat(m[1]), parseFloat(m[2])] as [number, number]);
+  const boldV = svg.match(/<line x1="([\d.]+)" y1="0" x2="[\d.]+" y2="240" stroke="currentColor" stroke-opacity="0\.6"/);
+  const boldH = svg.match(/<line x1="0" y1="([\d.]+)" x2="240" y2="[\d.]+" stroke="currentColor" stroke-opacity="0\.6"/);
+  const vGrid = [...svg.matchAll(/<line x1="([\d.]+)" y1="0" x2="[\d.]+" y2="240" stroke="currentColor" stroke-opacity="0\.12"/g)].map((m) => parseFloat(m[1])).sort((a, b) => a - b);
+  const hGrid = [...svg.matchAll(/<line x1="0" y1="([\d.]+)" x2="240" y2="[\d.]+" stroke="currentColor" stroke-opacity="0\.12"/g)].map((m) => parseFloat(m[1])).sort((a, b) => a - b);
+  if (vGrid.length < 2 || hGrid.length < 2) return null;
+  const xStep = (vGrid[vGrid.length - 1] - vGrid[0]) / (vGrid.length - 1);
+  const yStep = (hGrid[hGrid.length - 1] - hGrid[0]) / (hGrid.length - 1);
+  const x0 = boldV ? parseFloat(boldV[1]) : 120;
+  const y0 = boldH ? parseFloat(boldH[1]) : 120;
+  return { pts, x0, y0, xStep, yStep };
+};
+
+// Quartic graph ID: x-intercepts of the drawn path must be the choice's roots.
+ORACLES['genQuarticGraphId'] = (t) => {
+  const svg = (t as any).stemSvg as string | undefined;
+  if (!svg) return err('no stemSvg');
+  const G = parseGraphSvg(svg);
+  if (!G) return err('could not parse graph');
+  // intercepts: path crossings/touches of the horizontal axis (touch = exact hit)
+  const roots: number[] = [];
+  let lastSign = 0, lastPx = 0, lastRel = 0;
+  for (const [px, py] of G.pts) {
+    const rel = py - G.y0; // negative = above axis (positive data y)
+    const s = Math.abs(rel) < 0.3 ? 0 : Math.sign(rel);
+    if (s === 0) {
+      if (lastSign !== 0) { roots.push((px - G.x0) / G.xStep); lastSign = 0; }
+      continue;
+    }
+    if (lastSign !== 0 && s !== lastSign) {
+      roots.push((px - rel * (px - lastPx) / (rel - lastRel) - G.x0) / G.xStep);
+    }
+    lastSign = s; lastPx = px; lastRel = rel;
+  }
+  // dedupe roots closer than 0.1 units
+  const deduped = roots.filter((r, i) => i === 0 || Math.abs(r - roots[i - 1]) > 0.1);
+  if (deduped.length < 2) return err(`found ${deduped.length} intercepts`);
+  const rootsOf = (c: string): number[] => {
+    const P = parsePoly(c.replace(/^[a-z]\(x\) = /, ''));
+    const f = (x: number) => evalPoly(P, x);
+    const rs: number[] = [];
+    let px = -10, pf = f(-10);
+    for (let x = -9.98; x <= 10; x += 0.02) {
+      const fx = f(x);
+      if (pf * fx < 0) {
+        let lo = px, hi = x;
+        for (let i = 0; i < 50; i++) {
+          const mid = (lo + hi) / 2;
+          if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid;
+        }
+        rs.push((lo + hi) / 2);
+      }
+      px = x; pf = fx;
+    }
+    return rs;
+  };
+  const truth = (c: string) => {
+    const rs = rootsOf(c);
+    if (rs.length !== deduped.length) return false;
+    const sorted = [...rs].sort((a, b) => a - b);
+    const gi = [...deduped].sort((a, b) => a - b);
+    return gi.every((r, i) => Math.abs(r - sorted[i]) < 0.15);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} choices match graphed zeros`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Graph arithmetic: read f values off the drawn polyline, interpolate linearly.
+ORACLES['genGraphArithmetic'] = (t) => {
+  const svg = (t as any).stemSvg as string | undefined;
+  const em = (t.context ?? '').match(/f\((-?\d+)\) \+ (\d+)f\((-?\d+)\) - f\((-?\d+)\)/);
+  if (!svg || !em) return err('svg or expression not found');
+  const G = parseGraphSvg(svg);
+  if (!G) return err('could not parse graph');
+  const at = (x: number): number => {
+    const px = G.x0 + x * G.xStep;
+    for (let i = 1; i < G.pts.length; i++) {
+      const [px1, py1] = G.pts[i - 1], [px2, py2] = G.pts[i];
+      if (px >= px1 && px <= px2) {
+        const frac = px2 === px1 ? 0 : (px - px1) / (px2 - px1);
+        return (G.y0 - (py1 + frac * (py2 - py1))) / G.yStep;
+      }
+    }
+    return NaN;
+  };
+  const vs = [at(parseInt(em[1])), at(parseInt(em[3])), at(parseInt(em[4]))];
+  if (vs.some((v) => !Number.isFinite(v) || Math.abs(v - Math.round(v)) > 0.08)) return err(`non-integer graph reads ${vs}`);
+  const v = Math.round(vs[0]) + parseInt(em[2]) * Math.round(vs[1]) - Math.round(vs[2]);
+  return { expected: fmt(v) };
+};
+
 // ── audit engine ────────────────────────────────────────────────────────────
 
 const SUBJECT_MAPS: Record<string, Record<string, ProblemFactory[]>> = {

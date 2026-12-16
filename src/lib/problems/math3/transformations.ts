@@ -19,7 +19,7 @@ export const genPiecewiseEvalGR: ProblemFactory = (rng) => {
   const v1 = K / x1;
   const v2 = a * x2 + b;
   const total = v1 + v2;
-  const ans = Number.isInteger(total) ? num(total) : frac(Math.round(total * 100), 100);
+  const ans = Number.isInteger(total) ? num(total) : frac(K + v2 * c, c); // exact: K/c + v2 = (K + v2·c)/c
   return {
     itemType: 'GR',
     context: `A function is shown. What is the value of f(${x1}) + f(${x2})?`,
@@ -44,12 +44,16 @@ export const genPiecewiseEvalMC: ProblemFactory = (rng) => {
   // f(x) = x^2 - q for x < c ; ax + b for x >= c
   const v = x * x - q;
   const correct = num(v);
-  const m = mc(rng, correct, [
+  // extra candidates + filter: a*x+b can coincide with v for some draws
+  const distractors = [
     num(a * x + b),
     num(x * x + q),
-    num(-(x * x - q)),
+    num(-v),
     num(a * x - b),
-  ]);
+    num(v + 2),
+    num(v - 2),
+  ].filter((d) => d !== correct);
+  const m = mc(rng, correct, distractors);
   return {
     itemType: 'MC',
     context: `A piecewise function is shown. What is the value of f(${x})?`,
