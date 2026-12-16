@@ -21,18 +21,28 @@ function mcUnique(rng: Parameters<typeof mc>[0], correct: string, candidates: st
 // ── Q19-style GR (money): mean of weekly deposits, nearest cent ─────────
 export const genMeanDeposits: ProblemFactory = (rng) => {
   const cents = () => randInt(rng, 1500, 6500);
-  const vals = [cents(), cents(), cents(), cents()];
-  const mean = vals.reduce((s, v) => s + v, 0) / 4 / 100;
-  const answer = mean.toFixed(2);
+  // Avoid sums ≡ 2 (mod 4): the exact mean then lands on a half-cent tie
+  // (X.XX5), where Math.round/toFixed floating-point behavior can disagree
+  // with exact decimal rounding — the key must be unambiguous.
+  let vals: number[] = [];
+  let sumCents = 0;
+  for (let tries = 0; tries < 100; tries++) {
+    vals = [cents(), cents(), cents(), cents()];
+    sumCents = vals.reduce((s, v) => s + v, 0);
+    if (sumCents % 4 !== 2) break;
+  }
+  const answerCents = Math.round(sumCents / 4); // integer-safe rounding
+  const answer = (answerCents / 100).toFixed(2);
   const fmt = (c: number) => `$${(c / 100).toFixed(2)}`;
+  const sumDisplay = (sumCents / 100).toFixed(2);
   return {
     itemType: 'GR',
     context: `Lisa deposited money into her savings account each week for four weeks: ${vals.map(fmt).join(', ')}. To the nearest cent, what was Lisa's mean weekly deposit? (Express the answer as dollars.cents.)`,
     question: '\\text{mean deposit} = ?',
     answer,
     steps: [
-      { number: 1, description: 'Add the deposits.', math: `\\text{sum} = \\$${(vals.reduce((s, v) => s + v, 0) / 100).toFixed(2)}` },
-      { number: 2, description: 'Divide by 4 and round to the nearest cent.', math: `\\$${(vals.reduce((s, v) => s + v, 0) / 100).toFixed(2)} \\div 4 = \\$${answer}` },
+      { number: 1, description: 'Add the deposits.', math: `\\text{sum} = \\$${sumDisplay}` },
+      { number: 2, description: 'Divide by 4 and round to the nearest cent.', math: `\\$${sumDisplay} \\div 4 = \\$${answer}` },
     ],
     hints: ['Mean = total ÷ number of weeks. Round only at the end.'],
     timeEstimate: 70,

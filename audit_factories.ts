@@ -807,6 +807,80 @@ const ORACLES: Record<string, Oracle> = {
     const dy = parseInt(m[3]) - parseInt(m[4]);
     return { expected: fmt(Math.round(Math.sqrt(dx * dx + dy * dy) * 1e6) / 1e6) };
   },
+
+  // ── batch 7: g6 statistics/number system + g7 probability ────────────────
+
+  // Mean of the dollar amounts listed in context, to the cent (integer cents).
+  genMeanDeposits: (t) => {
+    const amounts = [...(t.context ?? '').matchAll(/\$(\d+)\.(\d{2})/g)].map((m) => parseInt(m[1]) * 100 + parseInt(m[2]));
+    if (amounts.length < 2) return err(`parsed ${amounts.length} amounts`);
+    const sumCents = amounts.reduce((s, a) => s + a, 0);
+    if (sumCents % 4 === 2) return err('half-cent tie'); // factory must avoid these
+    const v = Math.round(sumCents / 4) / 100;
+    return { expected: v.toFixed(2) };
+  },
+
+  // 5 scores + target average → x >= 6*target - sum.
+  genLowestScoreSix: (t) => {
+    const m = (t.context ?? '').match(/scores on 5 quizzes: ([\d, ]+)\..*?at least (\d+)/);
+    if (!m) return err('scores not found in context');
+    const sum = m[1].split(',').reduce((s, v) => s + parseInt(v.trim()), 0);
+    const x = 6 * parseInt(m[2]) - sum;
+    return {
+      expected: fmt(x),
+      alsoMatches: (c) => parseInt(c) === x, // asks for the LOWEST such score
+    };
+  },
+
+  // N ÷ d exact division.
+  genLongDivision: (t) => {
+    const m = t.question.match(/(\d+) \\div (\d+)/);
+    if (!m) return err('expression not found');
+    const v = parseInt(m[1]) / parseInt(m[2]);
+    return { expected: fmt(Math.round(v * 1e6) / 1e6) };
+  },
+
+  // (w n1/d1) ÷ (n2/d2) mixed-number division.
+  genMixedDivFraction: (t) => {
+    const m = t.question.match(/(\d+) \\frac\{(\d+)\}\{(\d+)\} \\div \\frac\{(\d+)\}\{(\d+)\}/);
+    if (!m) return err('expression not found');
+    const dividend = parseInt(m[1]) + parseInt(m[2]) / parseInt(m[3]);
+    const divisor = parseInt(m[4]) / parseInt(m[5]);
+    return { expected: fmt(Math.round((dividend / divisor) * 1e6) / 1e6) };
+  },
+
+  // Cube event AND coin flip: count cube outcomes / 6 × 1/2, reduced.
+  genCubeCoinCompound: (t) => {
+    const ctx = t.context ?? '';
+    let cubeOutcomes = 0;
+    if (ctx.includes('an even number')) cubeOutcomes = 3;
+    else if (ctx.includes('an odd number')) cubeOutcomes = 3;
+    else {
+      const gt = ctx.match(/greater than (\d+)/);
+      const lt = ctx.match(/less than (\d+)/);
+      const or2 = ctx.match(/rolling a (\d) OR a (\d)/);
+      if (gt) cubeOutcomes = 6 - parseInt(gt[1]);
+      else if (lt) cubeOutcomes = parseInt(lt[1]) - 1;
+      else if (or2) cubeOutcomes = or2[1] === or2[2] ? 1 : 2;
+      else return err('cube event not found');
+    }
+    // cubeOutcomes/6 × 1/2 = cubeOutcomes/12, reduce
+    const g = (a: number, b: number): number => (b === 0 ? a : g(b, a % b));
+    const n = cubeOutcomes, d = 12;
+    const gg = g(n, d);
+    return { expected: `${n / gg}/${d / gg}` };
+  },
+
+  // P(not) = 1 - n/d, reduced.
+  genProbComplement: (t) => {
+    const m = t.question.match(/1 - (\d+)\/(\d+)/);
+    if (!m) return err('expression not found');
+    const n = parseInt(m[1]), d = parseInt(m[2]);
+    const g = (a: number, b: number): number => (b === 0 ? a : g(b, a % b));
+    const num2 = d - n;
+    const gg = g(num2, d);
+    return { expected: `${num2 / gg}/${d / gg}` };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────
