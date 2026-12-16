@@ -1053,6 +1053,129 @@ const ORACLES: Record<string, Oracle> = {
   },
 };
 
+// ── batch 10 oracles (registered after the main map; two share a name) ──────
+
+// Annulus: area = π(R² − r²) from the two diameters in context.
+ORACLES['genAnnulus'] = (t) => {
+  const m = (t.context ?? '').match(/diameter of (\d+) meters.*?diameter of (\d+) meters/);
+  if (!m) return err('diameters not found');
+  const R = parseInt(m[1]) / 2, r = parseInt(m[2]) / 2;
+  const coef = R * R - r * r;
+  return {
+    expected: `${fmt(coef)}\\pi`,
+    alsoMatches: (c) => c === `${fmt(coef)}\\pi`,
+  };
+};
+
+// Inscribed angle θ → minor arc = 2θ.
+ORACLES['genArcFromInscribed'] = (t) => {
+  const m = t.question.match(/\\angle MPR = (\d+)\^\\circ/);
+  if (!m) return err('angle not found');
+  return { expected: fmt(2 * parseInt(m[1])) };
+};
+
+// Central angle θ → inscribed angle = θ/2.
+ORACLES['genInscribedFromCentral'] = (t) => {
+  const m = t.question.match(/\\angle GOF = (\d+)\^\\circ/);
+  if (!m) return err('angle not found');
+  return { expected: fmt(parseInt(m[1]) / 2) };
+};
+
+// g8: unique choice-table whose slope exceeds the threshold.
+ORACLES['genCompareSlopes'] = (t) => {
+  const m = t.question.match(/m > (\d+)/);
+  if (!m) return err('threshold not found');
+  const threshold = parseInt(m[1]);
+  const slopeOf = (c: string) => {
+    const rows = parseTable(c);
+    if (rows.length < 2) return null;
+    return (rows[1][1] - rows[0][1]) / (rows[1][0] - rows[0][0]);
+  };
+  const truth = (c: string) => { const s = slopeOf(c); return s !== null && s > threshold; };
+  const trueChoices = (t.choices ?? []).filter(truth);
+  if (trueChoices.length !== 1) return err(`${trueChoices.length} tables above threshold`);
+  return { expected: trueChoices[0], alsoMatches: truth };
+};
+
+// g8: unique choice-table whose unit cost is below the threshold.
+ORACLES['genCompareUnitCost'] = (t) => {
+  const m = t.question.match(/unit cost\} < ([\d.]+)/);
+  if (!m) return err('threshold not found');
+  const threshold = parseFloat(m[1]);
+  const costOf = (c: string) => {
+    const rows = parseTable(c);
+    if (rows.length < 1) return null;
+    return rows[0][1] / rows[0][0];
+  };
+  const truth = (c: string) => { const s = costOf(c); return s !== null && s < threshold; };
+  const trueChoices = (t.choices ?? []).filter(truth);
+  if (trueChoices.length !== 1) return err(`${trueChoices.length} tables below threshold`);
+  return { expected: trueChoices[0], alsoMatches: truth };
+};
+
+// m3: evaluate each candidate function's average rate on [a, b]; unique max.
+ORACLES['math3-eoc/genRateCompare'] = (t) => {
+  const im = (t.context ?? '').match(/interval (\d+) ≤ x ≤ (\d+)/);
+  if (!im) return err('interval not found');
+  const a = parseInt(im[1]), b = parseInt(im[2]);
+  const evalFn = (c: string): number | null => {
+    const body = c.replace(/^[a-z]\(x\) = /, '');
+    let m2 = body.match(/^(\d+)x\^3 \+ (\d+)x ([+-]) (\d+)$/);
+    if (m2) { const f = (x: number) => parseInt(m2![1]) * x ** 3 + parseInt(m2![2]) * x + (m2![3] === '-' ? -1 : 1) * parseInt(m2![4]); return (f(b) - f(a)) / (b - a); }
+    m2 = body.match(/^x\^2 \+ (\d+)x \+ (\d+)$/);
+    if (m2) { const f = (x: number) => x * x + parseInt(m2![1]) * x + parseInt(m2![2]); return (f(b) - f(a)) / (b - a); }
+    m2 = body.match(/^(\d+)x \+ (\d+)$/);
+    if (m2) return parseInt(m2[1]);
+    m2 = body.match(/^(\d+)\^x$/);
+    if (m2) { const B = parseInt(m2[1]); return (Math.pow(B, b) - Math.pow(B, a)) / (b - a); }
+    return null;
+  };
+  const rates = (t.choices ?? []).map((c) => ({ c, r: evalFn(c) }));
+  if (rates.some((x) => x.r === null)) return err('unparseable choice function');
+  const max = Math.max(...rates.map((x) => x.r!));
+  const winners = rates.filter((x) => Math.abs(x.r! - max) < 1e-9);
+  if (winners.length !== 1) return err(`${winners.length} tied max rates`);
+  return { expected: winners[0].c, alsoMatches: (c) => { const r = evalFn(c); return r !== null && Math.abs(r - max) < 1e-9; } };
+};
+
+// g7: read the graphed swimmer's rate off the stemSvg line, calibrated by the
+// gridlines, and compare with the stated rate.
+ORACLES['math7-eog/genRateCompare'] = (t) => {
+  const cm = (t.context ?? '').match(/constant rate of (\d+) laps per minute/);
+  const svg = (t as any).stemSvg as string | undefined;
+  if (!cm || !svg) return err('context rate or svg not found');
+  const stated = parseInt(cm[1]);
+  // calibration: vertical gridlines (opacity 0.12, full-height) give x scale
+  const vGrid = [...svg.matchAll(/<line x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)" y2="[\d.]+" [^>]*stroke-opacity="0\.12"\/>/g)]
+    .map((m) => ({ x1: parseFloat(m[1]), y1: 0, x2: parseFloat(m[2]), y2: 0 }));
+  void vGrid;
+  // simpler: the data line is the only stroke-width 2.4 line
+  const dl = svg.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="currentColor" stroke-width="2\.4"/);
+  if (!dl) return err('data line not found');
+  const [px1, py1, px2, py2] = dl.slice(1).map(Number);
+  // axis calibration from the SVG geometry: origin at (34, 206); derive scales
+  // from gridline spacing: x gridlines 34 + k*47.2 per unit; y gridlines step 3 per 38.8px
+  const xGrid = [...svg.matchAll(/<line x1="([\d.]+)" y1="12\.0" x2="[\d.]+" y2="206\.0" stroke="currentColor" stroke-width="1" stroke-opacity="0\.12"\/>/g)].map((m) => parseFloat(m[1])).sort((a, b) => a - b);
+  const yGrid = [...svg.matchAll(/<line x1="34\.0" y1="([\d.]+)" x2="270\.0" y2="[\d.]+" stroke="currentColor" stroke-width="1" stroke-opacity="0\.12"\/>/g)].map((m) => parseFloat(m[1])).sort((a, b) => b - a);
+  if (xGrid.length < 2 || yGrid.length < 2) return err('gridlines not found');
+  const xStep = (xGrid[xGrid.length - 1] - xGrid[0]) / (xGrid.length - 1); // px per x unit
+  const yLabels = [...svg.matchAll(/<text x="28\.0" y="[\d.]+"[^>]*>(\d+)<\/text>/g)].map((m) => parseInt(m[1])).sort((a, b) => a - b);
+  const yValStep = yLabels.length >= 2 ? yLabels[1] - yLabels[0] : 3;
+  const yPxStep = Math.abs(yGrid[0] - yGrid[1]); // px between gridlines
+  const toData = (px: number, py: number): [number, number] => [
+    (px - xGrid[0]) / xStep,
+    ((yGrid[0] - py) / yPxStep) * yValStep, // yGrid[0] is the bottom (value 0) gridline
+  ];
+  const [xa, ya] = toData(px1, py1);
+  const [xb, yb] = toData(px2, py2);
+  const graphRate = (yb - ya) / (xb - xa);
+  const diff = graphRate - stated;
+  if (Math.abs(diff) < 0.05) return { expected: 'They swim at the same rate' };
+  return {
+    expected: diff > 0 ? 'The swimmer shown in the graph' : `The swimmer who swims ${stated} laps per minute`,
+  };
+};
+
 // ── audit engine ────────────────────────────────────────────────────────────
 
 const SUBJECT_MAPS: Record<string, Record<string, ProblemFactory[]>> = {
@@ -1074,7 +1197,7 @@ for (const [subject, techs] of Object.entries(SUBJECT_MAPS)) {
   for (const [tech, factories] of Object.entries(techs)) {
     for (const factory of factories) {
       const name = factory.name || '(anon)';
-      const oracle = ORACLES[name];
+      const oracle = ORACLES[`${subject}/${name}`] ?? ORACLES[name];
       const tag = `${subject}/${tech}/${name}`;
       if (seen.has(tag)) continue;
       seen.add(tag);
