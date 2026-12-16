@@ -410,6 +410,119 @@ const ORACLES: Record<string, Oracle> = {
     const v = Math.round((parseInt(m[1]) * parseFloat(m[2]) - parseFloat(m[3])) * 100) / 100;
     return { expected: v.toFixed(2) };
   },
+
+  // ── batch 3 ───────────────────────────────────────────────────────────────
+
+  // A(Bx ± C) = D(Ex ± F) → expand and solve.
+  genSolveBothSides: (t) => {
+    const m = t.question.match(/(\d+)\((\d*)x ([+-]) (\d+)\) = (\d+)\((\d*)x ([+-]) (\d+)\)/);
+    if (!m) return err('equation not found');
+    const A = parseInt(m[1]), B = m[2] === '' ? 1 : parseInt(m[2]), C = (m[3] === '-' ? -1 : 1) * parseInt(m[4]);
+    const D = parseInt(m[5]), E = m[6] === '' ? 1 : parseInt(m[6]), F = (m[7] === '-' ? -1 : 1) * parseInt(m[8]);
+    const x = (D * F - A * C) / (A * B - D * E);
+    return { expected: fmt(Math.round(x * 1e6) / 1e6) };
+  },
+
+  // 2L + 2(L - k) = P → L = (P + 2k)/4.
+  genPerimeterWord: (t) => {
+    const m = t.question.match(/2L \+ 2\(L - (\d+)\) = (\d+)/);
+    if (!m) return err('equation not found');
+    const L = (parseInt(m[2]) + 2 * parseInt(m[1])) / 4;
+    return { expected: fmt(L) };
+  },
+
+  // Ax + B = C or A(x ± B) = C.
+  genSolveSimple: (t) => {
+    let m = t.question.match(/(\d+)x ([+-]) (\d+) = (-?\d+)/);
+    if (m) {
+      const x = (parseInt(m[4]) - (m[2] === '-' ? -1 : 1) * parseInt(m[3])) / parseInt(m[1]);
+      return { expected: fmt(Math.round(x * 1e6) / 1e6) };
+    }
+    m = t.question.match(/(\d+)\(x ([+-]) (\d+)\) = (-?\d+)/);
+    if (!m) return err('equation not found');
+    const x = (parseInt(m[4]) / parseInt(m[1]) - (m[2] === '-' ? -1 : 1) * parseInt(m[3]));
+    return { expected: fmt(Math.round(x * 1e6) / 1e6) };
+  },
+
+  // F + Rx ≤ B → floor((B - F)/R).
+  genBudgetMax: (t) => {
+    const m = t.question.match(/([\d.]+) \+ ([\d.]+)x \\leq ([\d.]+)/);
+    if (!m) return err('inequality not found');
+    const v = (parseFloat(m[3]) - parseFloat(m[1])) / parseFloat(m[2]);
+    return { expected: fmt(Math.floor(v + 1e-9)) };
+  },
+
+  // P = 2(ax + b) + 2x → (2a+2)x + 2b.
+  genPerimeterExpression: (t) => {
+    const m = t.question.match(/P = 2\((\d*)x \+ (\d+)\) \+ 2x/);
+    if (!m) return err('expression not found');
+    const a = m[1] === '' ? 1 : parseInt(m[1]);
+    const b = parseInt(m[2]);
+    const expected = `${2 * a + 2}x + ${2 * b}`;
+    const fits = (c: string) => {
+      const cm = c.match(/^(\d+)x \+ (\d+)$/);
+      return !!cm && parseInt(cm[1]) === 2 * a + 2 && parseInt(cm[2]) === 2 * b;
+    };
+    return { expected, alsoMatches: fits };
+  },
+
+  // a_{n+1} = a_n ± d, a_1 = v → a_n = dn + (v - d).
+  genRecursiveExplicit: (t) => {
+    const m = t.question.match(/a_\{n\+1\} = a_n ([+-]) (\d+), \\quad a_1 = (-?\d+)/);
+    if (!m) return err('recursion not found');
+    const d = (m[1] === '-' ? -1 : 1) * parseInt(m[2]);
+    const v = parseInt(m[3]);
+    const b = v - d;
+    const dStr = d === 1 ? '' : d === -1 ? '-' : String(d);
+    const expected = `a_n = ${dStr}n ${b >= 0 ? '+' : '-'} ${Math.abs(b)}`;
+    const fits = (c: string) => {
+      const cm = c.match(/a_n = (-?\d*)n ([+-]) (\d+)/);
+      if (!cm) return false;
+      const dc = cm[1] === '' ? 1 : cm[1] === '-' ? -1 : parseInt(cm[1]);
+      const bc = (cm[2] === '-' ? -1 : 1) * parseInt(cm[3]);
+      return dc === d && bc === b;
+    };
+    return { expected, alsoMatches: fits };
+  },
+
+  // m(x) = g(x) - h(x) from context coefficients.
+  genSavingsDiff: (t) => {
+    const m = (t.context ?? '').match(/g\(x\) = ([\d.]+)x \+ ([\d.]+).*h\(x\) = ([\d.]+)x \+ ([\d.]+)/);
+    if (!m) return err('functions not found in context');
+    const p = Math.round((parseFloat(m[1]) - parseFloat(m[3])) * 100) / 100;
+    const q = Math.round((parseFloat(m[2]) - parseFloat(m[4])) * 100) / 100;
+    const expected = `m(x) = ${p.toFixed(2)}x + ${q.toFixed(2)}`;
+    const fits = (c: string) => {
+      const cm = c.match(/m\(x\) = ([\d.]+)x \+ ([\d.]+)/);
+      return !!cm && Math.abs(parseFloat(cm[1]) - p) < 1e-9 && Math.abs(parseFloat(cm[2]) - q) < 1e-9;
+    };
+    return { expected, alsoMatches: fits };
+  },
+
+  // Cost table (fee + hourly) → initial fee is the y-intercept.
+  genInitialFee: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length < 2) return err(`parsed ${rows.length} rows`);
+    const slope = (rows[1][1] - rows[0][1]) / (rows[1][0] - rows[0][0]);
+    const b = rows[0][1] - slope * rows[0][0];
+    return { expected: fmt(Math.round(b * 1e6) / 1e6) };
+  },
+
+  // f(x) = -ax^2 + bx → jump distance is the nonzero root b/a.
+  genProjectileRoots: (t) => {
+    const m = t.question.match(/f\(x\) = -(\d*)x\^2 \+ (\d+)x/);
+    if (!m) return err('function not found');
+    const a = m[1] === '' ? 1 : parseInt(m[1]);
+    return { expected: fmt(parseInt(m[2]) / a) };
+  },
+
+  // h(x) = -16x^2 + bx + c → max height c + b^2/64.
+  genVertexMax: (t) => {
+    const m = t.question.match(/h\(x\) = -16x\^2 \+ (\d+)x \+ (\d+)/);
+    if (!m) return err('function not found');
+    const b = parseInt(m[1]), c = parseInt(m[2]);
+    return { expected: fmt(c + (b * b) / 64) };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────

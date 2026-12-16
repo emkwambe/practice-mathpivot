@@ -8,7 +8,7 @@ import { num, frac, linExpr, mc } from './latex';
 // ── Q23-style GR: a(bx + c) = d(ex + f), solution may be decimal/fraction ──
 export const genSolveBothSides: ProblemFactory = (rng, difficulty) => {
   // pick target solution
-  const x0 =
+  let x0 =
     difficulty === 'easy'
       ? randNonZero(rng, -6, 8)
       : difficulty === 'medium'
@@ -33,7 +33,7 @@ export const genSolveBothSides: ProblemFactory = (rng, difficulty) => {
       break;
     }
   }
-  if (f === 0) { a = 3; b = 2; c = -9; d = 9; e = 4; f = 8; } // deterministic fallback
+  if (f === 0) { a = 3; b = 2; c = -9; d = 9; e = 4; f = 8; x0 = -3.3; } // deterministic fallback — x0 must track the fallback equation's actual solution
 
   const lhs = `${a}(${linExpr(b, c, 'x')})`;
   const rhsS = `${d}(${linExpr(e, f, 'x')})`;
