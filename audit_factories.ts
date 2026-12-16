@@ -953,6 +953,104 @@ const ORACLES: Record<string, Oracle> = {
     const v = temps.reduce((s, x) => s + x, 0) / temps.length;
     return { expected: fmt(Math.round(v * 1e6) / 1e6) };
   },
+
+  // ── batch 9: m1 exponents/geometry + m3 polynomials ──────────────────────
+
+  // Power tower: product of all numeric exponents.
+  genPowerTower: (t) => {
+    const exps = [...t.question.matchAll(/\^\{(\d+)\}/g)].map((m) => parseInt(m[1]));
+    if (exps.length < 2) return err(`parsed ${exps.length} exponents`);
+    return { expected: fmt(exps.reduce((s, e) => s * e, 1)) };
+  },
+
+  // Midpoint: Q = 2M − P, coordinates from context.
+  genMidpointEndpoint: (t) => {
+    const m = (t.context ?? '').match(/P is located at \((-?\d+), (-?\d+)\) and M is located at \((-?\d+), (-?\d+)\)/);
+    if (!m) return err('points not found in context');
+    const qx = 2 * parseInt(m[3]) - parseInt(m[1]);
+    const qy = 2 * parseInt(m[4]) - parseInt(m[2]);
+    return {
+      expected: `(${qx}, ${qy})`,
+      alsoMatches: (c) => c === `(${qx}, ${qy})`,
+    };
+  },
+
+  // Parallel line: the correct pair of points has the same slope.
+  genParallelPoints: (t) => {
+    let slope = NaN;
+    let m = t.question.match(/y = (\d+) - (\d+)x/);
+    if (m) slope = -parseInt(m[2]);
+    else {
+      m = t.question.match(/y = (\d+)x ([+-]) (\d+)/);
+      if (m) slope = parseInt(m[1]);
+    }
+    if (!Number.isFinite(slope)) return err('line not found');
+    const pairSlope = (c: string) => {
+      const cm = c.match(/\((-?\d+(?:\.\d+)?), (-?\d+(?:\.\d+)?)\) \\text\{ and \} \((-?\d+(?:\.\d+)?), (-?\d+(?:\.\d+)?)\)/);
+      if (!cm) return null;
+      const [x1, y1, x2, y2] = cm.slice(1).map(Number);
+      return (y2 - y1) / (x2 - x1);
+    };
+    const matches = (t.choices ?? []).filter((c) => {
+      const s = pairSlope(c);
+      return s !== null && Math.abs(s - slope) < 1e-9;
+    });
+    if (matches.length !== 1) return err(`${matches.length} parallel pairs`);
+    return { expected: matches[0], alsoMatches: (c) => { const s = pairSlope(c); return s !== null && Math.abs(s - slope) < 1e-9; } };
+  },
+
+  // Perpendicular to y = sx + c through (x0, y0) → b = y0 + x0/s.
+  genPerpIntercept: (t) => {
+    const pm = (t.context ?? '').match(/point \((-?\d+), (-?\d+)\)/);
+    const qm = t.question.match(/\\perp \\ y = (?:(\\frac\{(\d+)\}\{(\d+)\})|(\d+))?x/);
+    if (!pm || !qm) return err('point or line not found');
+    const s = qm[2] ? parseInt(qm[2]) / parseInt(qm[3]) : qm[4] ? parseInt(qm[4]) : 1;
+    const b = parseInt(pm[2]) + parseInt(pm[1]) / s;
+    return { expected: fmt(Math.round(b * 1e6) / 1e6) };
+  },
+
+  // Difference of squares: Ax^2 − By^2 with A,B perfect squares.
+  genDiffSquares: (t) => {
+    const m = t.question.match(/(?:(\d+)x|x)\^2 - (\d+)y\^2/);
+    if (!m) return err('expression not found');
+    const A = m[1] ? parseInt(m[1]) : 1;
+    const B = parseInt(m[2]);
+    const a = Math.sqrt(A), b = Math.sqrt(B);
+    if (!Number.isInteger(a) || !Number.isInteger(b)) return err('not perfect squares');
+    const aS = a === 1 ? 'x' : `${a}x`;
+    const expected = `(${aS} - ${b}y)(${aS} + ${b}y)`;
+    const fits = (c: string) => {
+      const cm = c.match(/\((\d*)x ([+-]) (\d+)y\)\((\d*)x ([+-]) (\d+)y\)/);
+      if (!cm) return false;
+      const p = cm[1] === '' ? 1 : parseInt(cm[1]);
+      const r = cm[4] === '' ? 1 : parseInt(cm[4]);
+      const s1 = cm[2] === '-' ? -1 : 1, s2 = cm[5] === '-' ? -1 : 1;
+      const q = parseInt(cm[3]), sCoef = parseInt(cm[6]);
+      return p * r === A && s1 * s2 * q * sCoef === -B && s2 * p * sCoef + s1 * q * r === 0;
+    };
+    return { expected, alsoMatches: fits };
+  },
+
+  // Polynomial division with zero remainder.
+  genPolyDivision: (t) => {
+    const m = t.question.match(/\((\d+)x\^2 ([+-]) (\d+)x ([+-]) (\d+)\) \\div \((\d+)x ([+-]) (\d+)\)/);
+    if (!m) return err('expression not found');
+    const A = parseInt(m[1]);
+    const B = (m[2] === '-' ? -1 : 1) * parseInt(m[3]);
+    const C = (m[4] === '-' ? -1 : 1) * parseInt(m[5]);
+    const D = parseInt(m[6]);
+    const E = (m[7] === '-' ? -1 : 1) * parseInt(m[8]);
+    const q = A / D;
+    const r = (B - E * q) / D;
+    if (Math.abs(C - E * r) > 1e-9) return err('nonzero remainder');
+    const expected = `${fmt(q)}x ${r >= 0 ? '+' : '-'} ${fmt(Math.abs(r))}`;
+    const fits = (c: string) => {
+      const cm = c.match(/(-?\d+)x ([+-]) (\d+)/);
+      if (!cm) return false;
+      return parseInt(cm[1]) === q && (cm[2] === '-' ? -1 : 1) * parseInt(cm[3]) === r;
+    };
+    return { expected, alsoMatches: fits };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────
