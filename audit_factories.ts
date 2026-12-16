@@ -1704,9 +1704,9 @@ ORACLES['genCubicBehavior'] = (t) => {
 
 // Shared: extract (px, py) polyline points + axis calibration from a stemSvg.
 const parseGraphSvg = (svg: string) => {
-  const pm = svg.match(/<path d="M([\d.,L ]+)"/);
+  const pm = svg.match(/<path d="M([\d.,L -]+)"/);
   if (!pm) return null;
-  const pts = [...pm[1].matchAll(/([\d.]+),([\d.]+)/g)].map((m) => [parseFloat(m[1]), parseFloat(m[2])] as [number, number]);
+  const pts = [...pm[1].matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((m) => [parseFloat(m[1]), parseFloat(m[2])] as [number, number]);
   const boldV = svg.match(/<line x1="([\d.]+)" y1="0" x2="[\d.]+" y2="240" stroke="currentColor" stroke-opacity="0\.6"/);
   const boldH = svg.match(/<line x1="0" y1="([\d.]+)" x2="240" y2="[\d.]+" stroke="currentColor" stroke-opacity="0\.6"/);
   const vGrid = [...svg.matchAll(/<line x1="([\d.]+)" y1="0" x2="[\d.]+" y2="240" stroke="currentColor" stroke-opacity="0\.12"/g)].map((m) => parseFloat(m[1])).sort((a, b) => a - b);
@@ -1796,6 +1796,191 @@ ORACLES['genGraphArithmetic'] = (t) => {
   if (vs.some((v) => !Number.isFinite(v) || Math.abs(v - Math.round(v)) > 0.08)) return err(`non-integer graph reads ${vs}`);
   const v = Math.round(vs[0]) + parseInt(em[2]) * Math.round(vs[1]) - Math.round(vs[2]);
   return { expected: fmt(v) };
+};
+
+// ── batch 15: m3 rational / exp-logs / statistics ──────────────────────────
+
+// K/quadratic → discontinuities are the denominator roots; the key must be
+// one, and NO other choice may be one (factory bug fixed: other root was a distractor).
+ORACLES['genDiscontinuityFrac'] = (t) => {
+  const m = t.question.match(/\\frac\{\d+\}\{([^}]+)\}/);
+  if (!m) return err('denominator not found');
+  const P = parsePoly(m[1]);
+  const A = P.get(2) ?? 0, B = P.get(1) ?? 0, C = P.get(0) ?? 0;
+  const disc = B * B - 4 * A * C;
+  if (disc <= 0) return err('no real roots');
+  const roots = [(-B + Math.sqrt(disc)) / (2 * A), (-B - Math.sqrt(disc)) / (2 * A)];
+  const valOf = (c: string): number | null => {
+    const cm = c.match(/^x = (-?)(?:\\frac\{(\d+)\}\{(\d+)\}|(\d+))$/);
+    if (!cm) return null;
+    const s = cm[1] === '-' ? -1 : 1;
+    return cm[4] !== undefined ? s * parseInt(cm[4]) : (s * parseInt(cm[2])) / parseInt(cm[3]);
+  };
+  const truth = (c: string) => {
+    const v = valOf(c);
+    return v !== null && roots.some((r) => Math.abs(r - v) < 1e-9);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} choices are discontinuities`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Rational subtraction: the correct choice is numerically identical.
+ORACLES['genRationalSimplify'] = (t) => {
+  const m = t.question.match(/\\frac\{([^}]+)\}\{([^}]+)\} - \\left\( \\frac\{([^}]+)\}\{([^}]+)\} \+ \\frac\{([^}]+)\}\{([^}]+)\} \\right\)/);
+  if (!m) return err('expression not found');
+  const [N1, D1, N2, D2, N3, D3] = m.slice(1).map(parsePoly);
+  const f = (x: number) =>
+    evalPoly(N1, x) / evalPoly(D1, x) - (evalPoly(N2, x) / evalPoly(D2, x) + evalPoly(N3, x) / evalPoly(D3, x));
+  const truth = (c: string) => {
+    const cm = c.match(/^\\frac\{([^}]+)\}\{([^}]+)\}$/);
+    if (!cm) return false;
+    const N = parsePoly(cm[1]), D = parsePoly(cm[2]);
+    return [1, 2, 3, 7].every((x) => Math.abs(evalPoly(N, x) / evalPoly(D, x) - f(x)) < 1e-6);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} identical expressions`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// A(b)^t: initial value A, rate (b−1)·100% — the unique true statement wins.
+ORACLES['genInterpretExp'] = (t) => {
+  const m = (t.context ?? '').match(/expression (\d+)\(([\d.]+)\)\^t/);
+  if (!m) return err('expression not found in context');
+  const A = parseInt(m[1]);
+  const ratePct = (parseFloat(m[2]) - 1) * 100;
+  const truth = (c: string) => {
+    const im = c.match(/initial value of the investment is \$(\d+)\./);
+    if (im) return parseInt(im[1]) === A;
+    const rm = c.match(/interest rate on the investment is ([\d.]+)%\./);
+    if (rm) return Math.abs(parseFloat(rm[1]) - ratePct) < 0.05;
+    return false;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} true statements`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Yearly multiplier k → weekly base k^(1/52); coefficient must stay p.
+ORACLES['genWeeklyBase'] = (t) => {
+  const ctx = t.context ?? '';
+  const k = ctx.includes('doubles') ? 2 : ctx.includes('triples') ? 3 : ctx.includes('quadruples') ? 4 : NaN;
+  if (!Number.isFinite(k)) return err('multiplier not found in context');
+  const base = Math.pow(k, 1 / 52);
+  const truth = (c: string) => {
+    const cm = c.match(/^p \\cdot ([\d.]+)\^w$/);
+    if (!cm) return false; // wrong coefficient or wrong form
+    return Math.abs(parseFloat(cm[1]) - base) < 5e-5;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} matching bases`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Exponential graph ID: calibrate y from axis text labels, then check
+// v(0) ≈ a + shift and v(1) ≈ a·b + shift against the drawn path.
+ORACLES['genExpGraphId'] = (t) => {
+  const svg = (t as any).stemSvg as string | undefined;
+  if (!svg) return err('no stemSvg');
+  const G = parseGraphSvg(svg);
+  if (!G) return err('could not parse graph');
+  // y scale from numeric axis labels left of the y-axis; zero line = bold axis
+  // (label y is the text baseline, so it carries a constant offset — use the
+  // bold axis for y=0 and labels only for px-per-unit)
+  const labels = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>(\d+(?:\.\d+)?)<\/text>/g)]
+    .map((m) => ({ x: parseFloat(m[1]), y: parseFloat(m[2]), v: parseFloat(m[3]) }))
+    .filter((l) => l.x <= G.x0 - 4 && l.y < 225); // left of axis, not the bottom x-axis row
+  if (labels.length < 1) return err('y-axis labels not found');
+  labels.sort((p, q) => p.v - q.v);
+  const yStepPx = labels.length >= 2
+    ? Math.abs((labels[labels.length - 1].y - labels[0].y) / (labels[labels.length - 1].v - labels[0].v))
+    : (G.y0 - labels[0].y) / labels[0].v; // single label: measure against the axis
+  const at = (x: number): number => {
+    const px = G.x0 + x * G.xStep;
+    for (let i = 1; i < G.pts.length; i++) {
+      const [px1, py1] = G.pts[i - 1], [px2, py2] = G.pts[i];
+      if (px >= px1 && px <= px2) {
+        const fracP = px2 === px1 ? 0 : (px - px1) / (px2 - px1);
+        return (G.y0 - (py1 + fracP * (py2 - py1))) / yStepPx;
+      }
+    }
+    return NaN;
+  };
+  const v0 = at(0);
+  if (!Number.isFinite(v0)) return err('graph does not cover x=0');
+  // growth curves leave the canvas quickly — probe the nearest covered integer
+  let x1 = 0, v1 = NaN;
+  for (const cand of [1, -1, 2, -2]) {
+    const v = at(cand);
+    if (Number.isFinite(v)) { x1 = cand; v1 = v; break; }
+  }
+  if (!Number.isFinite(v1)) return err('graph covers only x=0');
+  const truth = (c: string) => {
+    const cm = c.match(/^f\(x\) = (?:(\d+))?\(([\d.]+)\)\^x(?: \+ (\d+))?$/);
+    if (!cm) return false;
+    const a = cm[1] ? parseInt(cm[1]) : 1;
+    const b = parseFloat(cm[2]);
+    const s = cm[3] ? parseInt(cm[3]) : 0;
+    const tol0 = Math.max(0.3, 0.05 * Math.abs(a + s));
+    const tol1 = Math.max(0.3, 0.05 * Math.abs(a * Math.pow(b, x1) + s));
+    return Math.abs(v0 - (a + s)) < tol0 && Math.abs(v1 - (a * Math.pow(b, x1) + s)) < tol1;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} choices match the graph`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Paired-difference bar chart: weighted mean sign decides the better brand.
+ORACLES['genPairedDiff'] = (t) => {
+  const svg = (t as any).stemSvg as string | undefined;
+  const bm = (t.context ?? '').match(/deciding between (.+?) and (.+?) \w+\./);
+  if (!svg || !bm) return err('chart or brands not found');
+  const rects = [...svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="25\.0" height="([\d.]+)"/g)]
+    .map((m) => ({ cx: parseFloat(m[1]) + 12.5, h: parseFloat(m[2]) }));
+  const labels = [...svg.matchAll(/<text x="([\d.]+)" y="166"[^>]*>(-?[\d.]+)<\/text>/g)]
+    .map((m) => ({ cx: parseFloat(m[1]), v: parseFloat(m[2]) }));
+  if (rects.length < 2 || rects.length !== labels.length) return err(`bars ${rects.length} vs labels ${labels.length}`);
+  let sw = 0, swv = 0;
+  for (const r of rects) {
+    const lab = labels.find((l) => Math.abs(l.cx - r.cx) < 1);
+    if (!lab) return err('bar without label');
+    sw += r.h; swv += r.h * lab.v;
+  }
+  const meanDiff = swv / sw; // positive → first brand lasted longer
+  if (Math.abs(meanDiff) < 0.02) return err('mean difference too close to 0');
+  const winner = meanDiff > 0 ? bm[1] : bm[2];
+  return { expected: `Choose ${winner} — it had a higher average time before failing.` };
+};
+
+// Population vs sample: population = all town residents, sample = the N surveyed.
+ORACLES['genPopSample'] = (t) => {
+  const m = (t.context ?? '').match(/survey of (\d+) people/);
+  if (!m) return err('sample size not found');
+  const truth = (c: string) =>
+    c.includes('Population: all town residents') && c.includes(`Sample: the ${m[1]} people surveyed`);
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} correct identifications`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Random-sampling procedure: only the two known unbiased templates qualify.
+ORACLES['genRandomProcedure'] = (t) => {
+  const GOOD = [
+    'every third student on an alphabetical list of all students',
+    'random number generator from each homeroom',
+  ];
+  const truth = (c: string) => GOOD.some((g) => c.includes(g));
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} unbiased procedures`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Most unbiased method: random sample drawn from a list of ALL students.
+ORACLES['genUnbiasedSample'] = (t) => {
+  const truth = (c: string) => c.includes('random sample of students from a list of all students');
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} unbiased methods`);
+  return { expected: hits[0], alsoMatches: truth };
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────

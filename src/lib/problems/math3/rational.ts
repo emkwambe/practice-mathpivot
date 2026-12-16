@@ -63,13 +63,13 @@ export const genDiscontinuityFrac: ProblemFactory = (rng) => {
   const rootNeg = frac(-b, a);
   const rootPos = frac(d, c);
   const correct = `x = ${rootNeg}`;
-  const distractors = [
-    `x = ${rootPos}`,
-    `x = ${frac(b, a)}`,
-    `x = ${frac(-d, c)}`,
-    `x = ${frac(-b, c)}`,
-  ];
-  if (new Set([correct, ...distractors]).size < 5) return genDiscontinuityFrac(rng, 'medium');
+  // distractors must NOT be discontinuities: filter anything equal to either root
+  const isRoot = (n2: number, d2: number) =>
+    Math.abs(n2 / d2 - -b / a) < 1e-9 || Math.abs(n2 / d2 - d / c) < 1e-9;
+  const distractors = ([[b, a], [-d, c], [-b, c], [d, a], [-d, a], [b, c]] as const)
+    .filter(([n2, d2]) => !isRoot(n2, d2))
+    .map(([n2, d2]) => `x = ${frac(n2, d2)}`);
+  if (new Set(distractors).size < 3) return genDiscontinuityFrac(rng, 'medium');
   const m = mc(rng, correct, distractors);
   return {
     itemType: 'MC',
