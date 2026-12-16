@@ -68,30 +68,45 @@ export const genModelIdentify: ProblemFactory = (rng, difficulty) => {
   const base = difficulty === 'easy' ? randInt(rng, 3, 8) : randInt(rng, 4, 12);
   const cents = choice(rng, [0.25, 0.50, 0.75] as const);
   const p0 = base + cents;
+
   let rows: string[];
-  let pct: number;
-  let perYear: string;
+  let correct: string;
+  let distractors: string[];
+  let stepMath: string;
   if (isLinear) {
     const inc = choice(rng, [0.15, 0.20, 0.30, 0.45] as const);
-    rows = [0, 1, 2, 3, 4].map((i) => `${startY + i * step} & \\$${(p0 + i * step * inc).toFixed(2)}`);
-    perYear = `$${inc.toFixed(2)}`;
-    pct = Math.round(inc * 100);
+    const prices = [0, 1, 2, 3, 4].map((i) => p0 + i * step * inc);
+    rows = prices.map((p, i) => `${startY + i * step} & \\$${p.toFixed(2)}`);
+    const perPeriod = step * inc; // actual $ change between consecutive rows
+    correct = `a linear model in which the price increases by $${perPeriod.toFixed(2)} each period`;
+    const pctApprox = Math.max(5, Math.round(((perPeriod / p0) * 100) / 5) * 5);
+    distractors = [
+      `an exponential model in which the price increases by ${pctApprox}% each period`,
+      `a linear model in which the price increases by $${(perPeriod * 2).toFixed(2)} each period`,
+      `an exponential model in which the price increases by ${pctApprox + 5}% each period`,
+    ];
+    stepMath = `${prices[1].toFixed(2)} - ${prices[0].toFixed(2)} = ${(perPeriod).toFixed(2)}, \\quad ${prices[2].toFixed(2)} - ${prices[1].toFixed(2)} = ${perPeriod.toFixed(2)} \\Rightarrow \\text{constant difference}`;
   } else {
-    pct = choice(rng, [5, 10, 15, 20] as const);
+    const pct = choice(rng, [5, 10, 15, 20] as const);
     const g = 1 + pct / 100;
-    rows = [0, 1, 2, 3, 4].map((i) => `${startY + i * step} & \\$${(p0 * Math.pow(g, i)).toFixed(2)}`);
-    perYear = `$${(pct / 100).toFixed(2)}`;
+    const prices = [0, 1, 2, 3, 4].map((i) => p0 * Math.pow(g, i));
+    rows = prices.map((p, i) => `${startY + i * step} & \\$${p.toFixed(2)}`);
+    correct = `an exponential model in which the price increases by ${pct}% each period`;
+    const firstDiff = Math.round(p0 * (g - 1) * 100) / 100; // $ amount of the first jump
+    distractors = [
+      `a linear model in which the price increases by $${firstDiff.toFixed(2)} each period`,
+      `an exponential model in which the price increases by ${pct + 5}% each period`,
+      `an exponential model in which the price increases by ${Math.max(1, pct - 5)}% each period`,
+    ];
+    stepMath = `\\frac{${prices[1].toFixed(2)}}{${prices[0].toFixed(2)}} \\approx \\frac{${prices[2].toFixed(2)}}{${prices[1].toFixed(2)}} \\approx ${g.toFixed(2)} \\Rightarrow \\text{constant ratio}`;
   }
-  const correct = isLinear
-    ? `a linear model in which the price increases by ${perYear} each period`
-    : `an exponential model in which the price increases by ${pct}% each period`;
-  const candidates = [
-    `a linear model in which the price increases by ${perYear} each period`,
-    `a linear model in which the price increases by ${pct}% each period`,
-    `an exponential model in which the price increases by ${perYear} each period`,
-    `an exponential model in which the price increases by ${pct}% each period`,
-  ];
-  const m = mc(rng, correct, candidates.filter((c) => c !== correct));
+  // uniqueness guard (a distractor equal to the correct string would corrupt scoring)
+  const unique = [...new Set(distractors.filter((d) => d !== correct))];
+  let pad = 1;
+  while (unique.length < 3) {
+    unique.push(`a linear model in which the price increases by $${(p0 * 0.3 + pad++ * 0.17).toFixed(2)} each period`);
+  }
+  const m = mc(rng, correct, unique.slice(0, 3));
   return {
     itemType: 'MC',
     context: 'A table shows the price of an item in five different periods. Which model is consistent with the data shown in the table?',
@@ -99,8 +114,8 @@ export const genModelIdentify: ProblemFactory = (rng, difficulty) => {
     answer: m.answer,
     choices: m.choices,
     steps: [
-      { number: 1, description: 'Check differences (linear) vs ratios (exponential) between consecutive rows.', math: isLinear ? '\\text{constant difference} \\Rightarrow \\text{linear}' : '\\text{constant ratio} \\Rightarrow \\text{exponential}' },
-      { number: 2, description: 'Match the rate or percent.', math: `\\text{${correct.replace(/%/g, '\\%').replace(/\$/g, 'USD ')}}` },
+      { number: 1, description: 'Check differences (linear) vs ratios (exponential) between consecutive rows.', math: stepMath },
+      { number: 2, description: 'Match the model and the rate.', math: `\\Rightarrow \\text{${correct.replace(/%/g, '\\%').replace(/\$/g, '\\$')}}` },
     ],
     hints: ['Compute the difference between consecutive prices. Constant difference → linear; constant ratio → exponential.'],
     timeEstimate: 75,
