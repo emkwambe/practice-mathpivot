@@ -740,6 +740,73 @@ const ORACLES: Record<string, Oracle> = {
       alsoMatches: (ch) => Math.abs(parseFloat(ch) - v) < 0.5,
     };
   },
+
+  // ── batch 6: g6/g7/g8 geometry ───────────────────────────────────────────
+
+  // Quadrilateral vertices in context → shoelace area.
+  genTrapezoidArea: (t) => {
+    const pts = [...(t.context ?? '').matchAll(/\((-?\d+), (-?\d+)\)/g)].map((m) => [parseInt(m[1]), parseInt(m[2])]);
+    if (pts.length !== 4) return err(`parsed ${pts.length} points`);
+    let s = 0;
+    for (let i = 0; i < 4; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % 4];
+      s += x1 * y2 - x2 * y1;
+    }
+    const area = Math.abs(s) / 2;
+    return {
+      expected: fmt(area),
+      alsoMatches: (ch) => Math.abs(parseFloat(ch) - area) < 1e-9,
+    };
+  },
+
+  // Cylinder: V = (3.14) r^2 h, nearest tenth (factory op order).
+  genCylinderVolume: (t) => {
+    const m = t.question.match(/V = \(3\.14\)\((\d+(?:\.\d+)?)\)\^2\((\d+(?:\.\d+)?)\)/);
+    if (!m) return err('formula not found');
+    const v = 3.14 * parseFloat(m[1]) * parseFloat(m[1]) * parseFloat(m[2]);
+    const tenth = Math.round(v * 10) / 10;
+    return {
+      expected: tenth.toFixed(1),
+      alsoMatches: (ch) => Math.abs(parseFloat(ch) - v) < 0.05,
+    };
+  },
+
+  // Complementary: x + (kx ± c) = 90 → x = (90 ∓ c)/(1 + k).
+  genComplementaryAngles: (t) => {
+    const m = t.question.match(/x \+ \((\d+)x ([+-]) (\d+)\) = 90/);
+    if (!m) return err('equation not found');
+    const c = (m[2] === '-' ? -1 : 1) * parseInt(m[3]);
+    const x = (90 - c) / (1 + parseInt(m[1]));
+    return { expected: fmt(Math.round(x * 1e6) / 1e6) };
+  },
+
+  // Cube: s^3 - v remaining capacity.
+  genCubeVolume: (t) => {
+    const m = t.question.match(/(\d+)\^3 - (\d+)/);
+    if (!m) return err('expression not found');
+    return { expected: fmt(parseInt(m[1]) ** 3 - parseInt(m[2])) };
+  },
+
+  // Prism surface: dimensions live in the stemSvg text labels ("N cm").
+  genPrismSurface: (t) => {
+    const dims = [...((t as any).stemSvg ?? '').matchAll(/<text[^>]*>(\d+) cm<\/text>/g)].map((m) => parseInt(m[1]));
+    if (dims.length !== 3) return err(`parsed dims ${JSON.stringify(dims)}`);
+    const [l, w, h] = dims;
+    const sa = 2 * (l * w + l * h + w * h);
+    return {
+      expected: fmt(sa),
+      alsoMatches: (ch) => Math.abs(parseFloat(ch) - sa) < 1e-9,
+    };
+  },
+
+  // Distance: read the rendered sqrt expression directly.
+  genDistanceExact: (t) => {
+    const m = t.question.match(/\\sqrt\{\((-?\d+) - \((-?\d+)\)\)\^2 \+ \((-?\d+) - \((-?\d+)\)\)\^2\}/);
+    if (!m) return err('expression not found');
+    const dx = parseInt(m[1]) - parseInt(m[2]);
+    const dy = parseInt(m[3]) - parseInt(m[4]);
+    return { expected: fmt(Math.round(Math.sqrt(dx * dx + dy * dy) * 1e6) / 1e6) };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────
