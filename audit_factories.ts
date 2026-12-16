@@ -624,6 +624,122 @@ const ORACLES: Record<string, Oracle> = {
     const ok = xs.some((x) => Math.abs(x + q) > 1e-9 && Math.abs(h(x) - yKey) < 0.005);
     return { expected: ok ? t.answer : '(key is not an intersection)' };
   },
+
+  // ── batch 5: g7/g8 statistics & geometry ─────────────────────────────────
+
+  // Two 5-value columns: find the unique choice whose claims about means and
+  // MADs are all true — computed from the table, not from the key.
+  genMeanMADTable: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 5) return err(`parsed ${rows.length} rows`);
+    const A = rows.map((r) => r[0]), B = rows.map((r) => r[1]);
+    const mad = (xs: number[]) => mean(xs.map((v) => Math.abs(v - mean(xs))));
+    const mA = mean(A), mB = mean(B), dA = mad(A), dB = mad(B);
+    const truth = (c: string) => {
+      const claims: boolean[] = [];
+      if (c.includes('means are equal')) claims.push(Math.abs(mA - mB) < 0.01);
+      if (/Class A has a greater mean(?! absolute)/.test(c)) claims.push(mA > mB + 0.01);
+      if (/Class B has a greater mean(?! absolute)/.test(c)) claims.push(mB > mA + 0.01);
+      if (c.includes('MADs are equal')) claims.push(Math.abs(dA - dB) < 0.01);
+      if (c.includes('Class A has a greater mean absolute deviation')) claims.push(dA > dB + 0.01);
+      if (c.includes('Class B has a greater mean absolute deviation')) claims.push(dB > dA + 0.01);
+      return claims.length > 0 && claims.every(Boolean);
+    };
+    const trueChoices = (t.choices ?? []).filter(truth);
+    if (trueChoices.length !== 1) return err(`${trueChoices.length} true statements`);
+    return { expected: trueChoices[0], alsoMatches: truth };
+  },
+
+  // Two 5-value columns: unique choice with true mean/median claims.
+  genMeanMedianTable: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 5) return err(`parsed ${rows.length} rows`);
+    const A = rows.map((r) => r[0]), B = rows.map((r) => r[1]);
+    const mA = mean(A), mB = mean(B), medA = median(A), medB = median(B);
+    const truth = (c: string) => {
+      const claims: boolean[] = [];
+      if (c.includes('means are equal')) claims.push(Math.abs(mA - mB) < 0.01);
+      if (/Team A has a greater mean\b/.test(c)) claims.push(mA > mB + 0.01);
+      if (/Team B has a greater mean\b/.test(c)) claims.push(mB > mA + 0.01);
+      if (c.includes('medians are equal')) claims.push(Math.abs(medA - medB) < 0.01);
+      // median claims appear both as "Team X has a greater median" and as
+      // "Team X has a greater mean and a greater median" (shared subject)
+      if (/Team A has a greater median/.test(c) || /Team A has a greater mean[^,]*and a greater median/.test(c)) claims.push(medA > medB + 0.01);
+      if (/Team B has a greater median/.test(c) || /Team B has a greater mean[^,]*and a greater median/.test(c)) claims.push(medB > medA + 0.01);
+      // if the choice quotes the means, they must be the real ones
+      const vm = c.match(/\(([\d.]+) vs ([\d.]+)\)/);
+      if (vm) claims.push(Math.abs(parseFloat(vm[1]) - Math.round(mA * 10) / 10) < 0.05
+        && Math.abs(parseFloat(vm[2]) - Math.round(mB * 10) / 10) < 0.05);
+      return claims.length > 0 && claims.every(Boolean);
+    };
+    const trueChoices = (t.choices ?? []).filter(truth);
+    if (trueChoices.length !== 1) return err(`${trueChoices.length} true statements`);
+    return { expected: trueChoices[0], alsoMatches: truth };
+  },
+
+  // Two-way table: the unique choice whose count matches the named category.
+  genTwoWayTable: (t) => {
+    const cells = [...t.question.matchAll(/& (\d+) & (\d+) & (\d+)/g)].map((m) => m.slice(1).map(Number));
+    if (cells.length < 3) return err(`parsed ${cells.length} data rows`);
+    const [both, bOnly, bTotal] = cells[0];
+    const [aOnly, neither] = cells[1];
+    const [aTotal, , grand] = cells[2];
+    if (both + bOnly !== bTotal || both + aOnly !== aTotal) return err('table does not add up');
+    const valueOf = (phrase: string): number | null => {
+      if (phrase === 'both sports') return both;
+      if (phrase === 'neither sport') return neither;
+      if (phrase === 'Sport A') return aTotal;
+      if (phrase === 'Sport B') return bTotal;
+      return null;
+    };
+    const truth = (c: string) => {
+      const cm = c.match(/^(\d+) students play (.+)$/);
+      if (!cm) return false;
+      const v = valueOf(cm[2]);
+      return v !== null && parseInt(cm[1]) === v;
+    };
+    const trueChoices = (t.choices ?? []).filter(truth);
+    if (trueChoices.length !== 1) return err(`${trueChoices.length} true statements`);
+    void grand;
+    return { expected: trueChoices[0], alsoMatches: truth };
+  },
+
+  // Exterior angle: (ax+b) + (cx+d) = (ex+f) → angle = e*x + f.
+  genExteriorAngle: (t) => {
+    const m = t.question.match(/\((\d+)x \+ (\d+)\) \+ \((\d+)x \+ (\d+)\) = \((\d+)x ([+-]) (\d+)\)/);
+    if (!m) return err('equation not found');
+    const a = parseInt(m[1]), b = parseInt(m[2]), c = parseInt(m[3]), d = parseInt(m[4]);
+    const e = parseInt(m[5]), f = (m[6] === '-' ? -1 : 1) * parseInt(m[7]);
+    const x = (f - b - d) / (a + c - e);
+    const angle = e * x + f;
+    return {
+      expected: fmt(Math.round(angle * 100) / 100),
+      alsoMatches: (ch) => Math.abs(parseFloat(ch) - angle) < 0.01,
+    };
+  },
+
+  // Ladder: sqrt(h^2 - b^2), nearest whole unit.
+  genPythagoreanLadder: (t) => {
+    const m = t.question.match(/\\sqrt\{(\d+)\^2 - (\d+)\^2\}/);
+    if (!m) return err('expression not found');
+    const v = Math.sqrt(parseInt(m[1]) ** 2 - parseInt(m[2]) ** 2);
+    return {
+      expected: fmt(Math.round(v)),
+      alsoMatches: (ch) => Math.abs(parseFloat(ch) - v) < 0.5,
+    };
+  },
+
+  // Cone: V = (1/3)(3.14) r^2 h, nearest whole unit.
+  genConeVolume: (t) => {
+    const m = t.question.match(/V = \\frac\{1\}\{3\}\(3\.14\)\((\d+)\)\^2\((\d+)\)/);
+    if (!m) return err('formula not found');
+    const r = parseInt(m[1]), h = parseInt(m[2]);
+    const v = (3.14 * r * r * h) / 3; // same op order as the factory (FP-exact match)
+    return {
+      expected: fmt(Math.round(v)),
+      alsoMatches: (ch) => Math.abs(parseFloat(ch) - v) < 0.5,
+    };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────
