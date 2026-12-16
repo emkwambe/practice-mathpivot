@@ -120,6 +120,11 @@ export const genRationalEquation: ProblemFactory = (rng) => {
   const r = randNonZero(rng, -6, 6); // the valid solution
   if (r === a || r === b) return genRationalEquation(rng, 'medium');
   // x/(x - a) + 1/(x - b) = c / ((x - a)(x - b))  ->  x(x - b) + (x - a) = c
+  // i.e. x^2 + (1-b)x - (a+c) = 0 with r as one root. The OTHER root is
+  // r2 = b - 1 - r (sum of roots); unless r2 is extraneous (hits a or b) the
+  // equation has TWO valid solutions and the GR key would be ambiguous.
+  const r2 = b - 1 - r;
+  if (r2 !== r && r2 !== a && r2 !== b) return genRationalEquation(rng, 'medium');
   const c = r * (r - b) + (r - a);
   if (c === 0) return genRationalEquation(rng, 'medium');
   return {
@@ -143,7 +148,11 @@ export const genRationalProportion: ProblemFactory = (rng) => {
   const b = choice(rng, [2, 3, 4, 5]);
   const a = randInt(rng, 1, 9);
   if (x0 === -a) return genRationalProportion(rng, 'medium');
-  // p/100 = (x + a)/(bx - c)  ->  c = b x0 - 100(x0 + a)/p  (p divides 100)
+  // p/100 = (x + a)/(bx - c). If p*b = 100 the x-terms cancel after
+  // cross-multiplying, making the equation an identity (every x "works") or
+  // a contradiction — either way the keyed x0 is meaningless.
+  if (p * b === 100) return genRationalProportion(rng, 'medium');
+  // ->  c = b x0 - 100(x0 + a)/p  (p divides 100)
   const c = b * x0 - (100 * (x0 + a)) / p;
   if (!Number.isInteger(c) || c === 0) return genRationalProportion(rng, 'medium');
   const kDisplay = (p / 100).toFixed(2).replace(/0$/, '');

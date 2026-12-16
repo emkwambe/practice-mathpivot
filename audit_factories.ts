@@ -523,6 +523,107 @@ const ORACLES: Record<string, Oracle> = {
     const b = parseInt(m[1]), c = parseInt(m[2]);
     return { expected: fmt(c + (b * b) / 64) };
   },
+
+  // ── batch 4: m3 rational expressions ─────────────────────────────────────
+
+  // f(x) = N(x)/quadratic → positive root of the denominator.
+  genDiscontinuityPos: (t) => {
+    const m = t.question.match(/x\^2 ([+-]) (\d*)x ([+-]) (\d+)}/);
+    if (!m) return err('denominator not found');
+    const b = (m[1] === '-' ? -1 : 1) * (m[2] === '' ? 1 : parseInt(m[2]));
+    const c = (m[3] === '-' ? -1 : 1) * parseInt(m[4]);
+    const disc = b * b - 4 * c;
+    if (disc < 0) return err('no real roots');
+    const roots = [(-b + Math.sqrt(disc)) / 2, (-b - Math.sqrt(disc)) / 2];
+    const pos = roots.filter((r) => r > 0);
+    if (pos.length !== 1) return err(`expected 1 positive root, got ${pos.length}`);
+    return {
+      expected: `x = ${fmt(pos[0])}`,
+      alsoMatches: (ch) => {
+        const cm = ch.match(/x = (-?\d+)/);
+        return !!cm && parseInt(cm[1]) > 0 && roots.some((r) => Math.abs(r - parseInt(cm[1])) < 1e-9);
+      },
+    };
+  },
+
+  // (x-a)/(x+a) - (x+a)/(x-a) = -4ax/(x^2 - a^2).
+  genSubtractRationals: (t) => {
+    const m = t.question.match(/\\frac\{x - (\d+)\}\{x \+ (\d+)\} - \\frac\{x \+ \d+\}\{x - \d+\}/);
+    if (!m || m[1] !== m[2]) return err('pattern not found');
+    const a = parseInt(m[1]);
+    return { expected: `\\frac{-${4 * a}x}{x^2 - ${a * a}}` };
+  },
+
+  // x/(x-a) + 1/(x-b) = c/(x^2-(a+b)x+ab) → exactly one non-extraneous root.
+  genRationalEquation: (t) => {
+    const m = t.question.match(/\\frac\{x\}\{x - (\d+)\} \+ \\frac\{1\}\{x - (\d+)\} = \\frac\{(-?\d+)\}\{x\^2 - (\d+)x \+ (\d+)\}/);
+    if (!m) return err('equation not found');
+    const a = parseInt(m[1]), b = parseInt(m[2]), c = parseInt(m[3]);
+    const D = (b - 1) * (b - 1) + 4 * (a + c);
+    if (D < 0) return err('no real roots');
+    const roots = [(b - 1 + Math.sqrt(D)) / 2, (b - 1 - Math.sqrt(D)) / 2];
+    const distinct = Math.abs(roots[0] - roots[1]) < 1e-9 ? [roots[0]] : roots;
+    const valid = distinct.filter((r) => Math.abs(r - a) > 1e-9 && Math.abs(r - b) > 1e-9);
+    if (valid.length !== 1) return err(`ambiguous: ${valid.length} valid roots`);
+    return { expected: fmt(Math.round(valid[0] * 1e6) / 1e6) };
+  },
+
+  // R = (x + a)/(bx ± c) → x = (a - R*c)/(R*b - 1).
+  genRationalProportion: (t) => {
+    const m = t.question.match(/([\d.]+) = \\frac\{x \+ (\d+)\}\{(\d+)x ([+-]) (\d+)\}/);
+    if (!m) return err('equation not found');
+    const R = parseFloat(m[1]), a = parseInt(m[2]), b = parseInt(m[3]);
+    const c = (m[4] === '-' ? -1 : 1) * parseInt(m[5]);
+    const x = (a - R * c) / (R * b - 1);
+    return { expected: fmt(Math.round(x * 1e6) / 1e6) };
+  },
+
+  // f(x) = ax ± b, g(x) = N/(x ± c) → key must be a root of (ax+b)(x+c) = N.
+  genSolveLinearRational: (t) => {
+    const fm = t.question.match(/f\(x\) = (?:(\d*)x)?(?: ([+-]) (\d+))? \\qquad g\(x\) = \\frac\{(-?\d+)\}\{x ([+-]) (\d+)\}/);
+    if (!fm || fm[1] === undefined && fm[3] === undefined) return err('functions not found');
+    const a = fm[1] === undefined ? 0 : fm[1] === '' ? 1 : parseInt(fm[1]);
+    const b = fm[3] === undefined ? 0 : (fm[2] === '-' ? -1 : 1) * parseInt(fm[3]);
+    const N = parseInt(fm[4]);
+    const c = (fm[5] === '-' ? -1 : 1) * parseInt(fm[6]);
+    // (ax + b)(x + c) = N → a x^2 + (ac + b) x + (bc - N) = 0
+    const A = a, B = a * c + b, C = b * c - N;
+    const D = B * B - 4 * A * C;
+    if (D < 0) return err('no real roots');
+    const roots = A === 0 ? [-C / B] : [(-B + Math.sqrt(D)) / (2 * A), (-B - Math.sqrt(D)) / (2 * A)];
+    const key = parseFloat(t.answer);
+    if (!roots.some((r) => Math.abs(r - key) < 1e-6)) {
+      return { expected: fmt(Math.round(roots[0] * 1e6) / 1e6) }; // key matches no root → mismatch FAIL
+    }
+    return {
+      expected: t.answer,
+      alsoMatches: (ch) => {
+        const v = parseFloat(ch);
+        return Number.isFinite(v) && roots.some((r) => Math.abs(r - v) < 1e-6);
+      },
+    };
+  },
+
+  // Intersection of h(x)=(x±p)/(x-q) with quadratic k(x): the key y must
+  // satisfy k(x) = y at some x ≠ q where h(x) = y too.
+  genIntersectionY: (t) => {
+    const hm = t.question.match(/h\(x\) = \\frac\{x ([+-]) (\d+)\}\{x ([+-]) (\d+)\}/);
+    const km = t.question.match(/k\(x\) = -x\^2 ([+-]) (\d+)x ([+-]) \\frac\{(\d+)\}\{(\d+)\}/);
+    if (!hm || !km) return err('functions not found');
+    const p = (hm[1] === '-' ? -1 : 1) * parseInt(hm[2]);
+    const q = (hm[3] === '-' ? -1 : 1) * parseInt(hm[4]); // denominator x + q → pole at -q
+    const B = (km[1] === '-' ? -1 : 1) * parseInt(km[2]);
+    const C = (km[3] === '-' ? -1 : 1) * (parseInt(km[4]) / parseInt(km[5]));
+    const h = (x: number) => (x + p) / (x + q);
+    const k = (x: number) => -(x * x) + B * x + C;
+    const yKey = parseFloat(t.answer);
+    // solve k(x) = yKey → -x^2 + Bx + (C - yKey) = 0
+    const disc = B * B + 4 * (C - yKey);
+    if (disc < 0) return { expected: '(no intersection)' };
+    const xs = [(B + Math.sqrt(disc)) / 2, (B - Math.sqrt(disc)) / 2];
+    const ok = xs.some((x) => Math.abs(x + q) > 1e-9 && Math.abs(h(x) - yKey) < 0.005);
+    return { expected: ok ? t.answer : '(key is not an intersection)' };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────
