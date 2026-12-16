@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, Fragment } from 'react'
 import { useParams, useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Plus, Download, Users, Target, TrendingDown, Calendar, Hash, Clock, AlertCircle, FileText } from 'lucide-react'
@@ -14,6 +14,11 @@ import { Badge } from '@/components/ui/badge'
 import { getTechniquesForSubject } from '@/lib/problemGenerator'
 import type { Subject, Difficulty } from '@/lib/problemGenerator'
 import { SUBJECT_NAMES } from '@/lib/courses'
+import { EXAM_SPECS } from '@/lib/exam/blueprint'
+
+const EXAM_DOMAIN_LABELS: Record<string, Record<string, string>> = Object.fromEntries(
+  EXAM_SPECS.map((s) => [s.subject, s.domains]),
+)
 
 const SUBJECTS: Subject[] = ['integration', 'differentiation', 'limits', 'applications-derivatives', 'applications-integration', 'differential-equations', 'sequences-series', 'math1-eoc', 'math3-eoc', 'math6-eog', 'math7-eog', 'math8-eog']
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
@@ -35,6 +40,7 @@ export default function ClassDetail() {
   const [difficulty, setDifficulty] = useState<Difficulty>('medium')
   const [problemCount, setProblemCount] = useState(10)
   const [dueDate, setDueDate] = useState('')
+  const [expandedStudent, setExpandedStudent] = useState<string | null>(null)
 
   const { data: classes, isLoading: classesLoading } = trpc.teacher.getClasses.useQuery()
   const { data: assignments, isLoading: assignmentsLoading } = trpc.teacher.getAssignments.useQuery(
@@ -477,17 +483,67 @@ export default function ClassDetail() {
                     .filter((s) => s.attemptCount > 0)
                     .map((s) => {
                       const latest = s.attempts[0]
+                      const expanded = expandedStudent === s.userId
                       return (
-                        <TableRow key={s.userId} className="border-[#1F1F1F] hover:bg-[#1A1A1A]">
-                          <TableCell className="text-white font-mono text-xs">{s.userId}</TableCell>
-                          <TableCell className="text-white">{s.attemptCount}</TableCell>
-                          <TableCell className={s.bestPct >= 70 ? 'text-[#22C55E]' : 'text-[#C9A86C]'}>
-                            {s.bestPct}%
-                          </TableCell>
-                          <TableCell className="text-[#8A8A8A]">
-                            {SUBJECT_NAMES[latest.subject as Subject] ?? latest.subject} — {latest.score}/{latest.total} ({latest.pct}%) · {formatDateTime(latest.createdAt)}
-                          </TableCell>
-                        </TableRow>
+                        <Fragment key={s.userId}>
+                          <TableRow
+                            className="border-[#1F1F1F] hover:bg-[#1A1A1A] cursor-pointer"
+                            onClick={() => setExpandedStudent(expanded ? null : s.userId)}
+                          >
+                            <TableCell className="text-white font-mono text-xs">{s.userId}</TableCell>
+                            <TableCell className="text-white">{s.attemptCount}</TableCell>
+                            <TableCell className={s.bestPct >= 70 ? 'text-[#22C55E]' : 'text-[#C9A86C]'}>
+                              {s.bestPct}%
+                            </TableCell>
+                            <TableCell className="text-[#8A8A8A]">
+                              {SUBJECT_NAMES[latest.subject as Subject] ?? latest.subject} — {latest.score}/{latest.total} ({latest.pct}%) · {formatDateTime(latest.createdAt)}
+                            </TableCell>
+                          </TableRow>
+                          {expanded && (
+                            <TableRow className="border-[#1F1F1F] hover:bg-transparent">
+                              <TableCell colSpan={4} className="bg-[#0A0A0A]">
+                                <div className="space-y-4 py-2">
+                                  {s.attempts.slice(0, 5).map((a) => {
+                                    const labels = EXAM_DOMAIN_LABELS[a.subject] ?? {}
+                                    return (
+                                      <div key={a.id} className="rounded-lg border border-[#1F1F1F] bg-[#111111] p-4">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                          <span className="text-white text-[0.9rem] font-semibold">
+                                            {SUBJECT_NAMES[a.subject as Subject] ?? a.subject}
+                                          </span>
+                                          <span className="text-[#8A8A8A] text-[0.8rem]">
+                                            {formatDateTime(a.createdAt)} · {Math.floor(a.secondsUsed / 60)} min
+                                          </span>
+                                          <span className={`text-[0.9rem] font-semibold ${a.pct >= 70 ? 'text-[#22C55E]' : a.pct >= 50 ? 'text-[#C9A86C]' : 'text-[#E30614]'}`}>
+                                            {a.score}/{a.total} ({a.pct}%)
+                                          </span>
+                                        </div>
+                                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                          {Object.entries(a.domainScores).map(([d, ds]) => {
+                                            const dpct = ds.total > 0 ? Math.round((ds.correct / ds.total) * 100) : 0
+                                            return (
+                                              <div key={d} className="rounded-md border border-[#1F1F1F] bg-[#0A0A0A] px-3 py-2">
+                                                <div className="text-[0.72rem] uppercase tracking-[0.06em] text-[#8A8A8A] truncate">
+                                                  {labels[d] ?? d}
+                                                </div>
+                                                <div className={`text-[0.85rem] font-semibold ${dpct >= 70 ? 'text-[#22C55E]' : dpct >= 50 ? 'text-[#C9A86C]' : 'text-[#E30614]'}`}>
+                                                  {ds.correct}/{ds.total} · {dpct}%
+                                                </div>
+                                              </div>
+                                            )
+                                          })}
+                                        </div>
+                                      </div>
+                                    )
+                                  })}
+                                  {s.attemptCount > 5 && (
+                                    <p className="text-[#666] text-[0.8rem]">Showing latest 5 of {s.attemptCount} attempts.</p>
+                                  )}
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          )}
+                        </Fragment>
                       )
                     })}
                 </TableBody>

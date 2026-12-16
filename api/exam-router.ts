@@ -105,6 +105,7 @@ export const examRouter = createRouter({
           score: r.score,
           total: r.total,
           pct: Math.round((r.score / r.total) * 100),
+          domainScores: r.domainScores as Record<string, { correct: number; total: number }>,
           secondsUsed: r.secondsUsed,
           createdAt: r.createdAt,
         }));
