@@ -881,6 +881,78 @@ const ORACLES: Record<string, Oracle> = {
     const gg = g(num2, d);
     return { expected: `${num2 / gg}/${d / gg}` };
   },
+
+  // ── batch 8: g7/g8 expressions & equations ───────────────────────────────
+
+  // x·10^a = M·(b·10^c) → x = M·b·10^(c−a).
+  genSciNotationSolve: (t) => {
+    const m = t.question.match(/x \\times 10\^\{(-?\d+)\} = (\d+) \\times \((\d+) \\times 10\^\{(-?\d+)\}\)/);
+    if (!m) return err('equation not found');
+    const x = parseInt(m[2]) * parseInt(m[3]) * Math.pow(10, parseInt(m[4]) - parseInt(m[1]));
+    return { expected: fmt(x) };
+  },
+
+  // B^p · B^q / B^r = B^(p+q−r).
+  genExponentChain: (t) => {
+    const m = t.question.match(/\\frac\{(\d+)\^\{(\d+)\} \\cdot (\d+)\^\{(\d+)\}\}\{(\d+)\^\{(\d+)\}\}/);
+    if (!m) return err('expression not found');
+    if (!(m[1] === m[3] && m[3] === m[5])) return err('bases differ');
+    const v = Math.pow(parseInt(m[1]), parseInt(m[2]) + parseInt(m[4]) - parseInt(m[6]));
+    return { expected: fmt(v) };
+  },
+
+  // ½(ax + b) = cx + d − ex → x = (d − b/2)/(a/2 − (c−e)); identity = bug.
+  genSolveDistributeFraction: (t) => {
+    const m = t.question.match(/\\frac\{1\}\{2\}\((\d+)x \+ (\d+)\) = (\d+)x(?: ([+-]) (\d+))? - (\d*)x/);
+    if (!m) return err('equation not found');
+    const a = parseInt(m[1]), b = parseInt(m[2]), c = parseInt(m[3]);
+    const d = m[5] === undefined ? 0 : (m[4] === '-' ? -1 : 1) * parseInt(m[5]);
+    const e = m[6] === '' ? 1 : parseInt(m[6]);
+    const denom = a / 2 - (c - e);
+    if (denom === 0) return err('identity or contradiction — factory bug');
+    return { expected: fmt(Math.round(((d - b / 2) / denom) * 1e6) / 1e6) };
+  },
+
+  // Ax + B(x − C) − Dx + E → (A+B−D)x + (E − BC).
+  genCombineLikeTerms: (t) => {
+    const m = t.question.match(/(\d+)x \+ (\d+)\(x - (\d+)\) - (\d+)x \+ (\d+)/);
+    if (!m) return err('expression not found');
+    const coef = parseInt(m[1]) + parseInt(m[2]) - parseInt(m[4]);
+    const konst = parseInt(m[5]) - parseInt(m[2]) * parseInt(m[3]);
+    const expected = coef === 0 ? fmt(konst) : `${coef}x ${konst >= 0 ? '+' : '-'} ${Math.abs(konst)}`;
+    const fits = (c: string) => {
+      if (coef === 0) return c === fmt(konst);
+      const cm = c.match(/(-?\d+)x ([+-]) (\d+)/);
+      if (!cm) return false;
+      return parseInt(cm[1]) === coef && (cm[2] === '-' ? -1 : 1) * parseInt(cm[3]) === konst;
+    };
+    return { expected, alsoMatches: fits };
+  },
+
+  // (ax − by)/(cz − d) evaluated at context values, as a reduced LaTeX fraction.
+  genEvaluateExpression: (t) => {
+    const qm = t.question.match(/\\frac\{(\d+)x - (\d+)y\}\{(\d+)z - (\d+)\}/);
+    const cm = (t.context ?? '').match(/x = (-?\d+), y = (-?\d+), and z = (-?\d+)/);
+    if (!qm || !cm) return err('expression or values not found');
+    const [, x, y, z] = cm.map(Number);
+    const num = parseInt(qm[1]) * x - parseInt(qm[2]) * y;
+    const den = parseInt(qm[3]) * z - parseInt(qm[4]);
+    if (den === 0) return err('zero denominator');
+    const gcd = (p: number, q: number): number => (q === 0 ? p : gcd(q, p % q));
+    const g = gcd(Math.abs(num), Math.abs(den));
+    let n = num / g, d = den / g;
+    if (d < 0) { n = -n; d = -d; }
+    const expected = d === 1 ? fmt(n) : `${n < 0 ? '-' : ''}\\frac{${Math.abs(n)}}{${d}}`;
+    return { expected };
+  },
+
+  // Mean of signed temperatures from context.
+  genSignedMean: (t) => {
+    const temps = [...(t.context ?? '').matchAll(/(-?\d+)°F/g)].map((m) => parseInt(m[1]));
+    if (temps.length < 2) return err(`parsed ${temps.length} temps`);
+    const v = temps.reduce((s, x) => s + x, 0) / temps.length;
+    return { expected: fmt(Math.round(v * 1e6) / 1e6) };
+  },
 };
 
 // ── audit engine ────────────────────────────────────────────────────────────

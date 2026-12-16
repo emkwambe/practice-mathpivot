@@ -151,6 +151,10 @@ export const genSolveDistributeFraction: ProblemFactory = (rng) => {
   const left = (a * x0 + b) / 2; // must be integer: a,b even → ok
   const c = randInt(rng, 3, 7);
   const e = randInt(rng, 1, c - 1);
+  // If c - e === a/2 the x-coefficients match after distributing ½, and then
+  // d = b/2 too — the equation becomes an IDENTITY (every x works) while the
+  // key is an arbitrary drawn x0. Reject those draws.
+  if (c - e === a / 2) return genSolveDistributeFraction(rng, 'medium');
   const d = left - (c - e) * x0;
   return {
     itemType: 'GR',
