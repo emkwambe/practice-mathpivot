@@ -89,10 +89,30 @@ export const genCorrelationValue: ProblemFactory = (rng) => {
 
 // ── Q50-style MC: describe the relationship ──
 export const genDescribeCorrelation: ProblemFactory = (rng) => {
-  const strength = choice(rng, ['strong', 'weak'] as const);
-  const direction = choice(rng, ['positive', 'negative'] as const);
+  let strength: 'strong' | 'weak' = choice(rng, ['strong', 'weak'] as const);
+  let direction: 'positive' | 'negative' = choice(rng, ['positive', 'negative'] as const);
   const target = strength === 'strong' ? 0.96 : 0.45;
-  const { xs, ys } = datasetWithR(rng, 10, direction === 'positive' ? target : -target, 3);
+  const signedTarget = direction === 'positive' ? target : -target;
+  // The label must describe the REALIZED correlation of the generated table,
+  // not the target — noise can push realized r across the strong/weak boundary
+  // or even flip its sign. Regenerate until the realized r agrees with the
+  // label (with margin from the 0.8 boundary and from "no relationship").
+  let xs: number[] = [], ys: number[] = [];
+  for (let tries = 0; tries < 300; tries++) {
+    const ds = datasetWithR(rng, 10, signedTarget, 3);
+    const r = pearson(ds.xs, ds.ys);
+    const absR = Math.abs(r);
+    const signOk = direction === 'positive' ? r > 0 : r < 0;
+    const bandOk = strength === 'strong' ? absR >= 0.87 && absR <= 0.995 : absR >= 0.3 && absR <= 0.72;
+    xs = ds.xs; ys = ds.ys;
+    if (signOk && bandOk) break;
+  }
+  // Final fallback (loop exhausted): label the data we actually have.
+  {
+    const rFinal = pearson(xs, ys);
+    direction = rFinal >= 0 ? 'positive' : 'negative';
+    strength = Math.abs(rFinal) >= 0.8 ? 'strong' : 'weak';
+  }
   const correct = `There is a ${strength} ${direction} relationship.`;
   const m = mc(rng, correct, [
     `There is a strong ${direction === 'positive' ? 'negative' : 'positive'} relationship.`,

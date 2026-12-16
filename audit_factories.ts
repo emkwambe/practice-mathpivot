@@ -1,0 +1,486 @@
+// Re-derivation audit — the "customer never finds a wrong answer" layer.
+//
+// verify_answers.ts checks FORM (choices unique, GR input round-trips).
+// This audit checks TRUTH: for every factory with a registered oracle, the
+// answer key is recomputed independently from the rendered question data —
+// a separate code path from the factory's own arithmetic. The genModelIdentify
+// bug (answer text disagreeing with the generated table) is the canonical
+// failure this suite exists to catch.
+//
+// Oracle contract: given the generated template, independently derive the
+// expected answer and (for MC) a predicate telling whether any OTHER choice
+// also satisfies the question. Comparison uses the same checkAnswer students
+// are graded by. Exit 1 on any mismatch.
+//
+// Run: pnpm exec tsx audit_factories.ts   (part of verify:full)
+
+import type { ProblemFactory, ProblemTemplate, Difficulty } from './src/lib/problemGenerator';
+import { math1Factories } from './src/lib/problems/math1';
+import { math3Factories } from './src/lib/problems/math3';
+import { math6Factories } from './src/lib/problems/math6';
+import { math7Factories } from './src/lib/problems/math7';
+import { math8Factories } from './src/lib/problems/math8';
+import { mulberry32 } from './src/lib/problems/math1/rng';
+import { checkAnswer } from './src/lib/answerChecker';
+
+interface OracleResult {
+  expected: string;
+  alsoMatches?: (choice: string) => boolean;
+}
+type Oracle = (t: ProblemTemplate) => OracleResult | { error: string };
+
+// ── parsing helpers ─────────────────────────────────────────────────────────
+
+/** Strip LaTeX thousands separators and commas: "1{,}200" / "1,200" -> 1200. */
+function plain(s: string): string {
+  return s.replace(/\{,\}/g, '').replace(/,/g, '');
+}
+
+/** Parse the standard 2-column array table into numeric pairs (skips header). */
+function parseTable(question: string): [number, number][] {
+  const body = question
+    .replace(/\\begin\{array\}\{[^}]*\}/, '')
+    .replace(/\\end\{array\}/, '')
+    .replace(/\\text\{[^}]*\}/g, '')
+    .replace(/\\hline/g, '');
+  const rows: [number, number][] = [];
+  for (const row of body.split('\\\\')) {
+    const cells = row.split('&').map((c) => c.trim());
+    if (cells.length !== 2) continue;
+    const x = parseFloat(plain(cells[0]).replace(/\\?\$/g, '').replace(/\\%/g, ''));
+    const y = parseFloat(plain(cells[1]).replace(/\\?\$/g, '').replace(/\\%/g, ''));
+    if (Number.isFinite(x) && Number.isFinite(y)) rows.push([x, y]);
+  }
+  return rows;
+}
+
+function mean(xs: number[]): number {
+  return xs.reduce((s, v) => s + v, 0) / xs.length;
+}
+function median(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+function pearson(xs: number[], ys: number[]): number {
+  const mx = mean(xs), my = mean(ys);
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < xs.length; i++) {
+    sxy += (xs[i] - mx) * (ys[i] - my);
+    sxx += (xs[i] - mx) ** 2;
+    syy += (ys[i] - my) ** 2;
+  }
+  return sxy / Math.sqrt(sxx * syy);
+}
+function leastSquares(xs: number[], ys: number[]): { slope: number; intercept: number } {
+  const mx = mean(xs), my = mean(ys);
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < xs.length; i++) {
+    sxy += (xs[i] - mx) * (ys[i] - my);
+    sxx += (xs[i] - mx) ** 2;
+  }
+  const slope = sxy / sxx;
+  return { slope, intercept: my - slope * mx };
+}
+
+/** num() equivalent for building expected strings (kept local to stay independent). */
+function fmt(n: number): string {
+  if (Object.is(n, -0)) n = 0;
+  const r = Math.round(n * 1e6) / 1e6;
+  return Number.isInteger(r) ? String(r) : String(parseFloat(r.toFixed(6)));
+}
+
+const err = (error: string) => ({ error });
+
+// ── math1 oracles ───────────────────────────────────────────────────────────
+
+const ORACLES: Record<string, Oracle> = {
+  // Table → linear vs exponential, correct rate must match the data.
+  genModelIdentify: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 5) return err(`parsed ${rows.length} rows`);
+    const prices = rows.map((r) => r[1]);
+    const diffs = prices.slice(1).map((p, i) => p - prices[i]);
+    const ratios = prices.slice(1).map((p, i) => p / prices[i]);
+    const constDiff = Math.max(...diffs) - Math.min(...diffs) < 0.011;
+    const constRatio = Math.max(...ratios) - Math.min(...ratios) < 0.005;
+    if (constDiff === constRatio) return err('ambiguous table');
+    if (constDiff) {
+      const d = diffs[0];
+      return {
+        expected: `a linear model in which the price increases by $${d.toFixed(2)} each period`,
+        alsoMatches: (c) => {
+          const m = c.match(/\$(\d+\.\d{2})/);
+          if (!m || !c.includes('linear')) return false;
+          const claimed = parseFloat(m[1]);
+          return diffs.every((dd) => Math.abs(dd - claimed) <= 0.011);
+        },
+      };
+    }
+    const pct = Math.round((ratios[0] - 1) * 100);
+    return {
+      expected: `an exponential model in which the price increases by ${pct}% each period`,
+      alsoMatches: (c) => {
+        const m = c.match(/(\d+)%/);
+        if (!m || !c.includes('exponential')) return false;
+        const claimed = 1 + parseInt(m[1]) / 100;
+        return ratios.every((r) => Math.abs(r - claimed) <= 0.006);
+      },
+    };
+  },
+
+  // f(x) = a(factor)^x → growth rate percent.
+  genGrowthRate: (t) => {
+    const m = t.question.match(/\((\d+\.\d{2})\)\^x/);
+    if (!m) return err('factor not found');
+    const pct = Math.round((parseFloat(m[1]) - 1) * 100);
+    return {
+      expected: `${pct}%`,
+      alsoMatches: (c) => parseFloat(c) === pct,
+    };
+  },
+
+  // c(x) = a(b)^x evaluated at x0 — GR dollars.cents.
+  genDecayEval: (t) => {
+    const m = t.question.match(/c\((\d+)\) = (\d+)\((\d+\.\d{2})\)\^\{(\d+)\}/);
+    if (!m) return err('pattern not found');
+    const val = parseInt(m[2]) * Math.pow(parseFloat(m[3]), parseInt(m[4]));
+    return { expected: val.toFixed(2) };
+  },
+
+  // f(x0) = m(x0) + b
+  genEvalLinear: (t) => {
+    const m = t.question.match(/f\((\d+)\) = (\d+)\((\d+)\) \+ (\d+)/);
+    if (!m) return err('pattern not found');
+    return { expected: fmt(parseInt(m[2]) * parseInt(m[3]) + parseInt(m[4])) };
+  },
+
+  // f(x) = B^x + kx, x0 from context.
+  genEvalExpMix: (t) => {
+    const q = t.question.match(/f\(x\) = (\d)\^x \+ (\d)x/);
+    const c = (t.context ?? '').match(/f\((\d+)\)\?/);
+    if (!q || !c) return err('pattern not found');
+    const x0 = parseInt(c[1]);
+    return { expected: fmt(Math.pow(parseInt(q[1]), x0) + parseInt(q[2]) * x0) };
+  },
+
+  // y = mx + b — slope is the per-unit rate of $m.
+  genSlopeMeaning: (t) => {
+    const m = t.question.match(/y = (\d+)x \+ (\d+)/);
+    if (!m) return err('pattern not found');
+    const rate = `$${m[1]}.`;
+    return {
+      expected: t.answer, // prose context varies; key check is uniqueness below
+      alsoMatches: (c) => c.includes(rate) && !c.includes('flat fee'),
+    };
+  },
+
+  // y = mx + b — y-intercept is the flat fee $b.
+  genInterceptMeaning: (t) => {
+    const m = t.question.match(/y = (\d+)x \+ (\d+)/);
+    if (!m) return err('pattern not found');
+    const fee = `flat fee of $${m[2]}.`;
+    if (!t.answer.includes(fee)) return err(`answer does not state flat fee $${m[2]}`);
+    return {
+      expected: t.answer,
+      alsoMatches: (c) => c.includes(fee),
+    };
+  },
+
+  // Pearson r from a 5-point table, nearest thousandth.
+  genCorrelationValue: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 5) return err(`parsed ${rows.length} rows`);
+    const r = pearson(rows.map((p) => p[0]), rows.map((p) => p[1]));
+    const rr = Math.round(r * 1000) / 1000;
+    return {
+      expected: fmt(rr),
+      alsoMatches: (c) => Math.abs(parseFloat(c) - r) <= 0.0015,
+    };
+  },
+
+  // 10-point table → strong/weak × positive/negative description.
+  genDescribeCorrelation: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 10) return err(`parsed ${rows.length} rows`);
+    const r = pearson(rows.map((p) => p[0]), rows.map((p) => p[1]));
+    const strength = Math.abs(r) >= 0.8 ? 'strong' : 'weak';
+    const direction = r >= 0 ? 'positive' : 'negative';
+    return {
+      expected: `There is a ${strength} ${direction} relationship.`,
+      alsoMatches: (c) => {
+        if (!c.startsWith('There is a')) return false;
+        const neg = c.includes('negative');
+        const strong = c.includes('strong');
+        return neg === r < 0 && strong === Math.abs(r) >= 0.8 && !c.includes('no apparent');
+      },
+    };
+  },
+
+  // Least-squares prediction at x0, nearest hundred.
+  genBestFitPredict: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 8) return err(`parsed ${rows.length} rows`);
+    const cm = (t.context ?? '').match(/x = ([\d,]+)/);
+    if (!cm) return err('x0 not found in context');
+    const x0 = parseInt(cm[1].replace(/,/g, ''));
+    const { slope, intercept } = leastSquares(rows.map((p) => p[0]), rows.map((p) => p[1]));
+    const pred = Math.round((slope * x0 + intercept) / 100) * 100;
+    return {
+      expected: pred.toLocaleString('en-US'),
+      alsoMatches: (c) => Math.abs(parseInt(c.replace(/,/g, '')) - pred) < 50,
+    };
+  },
+
+  // Point closest/farthest from the best-fit line (residual argmin/argmax).
+  genResidualPick: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length !== 5) return err(`parsed ${rows.length} rows`);
+    const mode = (t.context ?? '').includes('farthest') ? 'farthest' : 'closest';
+    const { slope, intercept } = leastSquares(rows.map((p) => p[0]), rows.map((p) => p[1]));
+    const residuals = rows.map(([x, y]) => Math.abs(y - (slope * x + intercept)));
+    const target = mode === 'closest' ? residuals.indexOf(Math.min(...residuals)) : residuals.indexOf(Math.max(...residuals));
+    const pt = (i: number) => `(${rows[i][0].toLocaleString('en-US')}, ${rows[i][1].toLocaleString('en-US')})`;
+    return {
+      expected: pt(target),
+      alsoMatches: (c) => {
+        const m = c.match(/\(([\d,]+), ([\d,]+)\)/);
+        if (!m) return false;
+        const i = rows.findIndex(([x, y]) => x === parseInt(m[1].replace(/,/g, '')) && y === parseInt(m[2].replace(/,/g, '')));
+        return i === target;
+      },
+    };
+  },
+
+  // Adding an outlier: mean/median deltas recomputed from the context list.
+  genOutlierEffect: (t) => {
+    const cm = (t.context ?? '').match(/shown: ([\d, ]+)\. How would adding a data point of (\d+)/);
+    if (!cm) return err('data not found in context');
+    const data = cm[1].split(',').map((s) => parseInt(s.trim()));
+    const extra = parseInt(cm[2]);
+    const dMean = Math.round((mean([...data, extra]) - mean(data)) * 100) / 100;
+    const dMed = Math.round((median([...data, extra]) - median(data)) * 100) / 100;
+    const meanTxt = dMean === 0 ? 'remain the same' : `increase by ${fmt(dMean)}`;
+    const medTxt = dMed === 0 ? 'remain the same' : `increase by ${fmt(dMed)}`;
+    return { expected: `The mean would ${meanTxt}, and the median would ${medTxt}.` };
+  },
+
+  // Average rate of change between two context values.
+  genAvgRateChange: (t) => {
+    const cm = (t.context ?? '').match(/is (\d+(?:\.\d+)?), .*? is (\d+(?:\.\d+)?); when it is (\d+(?:\.\d+)?), it is (\d+(?:\.\d+)?)\./);
+    if (!cm) return err('values not found in context');
+    const [, x1, y1, x2, y2] = cm.map(Number);
+    const r = Math.round(((y2 - y1) / (x2 - x1)) * 100) / 100;
+    return {
+      expected: fmt(r),
+      alsoMatches: (c) => Math.abs(parseFloat(c) - (y2 - y1) / (x2 - x1)) < 0.005,
+    };
+  },
+
+  // ── batch 2 ───────────────────────────────────────────────────────────────
+
+  // Arithmetic table → f(n) = dn + a; every row must satisfy the choice.
+  genTableRule: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length < 3) return err(`parsed ${rows.length} rows`);
+    const d = (rows[1][1] - rows[0][1]) / (rows[1][0] - rows[0][0]);
+    const a = rows[0][1] - d * rows[0][0];
+    const fits = (c: string) => {
+      const m = c.match(/f\(n\) = (-?\d*)n(?: \+ (-?\d+))?/);
+      if (!m) return false;
+      const dc = m[1] === '' || m[1] === undefined ? 1 : parseInt(m[1]);
+      const ac = m[2] ? parseInt(m[2]) : 0;
+      return rows.every(([n, v]) => Math.abs(dc * n + ac - v) < 1e-9);
+    };
+    return {
+      expected: `f(n) = ${fmt(d)}n + ${fmt(a)}`,
+      alsoMatches: fits,
+    };
+  },
+
+  // x^2 - C = R → positive root sqrt(C + R).
+  genSqrtSolve: (t) => {
+    const m = t.question.match(/x\^2 - (\d+) = (-?\d+)/);
+    if (!m) return err('equation not found');
+    const x = Math.sqrt(parseInt(m[1]) + parseInt(m[2]));
+    return { expected: fmt(Math.round(x * 1e6) / 1e6) };
+  },
+
+  // 2x2 linear system → x- or y-value of the solution (context says which).
+  genSolveSystem: (t) => {
+    const coeff = (s: string) => (s === '' ? 1 : s === '-' ? -1 : parseInt(s));
+    const lines = [...t.question.matchAll(/(-?\d*)x ([+-]) (\d*)y = (-?\d+)/g)];
+    if (lines.length !== 2) return err(`parsed ${lines.length} equations`);
+    const [a, b, c] = [coeff(lines[0][1]), (lines[0][2] === '-' ? -1 : 1) * coeff(lines[0][3]), parseInt(lines[0][4])];
+    const [d, e, f] = [coeff(lines[1][1]), (lines[1][2] === '-' ? -1 : 1) * coeff(lines[1][3]), parseInt(lines[1][4])];
+    const D = a * e - b * d;
+    if (D === 0) return err('degenerate system');
+    const y = (a * f - c * d) / D;
+    const x = (c * e - b * f) / D;
+    const askY = !(t.context ?? '').includes('x-value');
+    return { expected: fmt(Math.round((askY ? y : x) * 1e6) / 1e6) };
+  },
+
+  // Cubic P(x) = Ax^3 + Bx^2 + C (no x term) → sum of zeros = -B/A (Vieta).
+  genVietaSum: (t) => {
+    const m = t.question.match(/P\(x\) = (-?\d+)x\^3 ([+-]) (\d*)x\^2 ([+-]) (\d+)/);
+    if (!m) return err('polynomial not found');
+    const A = parseInt(m[1]);
+    const B = (m[2] === '-' ? -1 : 1) * (m[3] === '' ? 1 : parseInt(m[3]));
+    return { expected: fmt(Math.round((-B / A) * 1e6) / 1e6) };
+  },
+
+  // B^{Kx ± S} = V → x = (log_B(V) ∓ S)/K, nearest hundredth.
+  genExpSolveGR: (t) => {
+    const m = t.question.match(/(\d+)\^\{(?:(\d*)x)? ?([+-]) ?(\d+)\} = (\d+)/);
+    if (!m) return err('equation not found');
+    const B = parseInt(m[1]);
+    const k = m[2] === undefined || m[2] === '' ? 1 : parseInt(m[2]);
+    const s = (m[3] === '-' ? -1 : 1) * parseInt(m[4]);
+    const x = (Math.log(parseInt(m[5])) / Math.log(B) - s) / k;
+    return { expected: (Math.round(x * 100) / 100).toFixed(2) };
+  },
+
+  // V = B^{x} or V = B^{x - S} → nearest ten-thousandth.
+  genExpSolveMC: (t) => {
+    const m = t.question.match(/(\d+) = (\d+)\^\{x(?: - (\d+))?\}/);
+    if (!m) return err('equation not found');
+    const x = (m[3] ? parseInt(m[3]) : 0) + Math.log(parseInt(m[1])) / Math.log(parseInt(m[2]));
+    const expected = x.toFixed(4);
+    return {
+      expected,
+      alsoMatches: (c) => Math.abs(parseFloat(c) - x) < 0.00005,
+    };
+  },
+
+  // x^2 + y^2 [+ Dx] [+ Ey] + F = 0 → r = sqrt((D/2)^2 + (E/2)^2 - F).
+  genCircleRadius: (t) => {
+    const m = t.question.match(/x\^2 \+ y\^2(?: ([+-]) (\d+)x)?(?: ([+-]) (\d+)y)?(?: ([+-]) (\d+))? = 0/);
+    if (!m) return err('circle equation not found');
+    const D = m[1] ? (m[1] === '-' ? -1 : 1) * parseInt(m[2]) : 0;
+    const E = m[3] ? (m[3] === '-' ? -1 : 1) * parseInt(m[4]) : 0;
+    const F = m[5] ? (m[5] === '-' ? -1 : 1) * parseInt(m[6]) : 0;
+    const r2 = (D / 2) ** 2 + (E / 2) ** 2 - F;
+    if (r2 <= 0) return err('no real circle');
+    return { expected: fmt(Math.round(Math.sqrt(r2) * 1e6) / 1e6) };
+  },
+
+  // Linear table → slope between any two rows.
+  genSlopeFromTable: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length < 2) return err(`parsed ${rows.length} rows`);
+    const slope = (rows[1][1] - rows[0][1]) / (rows[1][0] - rows[0][0]);
+    for (let i = 2; i < rows.length; i++) {
+      const s2 = (rows[i][1] - rows[0][1]) / (rows[i][0] - rows[0][0]);
+      if (Math.abs(s2 - slope) > 1e-9) return err('table is not linear');
+    }
+    return { expected: fmt(Math.round(slope * 1e6) / 1e6) };
+  },
+
+  // Linear table → y-intercept.
+  genYInterceptFromTable: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length < 2) return err(`parsed ${rows.length} rows`);
+    const slope = (rows[1][1] - rows[0][1]) / (rows[1][0] - rows[0][0]);
+    const b = rows[0][1] - slope * rows[0][0];
+    return { expected: fmt(Math.round(b * 1e6) / 1e6) };
+  },
+
+  // Cost table (per-ticket + fixed fee) → the fee is the y-intercept.
+  genFeeFromTable: (t) => {
+    const rows = parseTable(t.question);
+    if (rows.length < 2) return err(`parsed ${rows.length} rows`);
+    const slope = (rows[1][1] - rows[0][1]) / (rows[1][0] - rows[0][0]);
+    const b = rows[0][1] - slope * rows[0][0];
+    return { expected: fmt(Math.round(b * 1e6) / 1e6) };
+  },
+
+  // (a/b) mile in (c/d) hour → rate × H hours.
+  genUnitRateFractions: (t) => {
+    const m = (t.context ?? '').match(/travels (\d+)\/(\d+) mile in (\d+)\/(\d+) hour.*?in (\d+) hours/);
+    if (!m) return err('rates not found in context');
+    const rate = (parseInt(m[1]) / parseInt(m[2])) / (parseInt(m[3]) / parseInt(m[4]));
+    return { expected: fmt(Math.round(rate * parseInt(m[5]) * 1e6) / 1e6) };
+  },
+
+  // N × A − B money arithmetic, exact cents.
+  genDecimalOps: (t) => {
+    const m = t.question.match(/(\d+) \\times (\d+\.\d{2}) - (\d+\.\d{2})/);
+    if (!m) return err('expression not found');
+    const v = Math.round((parseInt(m[1]) * parseFloat(m[2]) - parseFloat(m[3])) * 100) / 100;
+    return { expected: v.toFixed(2) };
+  },
+};
+
+// ── audit engine ────────────────────────────────────────────────────────────
+
+const SUBJECT_MAPS: Record<string, Record<string, ProblemFactory[]>> = {
+  'math1-eoc': math1Factories,
+  'math3-eoc': math3Factories,
+  'math6-eog': math6Factories,
+  'math7-eog': math7Factories,
+  'math8-eog': math8Factories,
+};
+
+const SEEDS = 25;
+let failures = 0;
+let instances = 0;
+const covered: string[] = [];
+const uncovered: string[] = [];
+const seen = new Set<string>(); // intentional duplicate registrations (sampling weights) are audited once
+
+for (const [subject, techs] of Object.entries(SUBJECT_MAPS)) {
+  for (const [tech, factories] of Object.entries(techs)) {
+    for (const factory of factories) {
+      const name = factory.name || '(anon)';
+      const oracle = ORACLES[name];
+      const tag = `${subject}/${tech}/${name}`;
+      if (seen.has(tag)) continue;
+      seen.add(tag);
+      if (!oracle) { uncovered.push(tag); continue; }
+      covered.push(tag);
+      for (const diff of ['easy', 'medium', 'hard'] as Difficulty[]) {
+        for (let seed = 1; seed <= SEEDS; seed++) {
+          let t: ProblemTemplate;
+          try {
+            t = factory(mulberry32(seed * 7919 + diff.length * 131), diff);
+          } catch (e) {
+            console.error(`FAIL ${tag} ${diff}#${seed}: factory threw ${(e as Error).message}`);
+            failures++;
+            continue;
+          }
+          instances++;
+          const res = oracle(t);
+          if ('error' in res) {
+            console.error(`FAIL ${tag} ${diff}#${seed}: oracle could not parse — ${res.error}`);
+            failures++;
+            continue;
+          }
+          const match = t.itemType === 'MC'
+            ? res.expected === t.answer || checkAnswer(res.expected, t.answer).correct
+            : checkAnswer(res.expected, t.answer).correct;
+          if (!match) {
+            console.error(`FAIL ${tag} ${diff}#${seed}: key "${t.answer}" != re-derived "${res.expected}"`);
+            failures++;
+            continue;
+          }
+          if (t.itemType === 'MC' && t.choices && res.alsoMatches) {
+            for (const c of t.choices) {
+              if (c !== t.answer && res.alsoMatches(c)) {
+                console.error(`FAIL ${tag} ${diff}#${seed}: distractor "${c}" also satisfies the question (key "${t.answer}")`);
+                failures++;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+const uncoveredUnique = [...new Set(uncovered)];
+console.log(`\n${instances} instances re-derived across ${covered.length} factory registrations — ${failures} failure(s)`);
+console.log(`\nOracle coverage: ${new Set(covered).size} covered / ${new Set([...covered, ...uncovered]).size} unique factories`);
+console.log('Not yet covered:');
+for (const u of uncoveredUnique) console.log(`  ${u}`);
+if (failures) process.exit(1);

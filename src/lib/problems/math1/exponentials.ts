@@ -65,17 +65,41 @@ export const genModelIdentify: ProblemFactory = (rng, difficulty) => {
   const isLinear = choice(rng, [true, false] as const);
   const startY = choice(rng, [1995, 2000, 2005, 2010] as const);
   const step = 4;
-  const base = difficulty === 'easy' ? randInt(rng, 3, 8) : randInt(rng, 4, 12);
-  const cents = choice(rng, [0.25, 0.50, 0.75] as const);
-  const p0 = base + cents;
+
+  // Pick parameters, requiring the table to be UNAMBIGUOUS: for a linear
+  // table the consecutive ratios must visibly vary (otherwise an exponential
+  // model also fits the data), and for an exponential table the consecutive
+  // differences must visibly grow (otherwise a linear model also fits).
+  let p0 = 0;
+  let inc = 0.15;
+  let pct = 5;
+  let prices: number[] = [];
+  for (let tries = 0; tries < 200; tries++) {
+    const base = difficulty === 'easy' ? randInt(rng, 3, 8) : randInt(rng, 4, 12);
+    const cents = choice(rng, [0.25, 0.50, 0.75] as const);
+    p0 = base + cents;
+    if (isLinear) {
+      inc = choice(rng, [0.15, 0.20, 0.30, 0.45] as const);
+      const d = step * inc;
+      const cand = [0, 1, 2, 3, 4].map((i) => p0 + i * d);
+      const ratios = cand.slice(1).map((p, i) => p / cand[i]);
+      prices = cand;
+      if (Math.max(...ratios) - Math.min(...ratios) >= 0.02) break;
+    } else {
+      pct = choice(rng, [5, 10, 15, 20] as const);
+      const g = 1 + pct / 100;
+      const cand = [0, 1, 2, 3, 4].map((i) => Math.round(p0 * Math.pow(g, i) * 100) / 100);
+      const diffs = cand.slice(1).map((p, i) => p - cand[i]);
+      prices = cand;
+      if (Math.max(...diffs) - Math.min(...diffs) >= 0.05) break;
+    }
+  }
 
   let rows: string[];
   let correct: string;
   let distractors: string[];
   let stepMath: string;
   if (isLinear) {
-    const inc = choice(rng, [0.15, 0.20, 0.30, 0.45] as const);
-    const prices = [0, 1, 2, 3, 4].map((i) => p0 + i * step * inc);
     rows = prices.map((p, i) => `${startY + i * step} & \\$${p.toFixed(2)}`);
     const perPeriod = step * inc; // actual $ change between consecutive rows
     correct = `a linear model in which the price increases by $${perPeriod.toFixed(2)} each period`;
@@ -87,9 +111,7 @@ export const genModelIdentify: ProblemFactory = (rng, difficulty) => {
     ];
     stepMath = `${prices[1].toFixed(2)} - ${prices[0].toFixed(2)} = ${(perPeriod).toFixed(2)}, \\quad ${prices[2].toFixed(2)} - ${prices[1].toFixed(2)} = ${perPeriod.toFixed(2)} \\Rightarrow \\text{constant difference}`;
   } else {
-    const pct = choice(rng, [5, 10, 15, 20] as const);
     const g = 1 + pct / 100;
-    const prices = [0, 1, 2, 3, 4].map((i) => p0 * Math.pow(g, i));
     rows = prices.map((p, i) => `${startY + i * step} & \\$${p.toFixed(2)}`);
     correct = `an exponential model in which the price increases by ${pct}% each period`;
     const firstDiff = Math.round(p0 * (g - 1) * 100) / 100; // $ amount of the first jump
