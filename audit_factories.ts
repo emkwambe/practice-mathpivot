@@ -1428,6 +1428,134 @@ ORACLES['genBoxVolume'] = (t) => {
   return { expected: hits[0], alsoMatches: truth };
 };
 
+// ── batch 13: m3 geometry ───────────────────────────────────────────────────
+
+// Regular hexagon area (3√3/2)s²; cost per square inch to the cent.
+ORACLES['genHexagonCost'] = (t) => {
+  const m = (t.context ?? '').match(/measures (\d+) inches.*?total of \$(\d+\.\d{2})/);
+  if (!m) return err('values not found in context');
+  const area = (3 * Math.sqrt(3) / 2) * parseInt(m[1]) ** 2;
+  const v = parseFloat(m[2]) / area;
+  const expected = `\\$${v.toFixed(2)}`;
+  return {
+    expected,
+    alsoMatches: (c) => Math.abs(parseFloat(c.replace(/\\?\$/g, '')) - v) < 0.005,
+  };
+};
+
+// Rhombus diagonals bisect at right angles: perimeter = 4·√(a² + b²).
+ORACLES['genRhombusPerimeter'] = (t) => {
+  const m = (t.context ?? '').match(/M to E is (\d+) units.*?P to E is (\d+) units/);
+  if (!m) return err('distances not found in context');
+  const p = 4 * Math.sqrt(parseInt(m[1]) ** 2 + parseInt(m[2]) ** 2);
+  return {
+    expected: fmt(p),
+    alsoMatches: (c) => Math.abs(parseFloat(c) - p) < 1e-9,
+  };
+};
+
+// θ = arc/radius in radians; circumference Cπ → r = C/2. Choices are kπ.
+ORACLES['genArcRadians'] = (t) => {
+  const m = (t.context ?? '').match(/circumference of circle Y is (\d+)π cm.*?arc XZ is (\d+)π cm/);
+  if (!m) return err('values not found in context');
+  const coef = (2 * parseInt(m[2])) / parseInt(m[1]); // θ/π
+  const parseK = (c: string): number | null => {
+    let cm = c.match(/\\frac\{(\d+)\}\{(\d+)\} \\pi/);
+    if (cm) return parseInt(cm[1]) / parseInt(cm[2]);
+    cm = c.match(/^(\d*)\\pi$/);
+    if (cm) return cm[1] === '' ? 1 : parseInt(cm[1]);
+    return null;
+  };
+  const truth = (c: string) => { const k = parseK(c); return k !== null && Math.abs(k - coef) < 1e-9; };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} choices match θ = ${coef}π`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Circle from diameter endpoints: choice center must be the midpoint, r² must match.
+ORACLES['genCircleFromDiameter'] = (t) => {
+  const pts = [...(t.context ?? '').matchAll(/\((-?\d+), (-?\d+)\)/g)].map((m) => [parseInt(m[1]), parseInt(m[2])]);
+  if (pts.length !== 2) return err(`parsed ${pts.length} endpoints`);
+  const cx = (pts[0][0] + pts[1][0]) / 2, cy = (pts[0][1] + pts[1][1]) / 2;
+  const r2 = ((pts[0][0] - pts[1][0]) ** 2 + (pts[0][1] - pts[1][1]) ** 2) / 4;
+  const truth = (c: string) => {
+    // x^2 + y^2 ± Dx ± Ey ± F = 0 (any term may be absent)
+    const m = c.match(/^x\^2 \+ y\^2((?: [+-] \d+[xy]| [+-] \d+)*) = 0$/);
+    if (!m) return false;
+    let D = 0, E = 0, F = 0;
+    for (const tm of m[1].matchAll(/([+-]) (\d+)([xy]?)/g)) {
+      const v = (tm[1] === '-' ? -1 : 1) * parseInt(tm[2]);
+      if (tm[3] === 'x') D = v; else if (tm[3] === 'y') E = v; else F = v;
+    }
+    return Math.abs(-D / 2 - cx) < 1e-9 && Math.abs(-E / 2 - cy) < 1e-9
+      && Math.abs((D / 2) ** 2 + (E / 2) ** 2 - F - r2) < 1e-9;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} matching circle equations`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// (Nx − a)² + b² = c² → x = (√(c² − b²) + a)/N.
+ORACLES['genCircumcenter'] = (t) => {
+  const m = t.question.match(/\((\d+)x - (\d+)\)\^2 \+ (\d+)\^2 = (\d+)\^2/);
+  if (!m) return err('equation not found');
+  const leg = Math.sqrt(parseInt(m[4]) ** 2 - parseInt(m[3]) ** 2);
+  const x = (leg + parseInt(m[2])) / parseInt(m[1]);
+  return {
+    expected: fmt(Math.round(x * 1e6) / 1e6),
+    alsoMatches: (c) => Math.abs(parseFloat(c) - x) < 1e-9,
+  };
+};
+
+// θ = (s/r)·(180/π), rounded to the nearest degree.
+ORACLES['genCentralAngleDeg'] = (t) => {
+  const m = (t.context ?? '').match(/diameter of (\d+) meters.*?length of (\d+) meters/);
+  if (!m) return err('values not found in context');
+  const deg = (parseInt(m[2]) / (parseInt(m[1]) / 2)) * (180 / Math.PI);
+  const expected = `${Math.round(deg)}^\\circ`;
+  return {
+    expected,
+    alsoMatches: (c) => {
+      const cm = c.match(/(\d+)\^\\circ/);
+      return !!cm && Math.abs(parseInt(cm[1]) - deg) < 0.5;
+    },
+  };
+};
+
+// Volume × k → side × ∛k.
+ORACLES['genVolumeScale'] = (t) => {
+  const ctx = t.context ?? '';
+  let k: number;
+  if (ctx.includes('doubled')) k = 2;
+  else if (ctx.includes('tripled')) k = 3;
+  else {
+    const m = ctx.match(/multiplied by (\d+)/);
+    if (!m) return err('factor not found in context');
+    k = parseInt(m[1]);
+  }
+  const expected = `\\sqrt[3]{${k}}`;
+  return {
+    expected,
+    alsoMatches: (c) => {
+      const cm = c.match(/\\sqrt\[3\]\{(\d+)\}/);
+      return !!cm && parseInt(cm[1]) === k;
+    },
+  };
+};
+
+// Rectangle diagonals bisect: RZ = RT/2 → solve, then UZ = RT/2.
+ORACLES['genRectangleDiagonals'] = (t) => {
+  const m = (t.context ?? '').match(/RT equals (\d+)x \+ (\d+)\. The measure of segment RZ equals (\d+)x \+ (\d+)/);
+  if (!m) return err('expressions not found in context');
+  const [a, b, c, d] = m.slice(1).map(Number);
+  const x = (b - 2 * d) / (2 * c - a);
+  const uz = (a * x + b) / 2;
+  return {
+    expected: `${fmt(uz)} \\text{ units}`,
+    alsoMatches: (ch) => Math.abs(parseFloat(ch) - uz) < 1e-9,
+  };
+};
+
 // ── audit engine ────────────────────────────────────────────────────────────
 
 const SUBJECT_MAPS: Record<string, Record<string, ProblemFactory[]>> = {
