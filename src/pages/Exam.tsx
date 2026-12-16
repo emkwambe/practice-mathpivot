@@ -5,6 +5,8 @@ import ExamResults, { type DomainScore } from '@/components/exam/ExamResults'
 import { EXAM_SPECS, type ExamSpec } from '@/lib/exam/blueprint'
 import { buildExam, type ExamItem } from '@/lib/exam/buildExam'
 import { checkAnswer } from '@/lib/answerChecker'
+import { trpc } from '@/providers/trpc'
+import { useAuth } from '@/hooks/useAuth'
 
 export interface ExamAttempt {
   subject: string
@@ -43,13 +45,34 @@ function saveAttempt(attempt: ExamAttempt) {
 type Phase = 'setup' | 'running' | 'results'
 
 export default function Exam() {
+  const { isAuthenticated } = useAuth()
   const [spec, setSpec] = useState<ExamSpec>(EXAM_SPECS[0])
   const [phase, setPhase] = useState<Phase>('setup')
   const [items, setItems] = useState<ExamItem[]>([])
   const [timeLimitSec, setTimeLimitSec] = useState<number | null>(null)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [secondsUsed, setSecondsUsed] = useState(0)
-  const [history, setHistory] = useState<ExamAttempt[]>(loadHistory)
+  const [localHistory, setLocalHistory] = useState<ExamAttempt[]>(loadHistory)
+
+  // Signed-in users get cross-device history from the server; guests use
+  // localStorage. Server rows are mapped into the local ExamAttempt shape.
+  const serverAttempts = trpc.exam.getMyAttempts.useQuery(undefined, { enabled: isAuthenticated })
+  const saveAttemptMutation = trpc.exam.saveAttempt.useMutation()
+  const history = useMemo<ExamAttempt[]>(() => {
+    if (isAuthenticated && serverAttempts.data) {
+      return serverAttempts.data.map((r) => ({
+        subject: r.subject,
+        date: typeof r.createdAt === 'string' ? r.createdAt : new Date(r.createdAt).toISOString(),
+        seed: 0,
+        score: r.score,
+        total: r.total,
+        pct: (r.score / r.total) * 100,
+        secondsUsed: r.secondsUsed,
+        timed: r.timed,
+      }))
+    }
+    return localHistory
+  }, [isAuthenticated, serverAttempts.data, localHistory])
 
   const startExam = useCallback(
     (timeLimitMin: number | null) => {
@@ -113,13 +136,40 @@ export default function Exam() {
         timed: timeLimitSec != null,
       }
       saveAttempt(attempt)
-      setHistory(loadHistory())
+      setLocalHistory(loadHistory())
+      // Persist to the account when signed in (cross-device history + teacher
+      // visibility). Failure never blocks the score report.
+      if (isAuthenticated) {
+        const domains: Record<string, DomainScore> = {}
+        for (const it of items) {
+          if (!domains[it.domain]) domains[it.domain] = { correct: 0, total: 0 }
+          domains[it.domain].total++
+          const ua = finalAnswers[it.n]
+          const ok =
+            ua &&
+            (it.problem.itemType === 'MC' && it.problem.choices
+              ? ua === it.problem.answer
+              : checkAnswer(ua, it.problem.answer).correct)
+          if (ok) domains[it.domain].correct++
+        }
+        saveAttemptMutation.mutate(
+          {
+            subject: spec.subject,
+            score,
+            total: items.length,
+            domainScores: domains,
+            secondsUsed: used,
+            timed: timeLimitSec != null,
+          },
+          { onSettled: () => serverAttempts.refetch() },
+        )
+      }
       setAnswers(finalAnswers)
       setSecondsUsed(used)
       setPhase('results')
       window.scrollTo(0, 0)
     },
-    [items, spec.subject, timeLimitSec],
+    [items, spec.subject, timeLimitSec, isAuthenticated, saveAttemptMutation, serverAttempts],
   )
 
   const exitToSetup = useCallback(() => {

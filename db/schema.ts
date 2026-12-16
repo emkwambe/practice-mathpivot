@@ -5,6 +5,8 @@ import {
   text,
   timestamp,
   integer,
+  boolean,
+  jsonb,
   pgEnum,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
@@ -108,6 +110,19 @@ export const assignmentProgress = pgTable(
   }),
 );
 
+export const examAttempts = pgTable("exam_attempts", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id", { length: 255 }).notNull(),
+  subject: varchar("subject", { length: 50 }).notNull(),
+  score: integer("score").notNull(),
+  total: integer("total").notNull(),
+  /** e.g. { algebra: { correct: 12, total: 19 }, ... } */
+  domainScores: jsonb("domain_scores").notNull(),
+  secondsUsed: integer("seconds_used").notNull(),
+  timed: boolean("timed").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 export type Progress = typeof progressTable.$inferSelect;
@@ -122,3 +137,5 @@ export type Assignment = typeof assignments.$inferSelect;
 export type InsertAssignment = typeof assignments.$inferInsert;
 export type AssignmentProgress = typeof assignmentProgress.$inferSelect;
 export type InsertAssignmentProgress = typeof assignmentProgress.$inferInsert;
+export type ExamAttempt = typeof examAttempts.$inferSelect;
+export type InsertExamAttempt = typeof examAttempts.$inferInsert;

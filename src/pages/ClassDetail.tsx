@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Plus, Download, Users, Target, TrendingDown, Calendar, Hash, Clock, AlertCircle } from 'lucide-react'
+import { ArrowLeft, Plus, Download, Users, Target, TrendingDown, Calendar, Hash, Clock, AlertCircle, FileText } from 'lucide-react'
 import { trpc } from '@/providers/trpc'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -42,6 +42,10 @@ export default function ClassDetail() {
     { enabled: !Number.isNaN(classId) }
   )
   const { data: analytics, isLoading: analyticsLoading } = trpc.teacher.getClassAnalytics.useQuery(
+    { classId },
+    { enabled: !Number.isNaN(classId) }
+  )
+  const { data: examData, isLoading: examLoading } = trpc.exam.getClassExamAttempts.useQuery(
     { classId },
     { enabled: !Number.isNaN(classId) }
   )
@@ -442,6 +446,56 @@ export default function ClassDetail() {
           ) : (
             <div className="text-center py-12 border border-dashed border-[#1F1F1F] rounded-xl bg-[#111111]/50">
               <p className="text-[#8A8A8A]">No students enrolled yet.</p>
+            </div>
+          )}
+        </motion.section>
+        {/* Exam Attempts */}
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+        >
+          <h2 className="text-[#C9A86C] text-[1.25rem] font-semibold mb-4 flex items-center gap-2">
+            <FileText size={20} />
+            Practice Exam Attempts
+          </h2>
+          {examLoading ? (
+            <div className="h-32 rounded-xl bg-[#111111] border border-[#1F1F1F] animate-pulse" />
+          ) : examData && examData.students.some((s) => s.attemptCount > 0) ? (
+            <Card className="bg-[#111111] border-[#1F1F1F]">
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-[#1F1F1F] hover:bg-transparent">
+                    <TableHead className="text-[#8A8A8A]">Student</TableHead>
+                    <TableHead className="text-[#8A8A8A]">Attempts</TableHead>
+                    <TableHead className="text-[#8A8A8A]">Best</TableHead>
+                    <TableHead className="text-[#8A8A8A]">Latest</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {examData.students
+                    .filter((s) => s.attemptCount > 0)
+                    .map((s) => {
+                      const latest = s.attempts[0]
+                      return (
+                        <TableRow key={s.userId} className="border-[#1F1F1F] hover:bg-[#1A1A1A]">
+                          <TableCell className="text-white font-mono text-xs">{s.userId}</TableCell>
+                          <TableCell className="text-white">{s.attemptCount}</TableCell>
+                          <TableCell className={s.bestPct >= 70 ? 'text-[#22C55E]' : 'text-[#C9A86C]'}>
+                            {s.bestPct}%
+                          </TableCell>
+                          <TableCell className="text-[#8A8A8A]">
+                            {SUBJECT_NAMES[latest.subject as Subject] ?? latest.subject} — {latest.score}/{latest.total} ({latest.pct}%) · {formatDateTime(latest.createdAt)}
+                          </TableCell>
+                        </TableRow>
+                      )
+                    })}
+                </TableBody>
+              </Table>
+            </Card>
+          ) : (
+            <div className="text-center py-12 border border-dashed border-[#1F1F1F] rounded-xl bg-[#111111]/50">
+              <p className="text-[#8A8A8A]">No practice exam attempts yet.</p>
             </div>
           )}
         </motion.section>

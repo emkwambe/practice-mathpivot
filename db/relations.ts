@@ -7,11 +7,20 @@ import {
   classEnrollments,
   assignments,
   assignmentProgress,
+  examAttempts,
 } from "./schema";
 
 export const usersRelations = relations(users, ({ many }) => ({
   progress: many(progressTable),
   subscriptions: many(subscriptionsTable),
+  examAttempts: many(examAttempts),
+}));
+
+export const examAttemptsRelations = relations(examAttempts, ({ one }) => ({
+  user: one(users, {
+    fields: [examAttempts.userId],
+    references: [users.clerkId],
+  }),
 }));
 
 export const progressRelations = relations(progressTable, ({ one }) => ({
