@@ -1176,6 +1176,111 @@ ORACLES['math7-eog/genRateCompare'] = (t) => {
   };
 };
 
+// ── batch 11: g6 ratios + m1 exponentials ──────────────────────────────────
+
+// Ratio a:b with A boys → girls = A·b/a.
+ORACLES['genRatioFindPart'] = (t) => {
+  const m = (t.context ?? '').match(/is (\d+) to (\d+)\. There are (\d+) boys/);
+  if (!m) return err('ratio not found in context');
+  const girls = (parseInt(m[3]) * parseInt(m[2])) / parseInt(m[1]);
+  return { expected: fmt(girls) };
+};
+
+// Who answered p% correctly — compute each student's percentage.
+ORACLES['genPercentFromScores'] = (t) => {
+  const students = [...(t.context ?? '').matchAll(/(\w+) answered (\d+) out of (\d+)/g)]
+    .map((m) => ({ name: m[1], pct: (100 * parseInt(m[2])) / parseInt(m[3]) }));
+  const qm = t.question.match(/answered \} (\d+)\\%/);
+  if (students.length === 0 || !qm) return err('students or target not found');
+  const target = parseInt(qm[1]);
+  const hits = students.filter((s) => Math.abs(s.pct - target) < 0.01);
+  if (hits.length !== 1) return err(`${hits.length} students match ${target}%`);
+  return {
+    expected: `\\text{${hits[0].name}}`,
+    alsoMatches: (c) => {
+      const cm = c.match(/\\text\{(\w+)\}/);
+      return !!cm && hits.some((h) => h.name === cm[1]);
+    },
+  };
+};
+
+// Proportional price: cost × targetLen / baseLen.
+ORACLES['genProportionalPrice'] = (t) => {
+  const cm = (t.context ?? '').match(/A (\d+)-inch [a-z ]+ costs \$(\d+)/);
+  const qm = t.question.match(/(\d+)-inch/);
+  if (!cm || !qm) return err('prices not found');
+  const v = (parseInt(cm[2]) * parseInt(qm[1])) / parseInt(cm[1]);
+  return {
+    expected: `\\$${fmt(v)}`,
+    alsoMatches: (c) => c === `\\$${fmt(v)}`,
+  };
+};
+
+// Minimum positive integer x with B^x > Kx — brute force, independent method.
+ORACLES['genExceedsPoint'] = (t) => {
+  const m = t.question.match(/([\d.]+)\^x > (\d+)x/);
+  if (!m) return err('inequality not found');
+  const B = parseFloat(m[1]), K = parseInt(m[2]);
+  for (let x = 1; x < 200; x++) {
+    if (Math.pow(B, x) > K * x) {
+      // sanity: x-1 must NOT satisfy (else key isn't minimal)
+      if (x > 1 && Math.pow(B, x - 1) > K * (x - 1)) return err('not minimal');
+      return { expected: fmt(x) };
+    }
+  }
+  return err('no crossing below 200');
+};
+
+// ax + b = cx + d → x = (d − b)/(a − c). Handles bare x / -x and decimals.
+ORACLES['genEqualLinear'] = (t) => {
+  const m = t.question.match(/(-?\d*)x ([+-]) (\d+(?:\.\d+)?) = (-?\d*)x ([+-]) (\d+(?:\.\d+)?)/);
+  if (!m) return err('equation not found');
+  const coef = (s: string) => (s === '' ? 1 : s === '-' ? -1 : parseInt(s));
+  const a = coef(m[1]), b = (m[2] === '-' ? -1 : 1) * parseFloat(m[3]);
+  const c = coef(m[4]), d = (m[5] === '-' ? -1 : 1) * parseFloat(m[6]);
+  if (a === c) return err('degenerate');
+  const x = (d - b) / (a - c);
+  return {
+    expected: fmt(Math.round(x * 1e6) / 1e6),
+    alsoMatches: (ch) => {
+      const v = parseFloat(ch);
+      return Number.isFinite(v) && Math.abs(a * v + b - (c * v + d)) < 1e-9;
+    },
+  };
+};
+
+// Line = decaying exponential, approximate intersection: bisection scan.
+ORACLES['genIntersectionApprox'] = (t) => {
+  const m = t.question.match(/(-?\d+)x ([+-]) (\d+) = (\d+)\(([\d.]+)\)\^x/);
+  if (!m) return err('equation not found');
+  const a = parseInt(m[1]), b = (m[2] === '-' ? -1 : 1) * parseInt(m[3]);
+  const N = parseInt(m[4]), r = parseFloat(m[5]);
+  const f = (x: number) => a * x + b - N * Math.pow(r, x);
+  let root: number | null = null;
+  let prevX = 0.001, prevF = f(prevX);
+  for (let x = 0.01; x <= 20 && root === null; x += 0.01) {
+    const fx = f(x);
+    if (prevF * fx < 0) {
+      let lo = prevX, hi = x;
+      for (let i = 0; i < 60; i++) {
+        const mid = (lo + hi) / 2;
+        if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid;
+      }
+      root = (lo + hi) / 2;
+    }
+    prevX = x; prevF = fx;
+  }
+  if (root === null) return err('no root found');
+  const expected = root.toFixed(2);
+  return {
+    expected,
+    alsoMatches: (c) => {
+      const v = parseFloat(c);
+      return Number.isFinite(v) && Math.abs(f(v)) < 0.08; // "approximately equal"
+    },
+  };
+};
+
 // ── audit engine ────────────────────────────────────────────────────────────
 
 const SUBJECT_MAPS: Record<string, Record<string, ProblemFactory[]>> = {
