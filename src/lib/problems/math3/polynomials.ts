@@ -222,7 +222,7 @@ export const genBuildQuartic: ProblemFactory = (rng) => {
   const variants = [
     polyMul(polyMul([r1, 1], [kn, 2]), polyMul([-r3, 1], [-r3, 1])).map((c) => c * lead), // sign flip on fraction zero
     polyMul(polyMul([-r1, 1], [-kn, 2]), polyMul([r3, 1], [r3, 1])).map((c) => c * lead), // all roots flipped
-    polyMul(polyMul([r1, 1], [-kn, 2]), polyMul([-r3, 1], [-r3, 1])).map((c) => -c * lead / Math.abs(lead) * (Math.abs(lead) === 2 ? 5 : 2)), // different leading
+    polyMul(polyMul([r1, 1], polyMul([-kn, 2], [-kn, 2])), [-r3, 1]).map((c) => c * lead), // double zero on the wrong root
   ];
   const m = mc(rng, correct, variants.map((v) => `g(x) = ${polyTex(v)}`));
   return {

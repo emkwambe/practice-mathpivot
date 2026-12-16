@@ -1281,6 +1281,153 @@ ORACLES['genIntersectionApprox'] = (t) => {
   };
 };
 
+// ── batch 12: m3 polynomials ────────────────────────────────────────────────
+
+// Parse "2x^2 - 11x + 15"-style polynomials into an exponent→coefficient map.
+function parsePoly(s: string): Map<number, number> {
+  const coeffs = new Map<number, number>();
+  const cleaned = s.replace(/\s+/g, '');
+  for (const term of cleaned.replace(/-/g, '+-').split('+')) {
+    if (!term) continue;
+    const m = term.match(/^(-?\d*\.?\d*)x(?:\^(\d+))?$/);
+    if (m) {
+      const c = m[1] === '' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+      const e = m[2] ? parseInt(m[2]) : 1;
+      coeffs.set(e, (coeffs.get(e) ?? 0) + c);
+    } else {
+      const v = parseFloat(term);
+      if (Number.isFinite(v)) coeffs.set(0, (coeffs.get(0) ?? 0) + v);
+    }
+  }
+  return coeffs;
+}
+function evalPoly(P: Map<number, number>, x: number): number {
+  let s = 0;
+  for (const [e, c] of P) s += c * Math.pow(x, e);
+  return s;
+}
+
+// Cubic ÷ (x ± d) with remainder: the correct choice is the unique expression
+// numerically identical to the dividend/divisor at several test points.
+ORACLES['genPolyDivisionRem'] = (t) => {
+  const m = t.question.match(/\\frac\{([^}]+)\}\{x ([+-]) (\d+)\}/);
+  if (!m) return err('division not found');
+  const N = parsePoly(m[1]);
+  const d = (m[2] === '-' ? -1 : 1) * parseInt(m[3]);
+  const f = (x: number) => evalPoly(N, x) / (x + d);
+  const evalChoice = (c: string): ((x: number) => number) => {
+    const fm = c.match(/^(.*?)\s*([+-])\s*\\frac\{(-?\d+)\}\{x ([+-]) (\d+)\}$/);
+    if (!fm) { const P = parsePoly(c); return (x) => evalPoly(P, x); }
+    const P = parsePoly(fm[1]);
+    const sign = fm[2] === '-' ? -1 : 1;
+    const R = parseInt(fm[3]);
+    const d2 = (fm[4] === '-' ? -1 : 1) * parseInt(fm[5]);
+    return (x) => evalPoly(P, x) + (sign * R) / (x + d2);
+  };
+  const xs = [1, 2, 3, 5].filter((x) => Math.abs(x + d) > 1e-9);
+  const truth = (c: string) => {
+    const g = evalChoice(c);
+    return xs.every((x) => Math.abs(g(x) - f(x)) < 1e-6);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} identical expressions`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Which linear factor divides f: a choice px ± q is a factor iff f(∓q/p) = 0.
+ORACLES['genFactorPick'] = (t) => {
+  const cm = (t.context ?? '').match(/f\(x\) = (.+?) and f\((-?\d+)\) = 0/);
+  if (!cm) return err('polynomial not found in context');
+  const F = parsePoly(cm[1]);
+  const rootOf = (c: string): number | null => {
+    const m = c.match(/(-?\d*)x ([+-]) (\d+) \\text\{ is a factor/);
+    if (!m) return null;
+    const p = m[1] === '' ? 1 : m[1] === '-' ? -1 : parseInt(m[1]);
+    const q = (m[2] === '-' ? -1 : 1) * parseInt(m[3]);
+    return -q / p;
+  };
+  const truth = (c: string) => {
+    const r = rootOf(c);
+    return r !== null && Math.abs(evalPoly(F, r)) < 1e-9;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} true factors`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// f(x) = x^3 + Ax^2 + kx + C with factor (x ± d) → k = -(f(r) - kr)/r at root r.
+ORACLES['genFactorFindK'] = (t) => {
+  const cm = (t.context ?? '').match(/f\(x\) = (.+?), where k is an integer.*?\(x ([+-]) (\d+)\) is a factor/);
+  if (!cm) return err('pattern not found in context');
+  const r = (cm[2] === '-' ? 1 : -1) * parseInt(cm[3]); // factor (x - d) → root d
+  const P = parsePoly(cm[1].replace(/[+-]?\s*kx/, '')); // strip the kx term
+  const k = -evalPoly(P, r) / r;
+  if (!Number.isInteger(Math.round(k * 1e6) / 1e6)) return err('k not integer');
+  return {
+    expected: fmt(Math.round(k * 1e6) / 1e6),
+    alsoMatches: (c) => Math.abs(parseFloat(c) - k) < 1e-9,
+  };
+};
+
+// h(x) = x^3 + bx^2 + ... with factor (x ± d) → b = -(h(r) - br^2)/r^2; the
+// stated extra zero must also check out.
+ORACLES['genFindB'] = (t) => {
+  const cm = (t.context ?? '').match(/h\(x\) = (.+?) has \(x ([+-]) (\d+)\) as a factor and a zero at x = (-?\d+)/);
+  if (!cm) return err('pattern not found in context');
+  const r = (cm[2] === '-' ? 1 : -1) * parseInt(cm[3]);
+  const z = parseInt(cm[4]);
+  const P = parsePoly(cm[1].replace(/[+-]?\s*bx\^2/, '')); // strip the bx^2 term
+  const b = -evalPoly(P, r) / (r * r);
+  const H = parsePoly(cm[1].replace(/bx\^2/, `${fmt(b)}x^2`));
+  if (Math.abs(evalPoly(H, z)) > 1e-6) return err('stated zero does not check out');
+  return { expected: fmt(Math.round(b * 1e6) / 1e6) };
+};
+
+// Quartic with zeros a, b and double zero d: expand (x-a)(x-b)(x-d)^2 and find
+// the unique choice proportional to it.
+ORACLES['genBuildQuartic'] = (t) => {
+  const cm = (t.context ?? '').match(/zeros at (-?[\d.]+) and (-?[\d.]+), and a double zero at (-?[\d.]+)/);
+  if (!cm) return err('zeros not found in context');
+  const [a, b, d] = cm.slice(1).map(Number);
+  const mulRoot = (coeffs: number[], r: number): number[] => {
+    const out = new Array(coeffs.length + 1).fill(0);
+    for (let i = 0; i < coeffs.length; i++) {
+      out[i + 1] += coeffs[i];
+      out[i] -= r * coeffs[i];
+    }
+    return out;
+  };
+  let T = [1];
+  for (const r of [a, b, d, d]) T = mulRoot(T, r); // ascending coefficients, leading 1
+  const truth = (c: string) => {
+    const P = parsePoly(c.replace(/^[a-z]\(x\) = /, ''));
+    const lead = P.get(4);
+    if (lead === undefined) return false;
+    for (let e = 0; e <= 4; e++) {
+      if (Math.abs((P.get(e) ?? 0) - lead * T[e]) > 1e-6) return false;
+    }
+    return true;
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} matching quartics`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
+// Box volume v = x(L-2x)(W-2x): the correct choice is the identical expansion.
+ORACLES['genBoxVolume'] = (t) => {
+  const cm = (t.context ?? '').match(/(\d+)-foot-by-(\d+)-foot/);
+  if (!cm) return err('dimensions not found in context');
+  const L = parseInt(cm[1]), W = parseInt(cm[2]);
+  const target = (x: number) => x * (L - 2 * x) * (W - 2 * x);
+  const truth = (c: string) => {
+    const P = parsePoly(c.replace(/^v = /, ''));
+    return [1, 2, 3].every((x) => Math.abs(evalPoly(P, x) - target(x)) < 1e-9);
+  };
+  const hits = (t.choices ?? []).filter(truth);
+  if (hits.length !== 1) return err(`${hits.length} identical expansions`);
+  return { expected: hits[0], alsoMatches: truth };
+};
+
 // ── audit engine ────────────────────────────────────────────────────────────
 
 const SUBJECT_MAPS: Record<string, Record<string, ProblemFactory[]>> = {
